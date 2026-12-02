@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.4 · Connected Action Coach</title>
+    <title>NONZERO v7.23.5 · Recovery Mode</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -4019,14 +4019,14 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.4</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.5</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open connection settings" type="button">
             Connections
           </button>
         </header>
-        <div class="todayLanding">
+        <section id="nzRehab" style="margin:12px 0;padding:16px;border:1px solid #526477;border-radius:16px;background:#142536;color:#f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#f4ce45">RECOVERY MODE</strong><button type="button" id="nzRehabToggle">Enable recovery</button></div><div id="nzRehabBody" hidden><h2 id="nzRehabDay"></h2><p id="nzRehabFocus"></p><label>Rehab date <input type="date" id="nzRehabDate"></label><div id="nzRehabList"></div><p>Complete your prescribed routine only. Couch or bed for lying exercises; use stable support for standing exercises.</p><div id="nzRehabMetrics"></div><button type="button" id="nzRehabSave">Save day</button><button type="button" id="nzRehabRetry">Sync / retry</button><p id="nzRehabStatus" role="status"></p><h3>Recent saved days</h3><div id="nzRehabHistory"></div></div></section><div class="todayLanding">
           <p id="homeMotivation" class="flowMotivation"></p>
           <section class="flowPlan">
             <div class="flowEyebrow" id="homeEyebrow">TODAY’S PLAN</div>
@@ -19802,6 +19802,22 @@ $('nzDiagCapture').onclick=()=>execute($('nzDiagCapture'),async()=>{status('Capt
 $('nzDiagHistory').onclick=()=>execute($('nzDiagHistory'),async()=>{status('Loading report archive…');const d=await(await req('/api/diagnostics/archive')).json();const root=$('nzDiagReports');root.replaceChildren();if(!Array.isArray(d))throw Error('Unexpected archive response');$('nzDiagArchive').textContent=d.length+' saved';for(const item of d){if(!/^[a-zA-Z0-9_.-]+\.zip$/.test(item.name))continue;const b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;margin-top:8px;text-align:left';b.textContent=item.name+' · Download';b.onclick=()=>execute(b,async()=>{const r=await req('/api/diagnostics/archive/download?name='+encodeURIComponent(item.name));await download(r,item.name)});root.appendChild(b)}status('Report history loaded.')});
 async function download(r,name){const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
 $('nzDiagDownload').onclick=()=>execute($('nzDiagDownload'),async()=>{status('Generating report ZIP…');const r=await req('/api/diagnostics/download');await download(r,'NONZERO-Diagnostic-Report.zip');status('ZIP requested. Check Safari downloads.')});
+})();
+</script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id), names=['Heel slides — 3 × 10 each leg','Lying hip adduction — 3 × 10 each leg','Glute squeezes','Pillow squeezes between knees','Quad extensions with pillow under knee','Supported standing knee raises','Supported standing side leg raises','Supported heel-to-toe raises','Supported standing hamstring curls'], fields=['walking','pain','swelling','confidence','gait'];
+const date=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const empty=()=>({done:[],walking:null,pain:null,swelling:null,confidence:null,gait:null});
+const scope=()=>typeof cloudConfig!=='undefined'&&cloudReady()?cloudConfig.endpoint+'|'+cloudConfig.syncKey:'local';
+const key=()=> 'nz.rehab.v1:'+scope();let data={days:{},pending:{}};let currentScope='';let busy=false;
+function load(){currentScope=scope();try{data=JSON.parse(localStorage.getItem(key())||'null')||{days:{},pending:{}}}catch{data={days:{},pending:{}}}}
+function persist(){localStorage.setItem(key(),JSON.stringify(data))}
+function status(t){$('nzRehabStatus').textContent=t}
+function focus(d){if(d<'2026-12-05')return 'Practice comfortable supported movement and cane-assisted gait.';if(d<'2026-12-09')return 'If symptoms remain stable, discuss gradual walking progression with PT.';if(d==='2026-12-09')return 'Clinical review checkpoint: confirm restrictions and progression.';return 'Continue the cleared routine; add only clinician-approved changes.'}
+function render(){const d=$('nzRehabDate').value,r=data.days[d]||empty();$('nzRehabBody').hidden=!data.enabled;$('nzRehabToggle').textContent=data.enabled?'Return to training':'Enable recovery';$('nzRehabDay').textContent='Post-op day '+Math.round((Date.parse(d)-Date.parse('2026-11-20'))/86400000);$('nzRehabFocus').textContent=focus(d);$('nzRehabList').replaceChildren();names.forEach((n,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:flex;gap:10px;padding:9px 0;align-items:center';c.type='checkbox';c.checked=r.done.includes(i);c.dataset.rehabIndex=i;l.append(c,document.createTextNode(n));$('nzRehabList').append(l)});$('nzRehabMetrics').replaceChildren();fields.forEach(k=>{const l=document.createElement('label'),i=document.createElement('input');l.style.cssText='display:block;margin:8px 0';l.textContent=({walking:'Walking minutes',pain:'Pain (0–10)',swelling:'Swelling (0–10)',confidence:'Confidence (0–10)',gait:'Gait quality (0–10)'})[k];i.type='number';i.min=0;i.max=k==='walking'?1440:10;i.step=1;i.id='nzRehab_'+k;i.value=r[k]??'';l.append(i);$('nzRehabMetrics').append(l)});$('nzRehabHistory').textContent=Object.entries(data.days).sort().reverse().slice(0,14).map(([d,r])=>d+' · '+r.done.length+'/9 · '+(r.walking??'—')+' min').join(' | ')||'No saved days';}
+async function request(method,day,value){if(!cloudReady())throw Error('Cloud not configured');const r=await fetch(cloudConfig.endpoint.replace(/\/$/,'')+'/rehab'+(day?'?day='+encodeURIComponent(day):''),{method,headers:{'Content-Type':'application/json','X-NONZERO-Key':cloudConfig.syncKey},body:method==='PUT'?JSON.stringify(value):undefined,signal:AbortSignal.timeout(10000),cache:'no-store'});if(!r.ok)throw Error('Sync '+r.status);return (await r.json()).value}
+async function sync(){if(busy)return;busy=true;const bound=scope();try{if(bound!==currentScope)throw Error('Connection changed; reload before syncing');for(const d of Object.keys(data.pending)){await request('PUT',d==='mode'?null:d,d==='mode'?{enabled:data.enabled}:data.days[d]);if(scope()!==bound)throw Error('Connection changed');delete data.pending[d];persist()}const d=$('nzRehabDate').value;const [m,r]=await Promise.all([request('GET',null),request('GET',d)]);if(scope()!==bound)throw Error('Connection changed');if(m&&!data.pending.mode)data.enabled=m.enabled;if(r&&!data.pending[d])data.days[d]=r;persist();render();status('Cloud confirmed')}catch(e){status('Local records retained · '+e.message)}finally{busy=false}}
+load();$('nzRehabDate').value=date();render();$('nzRehabToggle').onclick=()=>{if(busy||scope()!==currentScope)return;data.enabled=!data.enabled;data.pending.mode=true;persist();render();sync()};$('nzRehabDate').onchange=()=>{render();sync()};$('nzRehabSave').onclick=()=>{if(busy||scope()!==currentScope){status('Wait for sync or reload after changing connection');return}const r=empty();r.done=[...$('nzRehabList').querySelectorAll('input:checked')].map(c=>Number(c.dataset.rehabIndex));for(const k of fields){const i=$('nzRehab_'+k);if(!i.checkValidity()){status('Check metric ranges');return}r[k]=i.value===''?null:Number(i.value)}const d=$('nzRehabDate').value;if(!d)return;data.days[d]=r;data.pending[d]=true;try{persist()}catch{status('Local storage unavailable; not saved');return}render();status(r.pain>=7?'High pain reported: contact your care team if unusual or worsening.':'Saved locally');sync()};$('nzRehabRetry').onclick=sync;sync();
 })();
 </script>
 </body>
