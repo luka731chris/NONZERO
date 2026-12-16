@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.5 · Recovery Mode</title>
+    <title>NONZERO v7.23.6 · System Recovery</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -4019,7 +4019,7 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.5</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.6</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open connection settings" type="button">
@@ -19776,7 +19776,7 @@ refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange
 <div class="nzdcGrid"><div class="nzdcTile"><small>PI WALL</small><strong id="nzDiagPi">Not checked</strong></div><div class="nzdcTile"><small>WATCHDOG</small><strong id="nzDiagWatch">Not checked</strong></div><div class="nzdcTile"><small>CLOUD STATE</small><strong id="nzDiagCloud">Not checked</strong></div><div class="nzdcTile"><small>REPORT ARCHIVE</small><strong id="nzDiagArchive">Not checked</strong></div></div>
 <div class="nzdcCard"><h3>Diagnostic Command Center</h3><p class="nzdcNote">Your existing Wall authorization can be reused. No new pairing code is generated here.</p>
 <div class="nzdcCode"><label for="nzDiagCode">Wall remote access code (only if needed)</label><input id="nzDiagCode" type="password" autocomplete="off" placeholder="Leave blank if already saved on this phone"></div>
-<button type="button" class="nzdcPrimary" id="nzDiagRun">Run Full Diagnostics</button>
+<button type="button" class="nzdcPrimary" id="nzSystemRecovery">Open Wall recovery controls</button><p class="nzdcNote">Connect to home Wi-Fi. Opens the authenticated local Pi control center for repair, restart and reboot.</p><button type="button" class="nzdcPrimary" id="nzDiagRun">Run Full Diagnostics</button>
 <div class="nzdcActions"><button type="button" id="nzDiagWatchBtn">Check Watchdog</button><button type="button" id="nzDiagCapture">Capture Flight Recorder</button><button type="button" id="nzDiagHistory">Saved Reports</button><button type="button" id="nzDiagDownload">Download ZIP</button></div>
 <div id="nzDiagStatus" class="nzdcStatus" role="status" aria-live="polite">Ready. Requires the Pi diagnostics service on your home network.</div><pre id="nzDiagResults" hidden></pre><div id="nzDiagReports"></div>
 <div class="nzdcFoot"><button type="button" class="nzdcLink" id="nzDiagFallback">Open local Pi diagnostics (reliable fallback)</button><button type="button" class="nzdcLink" id="nzDiagForget">Forget saved diagnostic code</button></div>
@@ -19794,6 +19794,7 @@ async function req(path,method='GET'){const c=code();if(!c)throw Error('Enter yo
 async function execute(btn,task){btn.disabled=true;try{await task()}catch(e){status(e.message)}finally{btn.disabled=false}}
 function result(data){const p=$('nzDiagResults');p.hidden=false;p.textContent=JSON.stringify(data,null,2)}
 $('nzWqOpen').onclick=()=>{document.getElementById('nzWqPanel').hidden=true;$('nzWqToggle').setAttribute('aria-expanded','false');show(true)};
+$('nzSystemRecovery').onclick=()=>{try{fallback()}catch(e){status(e.message)}};
 $('nzDiagClose').onclick=()=>show(false);$('nzDiagFallback').onclick=()=>{try{fallback()}catch(e){status(e.message)}};
 $('nzDiagForget').onclick=()=>{try{localStorage.removeItem(KEY)}catch(_){}$('nzDiagCode').value='';status('Saved diagnostic authorization cleared. Existing Wall pairing is unchanged.')};
 $('nzDiagRun').onclick=()=>execute($('nzDiagRun'),async()=>{status('Running full diagnostic audit…');const d=await(await req('/api/diagnostics/summary')).json();result(d);$('nzDiagPi').textContent='Audit received';$('nzDiagCloud').textContent='See detailed results';status('Audit complete. Details displayed below.')});
