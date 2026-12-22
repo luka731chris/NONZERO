@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.6 · System Recovery</title>
+    <title>NONZERO v7.23.15 · Simplified</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.18.0.1", "platformBaseline": "7.18.0", "legacyVersion": "3.64", "changeType": "nutrition-sync-correction", "source": "NONZERO-Phone-v7.18.0.0", "generatedAt": "2026-11-03T14:20:48.336721+00:00"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.15", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "navigation-consolidation-and-wall-health", "sourceCommit": "85acd1af54fed454aacf5e7b9fb5658ff041c2dd", "generatedAt": "2026-12-18"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,7 +4019,7 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.6</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.15</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open connection settings" type="button">
@@ -4765,6 +4765,8 @@ unit=lb</pre>
         </section>
         <section class="card" id="wallControlsCard">
           <h2>Garage Wall</h2>
+<div class="nz14HealthCard"><button type="button" id="nz14Health">Wall health report <span aria-hidden="true">↗</span></button><p class="small">Live status, 24/72-hour stability history, diagnostics and recovery. Requires home Wi-Fi.</p><details><summary>Wall address</summary><label for="nz14Address">Local Pi address</label><input id="nz14Address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.208"><p id="nz14AddressStatus" class="small" role="status"></p></details></div>
+
           <p>
             <a href="http://nonzero-pi.local:8788/?show=1" target="_blank" rel="noopener noreferrer"
               >Show Wall controls QR</a
@@ -5321,8 +5323,8 @@ unit=lb</pre>
         <button data-tab="Plan">Training</button>
         <button id="nzNutritionNav" type="button">Nutrition</button>
         <button data-tab="History">Progress</button>
-        <button id="nzMoreNav" type="button">More</button>
-        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings" class="nzLegacyNav" hidden>Settings</button>
+        <button id="nzMoreNav" type="button" hidden>More</button>
+        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings">Settings</button>
       </nav>
     </div>
 
@@ -5338,7 +5340,7 @@ unit=lb</pre>
           <button id="rrPrev">← Previous</button><button id="rrNext">Next →</button
           ><button id="rrView">Show main metrics</button>
         </div>
-        <h3>Adaptive soundtrack</h3>
+        <h3>Adaptive soundtrack</h3><label for="nz14SoundOutput">Soundtrack output</label><select id="nz14SoundOutput" style="width:100%;min-height:46px"><option value="off">Off</option><option value="phone">Phone / AirPods</option><option value="tv">Garage TV</option></select>
         <p id="rrSoundTheme"></p>
         <div class="rrRow">
           <button id="rrPhoneSound" aria-pressed="false">▶ Soundtrack on · phone</button
@@ -5360,14 +5362,18 @@ unit=lb</pre>
         <p id="rideRemoteStatus" role="status"></p>
         <p class="rrHint">
           The rhythm follows cadence; each landscape has its own musical palette. Phone cadence
-          updates arrive about every 15 seconds; TV audio follows the PM5 directly. Choose one
-          output to avoid an echo. Phone audio pauses when the app is hidden or the workout is
+          updates arrive about every 15 seconds; TV audio follows the PM5 directly. Select one output to avoid an echo. Phone audio pauses when the app is hidden or the workout is
           paused. If no live cadence arrives, the phone uses a steady tempo. TV audio requires an
           enabled Pi audio output. This original instrumental does not control Amazon Music.
         </p>
       </section>
     </div>
-    <script id="suiteCore">
+    <script id="nzRecoverySafety">
+(function(root){'use strict';const valid=x=>typeof x==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x)&&Number.isFinite(Date.parse(x+'T12:00:00Z'))&&new Date(x+'T12:00:00Z').toISOString().slice(0,10)===x;
+function hold(state,date){const op=state?.surgeryPlan?.date,p=state?.coachDoc?.records?.preferences?.value||{};if(!valid(op)||!valid(date))return true;const elapsed=(Date.parse(date+'T12:00:00Z')-Date.parse(op+'T12:00:00Z'))/86400000;if(elapsed<-21)return false;if(elapsed<0)return true;return !(p.nutritionCleared===true&&valid(p.clearanceDate)&&p.clearanceDate>=op&&p.clearanceDate<=date)}
+root.NonZeroRecoverySafety={hold};})(globalThis);
+</script>
+<script id="suiteCore">
 /* AutoPilot + NonZero shared rules. Embedded into standalone clients at release time. */
 (function (root) {
   'use strict';
@@ -5714,7 +5720,7 @@ unit=lb</pre>
 <script id="phone-1">
 (function (root) {
   'use strict';
-  const PROFILE = JSON.parse('{"edition":"personal","primaryName":"Chris","partnerName":"Sam","partnerAge":16,"surgeryDate":"2026-11-20","recoveryLabel":"RIGHT HIP","preSurgeryTargetLb":220,"goalWeightLb":185,"baselineWeightLb":227.1,"baselineDate":"2026-10-17","seedMeasurements":[{"id":"reported-withings-2026-10-17","date":"2026-10-17","weightLb":227.1,"source":"withings-reported","at":1792195200000}]}');
+  const PROFILE = (function(){let v={};try{v=JSON.parse(globalThis.localStorage?.getItem('hipPrehabV2')||'{}')||{}}catch{}const p=v.surgeryPlan||{},j=p.weightJourney||{},w=(v.bodyMeasurements||[]).filter(x=>Number(x.weightLb)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return {edition:'private',primaryName:v.profile?.primaryName||'You',partnerName:v.profile?.partnerName||'Training partner',partnerAge:Number(v.profile?.partnerAge)||null,surgeryDate:p.date||'',recoveryLabel:p.label||'Recovery',preSurgeryTargetLb:Number(p.targetWeightLb)||220,goalWeightLb:Number(j.goalWeightLb)||Number(v.weightJourney?.goalWeightLb)||185,baselineWeightLb:Number(j.baseline)||Number(w[0]?.weightLb)||null,baselineDate:j.startDate||w[0]?.date||'',seedMeasurements:[]}})();
   const DAY = 86400000;
   function day(s) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s || '')) return NaN;
@@ -5762,8 +5768,8 @@ unit=lb</pre>
     return {
       baseline,
       startDate: Number.isFinite(day(p.startDate)) ? p.startDate : PROFILE.baselineDate,
-      goalWeightLb: PROFILE.goalWeightLb,
-      loss: Math.max(0, baseline - PROFILE.goalWeightLb)
+      goalWeightLb: Number(p.goalWeightLb)||PROFILE.goalWeightLb,
+      loss: baseline==null?null:Math.max(0, baseline - (Number(p.goalWeightLb)||PROFILE.goalWeightLb))
     };
   }
   function model(state, today, range = 90) {
@@ -5778,12 +5784,12 @@ unit=lb</pre>
       previous = mean(prior),
       basis = avg,
       goal = p.goalWeightLb,
-      loss = basis == null ? null : p.baseline - basis;
+      loss = basis == null || p.baseline==null ? null : p.baseline - basis;
     const milestones = Array.from(
-        { length: Math.max(0, Math.ceil((p.baseline - PROFILE.goalWeightLb) / 5)) },
+        { length: Math.max(0, Math.ceil(((p.baseline||p.goalWeightLb) - p.goalWeightLb) / 5)) },
         (_, i) => Math.ceil(p.baseline / 5) * 5 - (i + 1) * 5
       )
-        .filter((w) => w >= PROFILE.goalWeightLb)
+        .filter((w) => w >= p.goalWeightLb)
         .map((w) => ({ loss: p.baseline - w, weight: w, met: basis != null && basis <= w })),
       next = milestones.find((m) => !m.met),
       shown = all
@@ -6153,7 +6159,7 @@ unit=lb</pre>
 
 (function (root) {
   'use strict';
-  const PROFILE = JSON.parse('{"edition":"personal","primaryName":"Chris","partnerName":"Sam","partnerAge":16,"surgeryDate":"2026-11-20","recoveryLabel":"RIGHT HIP","preSurgeryTargetLb":220,"goalWeightLb":185,"baselineWeightLb":227.1,"baselineDate":"2026-10-17","seedMeasurements":[{"id":"reported-withings-2026-10-17","date":"2026-10-17","weightLb":227.1,"source":"withings-reported","at":1792195200000}]}'),
+  const PROFILE = (function(){let v={};try{v=JSON.parse(globalThis.localStorage?.getItem('hipPrehabV2')||'{}')||{}}catch{}const p=v.surgeryPlan||{},j=p.weightJourney||{},w=(v.bodyMeasurements||[]).filter(x=>Number(x.weightLb)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return {edition:'private',primaryName:v.profile?.primaryName||'You',partnerName:v.profile?.partnerName||'Training partner',partnerAge:Number(v.profile?.partnerAge)||null,surgeryDate:p.date||'',recoveryLabel:p.label||'Recovery',preSurgeryTargetLb:Number(p.targetWeightLb)||220,goalWeightLb:Number(j.goalWeightLb)||Number(v.weightJourney?.goalWeightLb)||185,baselineWeightLb:Number(j.baseline)||Number(w[0]?.weightLb)||null,baselineDate:j.startDate||w[0]?.date||'',seedMeasurements:[]}})(),
     DEFAULT_DATE = PROFILE.surgeryDate,
     TARGET = PROFILE.preSurgeryTargetLb;
   function dayNumber(key) {
@@ -6183,9 +6189,9 @@ unit=lb</pre>
     if (state?.surgeryPlan?.readinessVersion === 1) return seeded;
     state.surgeryPlan = {
       ...(state.surgeryPlan || {}),
-      date: DEFAULT_DATE,
-      label: PROFILE.recoveryLabel,
-      targetWeightLb: TARGET,
+      date: state.surgeryPlan?.date || DEFAULT_DATE,
+      label: state.surgeryPlan?.label || PROFILE.recoveryLabel,
+      targetWeightLb: state.surgeryPlan?.targetWeightLb || TARGET,
       targetSource: 'personal',
       readinessVersion: 1
     };
@@ -6369,7 +6375,7 @@ unit=lb</pre>
   if (typeof module !== 'undefined') module.exports = root.NonZeroWorkoutPolicy;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
-const ATHLETE_PROFILE = JSON.parse('{"edition":"personal","primaryName":"Chris","partnerName":"Sam","partnerAge":16,"surgeryDate":"2026-11-20","recoveryLabel":"RIGHT HIP","preSurgeryTargetLb":220,"goalWeightLb":185,"baselineWeightLb":227.1,"baselineDate":"2026-10-17","seedMeasurements":[{"id":"reported-withings-2026-10-17","date":"2026-10-17","weightLb":227.1,"source":"withings-reported","at":1792195200000}]}');
+const ATHLETE_PROFILE = (function(){let v={};try{v=JSON.parse(globalThis.localStorage?.getItem('hipPrehabV2')||'{}')||{}}catch{}const p=v.surgeryPlan||{},j=p.weightJourney||{},w=(v.bodyMeasurements||[]).filter(x=>Number(x.weightLb)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return {edition:'private',primaryName:v.profile?.primaryName||'You',partnerName:v.profile?.partnerName||'Training partner',partnerAge:Number(v.profile?.partnerAge)||null,surgeryDate:p.date||'',recoveryLabel:p.label||'Recovery',preSurgeryTargetLb:Number(p.targetWeightLb)||220,goalWeightLb:Number(j.goalWeightLb)||Number(v.weightJourney?.goalWeightLb)||185,baselineWeightLb:Number(j.baseline)||Number(w[0]?.weightLb)||null,baselineDate:j.startDate||w[0]?.date||'',seedMeasurements:[]}})();
 const PROGRAM = {
   0: {
     name: 'Recovery',
@@ -11161,14 +11167,8 @@ renderHealthReview();
     const c = adapter.getConnection();
     if (!/^https:\/\//.test(c.endpoint || '') || String(c.syncKey || '').length < 16)
       throw Error('Connect this device first.');
-    const r = await fetch(c.endpoint.replace(/\/+$/, '') + path, {
-      ...options,
-      headers: { 'Content-Type': 'application/json', 'X-NONZERO-Key': c.syncKey },
-      cache: 'no-store'
-    });
-    const b = await r.json();
-    if (!r.ok) throw Error(b.error || 'Connection failed');
-    return b;
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    try{const r=await fetch(c.endpoint.replace(/\/+$/, '')+path,{...options,headers:{'Content-Type':'application/json','X-NONZERO-Key':c.syncKey},cache:'no-store',signal:controller.signal});const b=await r.json();if(!r.ok)throw Error(b.error||'Connection failed');return b;}finally{clearTimeout(timer)}
   }
   async function background(path, options = {}) {
     const c = read();
@@ -11251,15 +11251,16 @@ renderHealthReview();
       if (pref.value) adapter.preferencesChanged?.(pref.value);
       if (label)
         label.textContent =
-          status.suiteVersion === NonZeroSuite.VERSION
-            ? 'Connected · suite up to date'
-            : 'Needs attention · update the suite together';
+          status.suiteVersion === '2026.12.21.75'
+            ? 'Worker contract verified · connected'
+            : 'Connected · reported contract differs from this candidate';
       const wall = status.wall,
         stamp = Number(wall?.lastStateAt || wall?.ts || 0),
         version = wall?.version;
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
+          'Phone 7.23.15', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -11268,7 +11269,7 @@ renderHealthReview();
               })
             : 'No shared agenda published yet',
           version
-            ? 'Wall ' + version + (version === '7.16.0' ? '' : ' · update available')
+            ? 'Wall last reported ' + version
             : 'Wall has not reported yet',
           stamp
             ? 'Wall last reported ' +
@@ -11459,7 +11460,7 @@ renderHealthReview();
     esc = SuiteConnect.esc;
   let cached = null;
   try {
-    cached = JSON.parse(localStorage.getItem('nonzero.autopilot.agenda.v325') || 'null');
+    cached = JSON.parse(localStorage.getItem('nonzero.autopilot.agenda.v325') || localStorage.getItem('autopilot.agenda.v325') || 'null');
   } catch {}
   function prefs() {
     return state.suitePreferences || {};
@@ -13550,6 +13551,7 @@ document.getElementById('focusRestBtn').onclick = () => {
     $('rrWallSound').setAttribute('aria-pressed', String(desired.wallMusic));
     $('rrPhoneSound').textContent = playing ? 'Soundtrack off · phone' : '▶ Soundtrack on · phone';
     $('rrPhoneSound').setAttribute('aria-pressed', String(playing));
+    if ($('nz14SoundOutput')) $('nz14SoundOutput').value=playing?'phone':desired.wallMusic?'tv':'off';
     if (!playing)
       $('rrAudioStatus').textContent = desired.wallMusic
         ? 'TV soundtrack requested · see Wall confirmation below.'
@@ -13721,6 +13723,19 @@ document.getElementById('focusRestBtn').onclick = () => {
       if (cloudReady() && desired.wallMusic) void send({ wallMusic: false });
       void health();
     }
+  };
+  $('nz14SoundOutput').onchange = async () => {
+    const selector=$('nz14SoundOutput'),target=selector.value;
+    selector.disabled=true;
+    try {
+      if(target==='phone' && !playing) await $('rrPhoneSound').onclick();
+      if(target==='tv' && !desired.wallMusic) await $('rrWallSound').onclick();
+      else if(target==='tv' && playing) await $('rrPhoneSound').onclick();
+      if(target==='off'){
+        if(playing) await $('rrPhoneSound').onclick();
+        if(desired.wallMusic) await $('rrWallSound').onclick();
+      }
+    } finally {selector.disabled=false;render();}
   };
   $('rrVolume').oninput = () => {
     score.volume = Number($('rrVolume').value) / 100;
@@ -14085,7 +14100,7 @@ document.getElementById('focusRestBtn').onclick = () => {
 <script id="phone-14">
 (function (root) {
   'use strict';
-  const PROFILE = JSON.parse('{"edition":"personal","primaryName":"Chris","partnerName":"Sam","partnerAge":16,"surgeryDate":"2026-11-20","recoveryLabel":"RIGHT HIP","preSurgeryTargetLb":220,"goalWeightLb":185,"baselineWeightLb":227.1,"baselineDate":"2026-10-17","seedMeasurements":[{"id":"reported-withings-2026-10-17","date":"2026-10-17","weightLb":227.1,"source":"withings-reported","at":1792195200000}]}');
+  const PROFILE = (function(){let v={};try{v=JSON.parse(globalThis.localStorage?.getItem('hipPrehabV2')||'{}')||{}}catch{}const p=v.surgeryPlan||{},j=p.weightJourney||{},w=(v.bodyMeasurements||[]).filter(x=>Number(x.weightLb)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));return {edition:'private',primaryName:v.profile?.primaryName||'You',partnerName:v.profile?.partnerName||'Training partner',partnerAge:Number(v.profile?.partnerAge)||null,surgeryDate:p.date||'',recoveryLabel:p.label||'Recovery',preSurgeryTargetLb:Number(p.targetWeightLb)||220,goalWeightLb:Number(j.goalWeightLb)||Number(v.weightJourney?.goalWeightLb)||185,baselineWeightLb:Number(j.baseline)||Number(w[0]?.weightLb)||null,baselineDate:j.startDate||w[0]?.date||'',seedMeasurements:[]}})();
   const DAY = 86400000,
     finite = (x) => typeof x === 'number' && Number.isFinite(x),
     clamp = (n, a, b) => Math.max(a, Math.min(b, n));
@@ -14157,7 +14172,7 @@ document.getElementById('focusRestBtn').onclick = () => {
         ? state.surgeryPlan.date
         : PROFILE.surgeryDate,
       days = day(surgeryDate) - day(today),
-      post = days <= 0,
+      post = Number.isFinite(days) && days <= 0,
       clear =
         post &&
         p.nutritionCleared &&
@@ -14182,7 +14197,7 @@ document.getElementById('focusRestBtn').onclick = () => {
       day(p.clearanceDate) >= day(surgeryDate) &&
       p.clearanceDate <= today;
     if (post && !p.maintenanceForRecovery) p.maintenanceCalories = null;
-    const phase = post ? (clear ? 'rebuild' : 'heal') : 'prepare',
+    const phase = !Number.isFinite(days) ? 'heal' : post ? (clear ? 'rebuild' : 'heal') : 'prepare',
       finalGoal = PROFILE.goalWeightLb,
       preGoal = 219.9,
       target = phase === 'prepare' ? preGoal : finalGoal,
@@ -16923,10 +16938,10 @@ function closePrevious(){let v=closures(),d=dayLocal(),changed=false;let days=ne
 function persist(mutator){let v=read();if(!Array.isArray(v.entries))v.entries=[];if(!mutator(v))return false;try{localStorage.setItem(KEY,JSON.stringify(v));window.nzNutritionReloadFromCloud?.();window.dispatchEvent(new Event('nz-nutrition-local-saved'));draw();return true}catch(e){alert('Unable to save changes. Please export a backup.');return false}}
 let editing=null;
 function selected(){return $('nzDay')?.value||dayLocal()}
-function trend(day,rows,t){let v=read(),prev=(v.entries||[]).filter(x=>x.day===shift(day,-1)),p=totals(prev),target=v.targets||{},lines=[];
+function trend(day,rows,t){if(!rows.length)return 'No food recorded for this date. Intake and energy balance are unknown.';let v=read(),prev=(v.entries||[]).filter(x=>x.day===shift(day,-1)),p=totals(prev),target=v.targets||{},lines=[];
 if(prev.length)lines.push('Versus yesterday: '+(t.cal-p.cal>=0?'+':'')+fmt(t.cal-p.cal)+' kcal, '+(t.protein-p.protein>=0?'+':'')+fmt(t.protein-p.protein)+'g protein.');
 if(target.protein)lines.push('Protein goal: '+fmt(t.protein/num(target.protein)*100)+'% reached.');
-if(target.calories)lines.push('Calories: '+fmt(t.cal-num(target.calories))+' kcal relative to target.');
+if(target.calories)lines.push('Logged calories compared with guide: '+fmt(t.cal-num(target.calories))+' kcal (not measured energy balance).');
 if(!rows.length)lines.push('No foods recorded for this date.');
 return lines.join(' ')}
 function draw(){const root=$('nzDailyReview');if(!root)return;closePrevious();let day=selected(),v=read(),all=v.entries||[],rows=all.filter(x=>x.day===day),t=totals(rows),closed=closures()[day],today=dayLocal();
@@ -17302,7 +17317,7 @@ let draft=[],busy=false;
 function sums(items){return ['cal','protein','carbs','fat'].reduce((a,k)=>(a[k]=Math.round(items.reduce((n,x)=>n+(Number(x[k])||0),0)*10)/10,a),{})}
 function renderHistory(){const d=read(),entries=Array.isArray(d.entries)?d.entries:[],targets=d.targets||{};const recent=entries.filter(x=>!x.deleted);const day=recent.filter(x=>x.day===today());const t=sums(day);const last7=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-i);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')});const days=last7.map(x=>({date:x,foods:recent.filter(e=>e.day===x)}));const logged=days.filter(x=>x.foods.length);const avg=logged.length?Math.round(logged.reduce((n,x)=>n+sums(x.foods).cal,0)/logged.length):null;const remaining=targets.calories!=null?Math.round(Number(targets.calories)-t.cal):null;const protein=targets.protein!=null?Math.round(Number(targets.protein)-t.protein):null;
  const history=$('nzConvHistory');if(!history)return;
- history.innerHTML=`<strong>Today's macro picture</strong><div class="nzConvLine">${t.cal} kcal · ${t.protein}g protein · ${t.carbs}g carbs · ${t.fat}g fat</div><div class="nzConvNote">${remaining===null?'Set a calorie target in Nutrition to see remaining calories.':remaining>=0?remaining+' kcal remaining toward your target.':Math.abs(remaining)+' kcal above your target.'} ${protein===null?'':protein>0?protein+'g protein remaining.':'Protein target reached.'}</div><div class="nzConvNote">7-day average: ${avg===null?'No logged days':avg+' kcal per logged day ('+logged.length+' of 7 days logged)'}. ${logged.length<5?'Limited history: do not treat this as a full-week average.':''}</div><div class="nzConvNote">${remaining!=null&&protein!=null&&remaining>0&&protein>0?'Next meal: prioritize a protein-rich option within your remaining calorie budget.':remaining!=null&&remaining<0?'No need to compensate aggressively tomorrow. Return to your usual plan.':'Keep logging meals to improve near-term guidance.'}</div>`;
+ history.innerHTML=`<strong>Today's macro picture</strong><div class="nzConvLine">${t.cal} kcal · ${t.protein}g protein · ${t.carbs}g carbs · ${t.fat}g fat</div><div class="nzConvNote">${!day.length?'No food logged; intake unknown.':remaining===null?'Set a calorie target in Nutrition to see remaining calories.':remaining>=0?remaining+' kcal remaining toward your target.':Math.abs(remaining)+' kcal above your target.'} ${protein===null?'':protein>0?protein+'g protein remaining.':'Protein target reached.'}</div><div class="nzConvNote">7-day average: ${avg===null?'No logged days':avg+' kcal per logged day ('+logged.length+' of 7 days logged)'}. ${logged.length<5?'Limited history: do not treat this as a full-week average.':''}</div><div class="nzConvNote">${remaining!=null&&protein!=null&&remaining>0&&protein>0?'Next meal: prioritize a protein-rich option within your remaining calorie budget.':remaining!=null&&remaining<0?'No need to compensate aggressively tomorrow. Return to your usual plan.':'Keep logging meals to improve near-term guidance.'}</div>`;
 }
 const MACROS=['cal','protein','carbs','fat','fiber'];
 const numberWords={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,half:.5,quarter:.25};
@@ -17405,7 +17420,7 @@ const dayTotals=(entries,date)=>entries.filter(x=>x.day===date&&!x.deleted&&!x.d
 function spark(entries){let vals=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let date=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;vals.push(dayTotals(entries,date).cal)}
 let m=Math.max(1,...vals),points=vals.map((v,i)=>`${i*20},${27-v/m*22}`).join(' ');return `<svg viewBox="0 0 120 30" role="img" aria-label="Past seven days calorie totals"><polyline points="${points}" fill="none" stroke="#97d5b7" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function renderInto(el,modal=false){if(!el)return;let d=read(),entries=Array.isArray(d.entries)?d.entries:[],v=dayTotals(entries,today()),t=d.targets||{},calTarget=num(t.calories),proteinTarget=num(t.protein),left=Math.max(0,calTarget-v.cal);
-let ratio=calTarget?`${fmt(left)} remaining of ${fmt(calTarget)} kcal target`:'Set a calorie target in Nutrition settings';
+let ratio=!entries.some(x=>x.day===today()&&!x.deleted&&!x.deletedAt)?'No food logged · intake unknown':calTarget?`${fmt(left)} remaining of ${fmt(calTarget)} kcal target`:'Set a calorie target in Nutrition settings';
 const carbsTarget=num(t.carbs),fatTarget=num(t.fat);
 const mac=(label,v,target,color)=>`<div class="nzQMacro"><small>${label}</small><b>${fmt(v)}<small> g${target?' / '+fmt(target):''}</small></b><div class="nzQMiniTrack"><i style="width:${target?pct(v,target):Math.min(100,v/150*100)}%;background:${color}"></i></div></div>`;
 el.innerHTML=`${modal?'<div class="nzQHeading">TODAY AT A GLANCE</div>':''}<div class="nzQBig">${fmt(v.cal)} <span>kcal logged</span></div><div class="nzQTrack"><div class="nzQFill" style="width:${pct(v.cal,calTarget)}%"></div></div><div class="nzQFine">${ratio}${calTarget&&v.cal>calTarget?' · '+fmt(v.cal-calTarget)+' over target':''}</div><div class="nzQRow">${mac('PROTEIN',v.protein,proteinTarget,'#9bd7bc')}${mac('CARBS',v.carbs,carbsTarget,'#87b6ca')}${mac('FAT',v.fat,fatTarget,'#d4bd8d')}</div><div class="nzQWeek"><span>7-day intake trend${!entries.length?' · No meals yet':''}</span>${spark(entries)}</div>`}
@@ -17472,10 +17487,10 @@ function weights(){let r=weightRows(),last=r.at(-1),today=localDate(),stages=[22
  let next=stages.find(x=>x<last.weight);let recent=r.filter(x=>days(x.date,today)<=60),span=recent.length>1?days(recent[0].date,recent.at(-1).date):0,age=days(last.date,today),slope=null,forecast=null,valid=recent.length>=4&&span>=14&&age<=7;
  if(valid){let xs=recent.map(x=>days(recent[0].date,x.date)),ys=recent.map(x=>x.weight),mx=xs.reduce((a,b)=>a+b,0)/xs.length,my=ys.reduce((a,b)=>a+b,0)/ys.length,den=xs.reduce((n,x)=>n+(x-mx)**2,0);slope=den?xs.reduce((n,x,i)=>n+(x-mx)*(ys[i]-my),0)/den*7:null;valid=slope!==null&&slope<-.15&&slope>=-1.5}
  if(valid&&next){let weeks=(last.weight-next)/(-slope),eta=shift(last.date,Math.ceil(weeks*7));forecast={weeks,eta}}
- let start=227.1,overall=Math.max(0,Math.min(100,(start-last.weight)/(start-185)*100)),stg=next||185;
- let html=`<div class="nzMHRow"><div><div class="nzMHEyebrow">Latest check-in</div><div class="nzMHWeight">${fmt(last.weight,1)} <span style="font-size:13px;color:#b1c6cb">lb</span></div></div><div style="text-align:right"><div class="nzMHEyebrow">Next stagegate</div><div class="nzMHWeight">${next?fmt(next):'Reached'} <span style="font-size:13px;color:#b1c6cb">${next?'lb':'185 lb goal'}</span></div></div></div><div class="nzMHStage"><span>227.1</span><div class="nzMHTrack"><i style="width:${overall}%"></i></div><span>185</span></div><div class="nzMHMuted" style="margin-top:8px">${next?fmt(last.weight-next,1)+' lb to '+next+' lb':'Your long-term stagegate is met.'} · Check-in ${last.date}</div>`;
- if(next){if(forecast){let surgery='2026-11-20',cross=forecast.eta>=surgery;html+=`<div class="nzMHFoot"><div class="nzMHEyebrow">Trend-only projection</div><div class="nzMHMetric">${fmt(forecast.weeks,1)} weeks <span style="font-size:13px;color:#b1c6cb">at ${fmt(-slope,1)} lb/week</span></div><div class="nzMHMuted">Illustrative arrival around ${forecast.eta}. Based on ${recent.length} check-ins across ${Math.round(span)} days; not an expected outcome or a calorie-to-weight conversion.${cross?' Surgery/recovery can change the trajectory; do not use this estimate as a recovery-phase target.':''}</div></div>`}else html+=`<div class="nzMHFoot"><div class="nzMHEyebrow">Projection not yet reliable</div><div class="nzMHMuted">A trend estimate needs at least four recent weigh-ins spanning 14 days, including one within the past week, and a plausible downward trend. Keep recording weights; incomplete data stay incomplete.</div></div>`
- if(today<'2026-11-20'&&last.weight>219.9){let n=Math.max(1,days(today,'2026-11-20')),pace=(last.weight-219.9)*7/n;html+=`<div class="nzMHFoot"><div class="nzMHMuted">Pre-op milestone: below 220 lb by Nov 20 · mathematically requires ${fmt(pace,1)} lb/week from this reading. ${pace>1.5?'This is faster than a conservative pace; prioritize surgery readiness and ask your care team rather than forcing the target.':'This is a planning reference, not a prescription.'}</div></div>`}}
+ let start=Number(safe(APP).surgeryPlan?.weightJourney?.baseline)||r[0]?.weight||last.weight,overall=start>185?Math.max(0,Math.min(100,(start-last.weight)/(start-185)*100)):0,stg=next||185;
+ let html=`<div class="nzMHRow"><div><div class="nzMHEyebrow">Latest check-in</div><div class="nzMHWeight">${fmt(last.weight,1)} <span style="font-size:13px;color:#b1c6cb">lb</span></div></div><div style="text-align:right"><div class="nzMHEyebrow">Next stagegate</div><div class="nzMHWeight">${next?fmt(next):'Reached'} <span style="font-size:13px;color:#b1c6cb">${next?'lb':'185 lb goal'}</span></div></div></div><div class="nzMHStage"><span>${fmt(start,1)}</span><div class="nzMHTrack"><i style="width:${overall}%"></i></div><span>185</span></div><div class="nzMHMuted" style="margin-top:8px">${next?fmt(last.weight-next,1)+' lb to '+next+' lb':'Your long-term stagegate is met.'} · Check-in ${last.date}</div>`;
+ if(next){if(forecast){let surgery=safe(APP).surgeryPlan?.date||'',cross=!!surgery&&forecast.eta>=surgery;html+=`<div class="nzMHFoot"><div class="nzMHEyebrow">Trend-only projection</div><div class="nzMHMetric">${fmt(forecast.weeks,1)} weeks <span style="font-size:13px;color:#b1c6cb">at ${fmt(-slope,1)} lb/week</span></div><div class="nzMHMuted">Illustrative arrival around ${forecast.eta}. Based on ${recent.length} check-ins across ${Math.round(span)} days; not an expected outcome or a calorie-to-weight conversion.${cross?' Surgery/recovery can change the trajectory; do not use this estimate as a recovery-phase target.':''}</div></div>`}else html+=`<div class="nzMHFoot"><div class="nzMHEyebrow">Projection not yet reliable</div><div class="nzMHMuted">A trend estimate needs at least four recent weigh-ins spanning 14 days, including one within the past week, and a plausible downward trend. Keep recording weights; incomplete data stay incomplete.</div></div>`
+ if(safe(APP).surgeryPlan?.date&&today<safe(APP).surgeryPlan.date&&last.weight>219.9){let n=Math.max(1,days(today,safe(APP).surgeryPlan.date)),pace=(last.weight-219.9)*7/n;html+=`<div class="nzMHFoot"><div class="nzMHMuted">Pre-op milestone: below 220 lb by your configured date · mathematically requires ${fmt(pace,1)} lb/week from this reading. ${pace>1.5?'This is faster than a conservative pace; prioritize surgery readiness and ask your care team rather than forcing the target.':'This is a planning reference, not a prescription.'}</div></div>`}}
  return html}
 function render(){let mount=$('nzMacroHorizons');if(!mount)return;let data=nutrition(),rows=grouped(data.entries,windowDays),found=rows.filter(x=>x.logged),m=metrics[metric],target=number(data.targets[m.target]),avg=found.length?found.reduce((n,r)=>n+r[metric],0)/found.length:null;let totalsText=found.length?`Average ${fmt(avg)} ${m.unit} across ${found.length} logged day${found.length===1?'':'s'}.`:'No logged days in this period.';let controls=['cal','protein','carbs','fat'].map(k=>`<button type="button" data-metric="${k}" aria-pressed="${metric===k}">${metrics[k].label}</button>`).join('');mount.innerHTML=`<section class="nzMHSection"><div class="nzMHHead"><span class="nzMHEyebrow">History · actual logged intake</span><div class="nzMHControls"><button data-range="7" aria-pressed="${windowDays===7}">7D</button><button data-range="30" aria-pressed="${windowDays===30}">30D</button></div></div><div class="nzMHControls" aria-label="Select macro trend">${controls}</div>${found.length?chart(rows,metric,target):'<div class="nzMHMissing">Log meals to begin your trend.</div>'}<div class="nzMHLegend"><span><i class="nzMHDot" style="background:${m.color}"></i>${m.label}</span>${target>0?'<span>Dashed line · '+fmt(target)+' '+m.unit+' target</span>':''}</div><p class="nzMHMuted">${totalsText} ${found.length<windowDays?'Missing days are excluded from the average and shown as gaps.':''} Numbers reflect logged foods, not confirmed full-day consumption.</p></section><section class="nzMHSection"><div class="nzMHHead"><span class="nzMHEyebrow">Weight · stagegate outlook</span><span class="nzMHMuted">Observed + projected</span></div>${weights()}</section>`}
 function init(){let panel=$('nzNutritionModal')?.querySelector('.nzPanel');if(!panel||$('nzMacroHorizons'))return;let host=document.createElement('section');host.id='nzMacroHorizons';let q=$('nzQModal');(q||panel.firstElementChild).after(host);host.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.metric){metric=b.dataset.metric;render()}if(b.dataset.range){windowDays=Number(b.dataset.range);render()}});render()}
@@ -17639,7 +17654,7 @@ const m=tile('nzKpiWeightSpark');if(m)m.innerHTML=spark(series,null);
 text('nzKpiWeightFoot',last?`Last weigh-in ${last[0]}`:'No saved weigh-in');
 let stagegate=220;try{const configured=Number(state?.surgeryPlan?.targetWeightLb);if(configured>0)stagegate=configured}catch{}
 text('nzKpiWeightStage',last?`Next target: ${stagegate} lb · ${Math.max(0,last[1]-stagegate).toFixed(1)} lb gap`:'Log weight to see your stagegate');}
-function agenda(){let ag=null;try{ag=state?.autopilotAgenda}catch{};if(!ag?.days?.length&&!ag?.date){try{ag=JSON.parse(localStorage.getItem('autopilot.agenda.v325')||'null')}catch{}}
+function agenda(){let ag=null;try{ag=state?.autopilotAgenda}catch{};if(!ag?.days?.length&&!ag?.date){try{ag=JSON.parse(localStorage.getItem('nonzero.autopilot.agenda.v325')||localStorage.getItem('autopilot.agenda.v325')||'null')}catch{}}
 const day=localDay(),today=(ag?.days||[]).find(d=>d.date===day)||(ag?.date===day?ag:null);
 let timeline=null;try{timeline=NonZeroSuite.timeline(ag,new Date(),false)}catch{}
 const next=timeline?.next;
@@ -17862,9 +17877,9 @@ function saveTargets(){const t=form();if(t.calories<1200||t.calories>4500||t.pro
 try{const d=read();d.targets={...(d.targets||{}),...t};localStorage.setItem(KEY,JSON.stringify(d));localStorage.setItem(BACKUP,JSON.stringify({...t,mode:'custom',updatedAt:new Date().toISOString()}));window.dispatchEvent(new Event('nz-nutrition-local-saved'));$('nzMacroTargetSheet').hidden=true;render();}catch(e){$('nzTargetError').textContent='Could not save: '+e.message}}
 function period(){let hour=new Date().getHours();if(hour>=20||hour<3)return 'evening';if(hour>=15&&hour<19)return 'afternoon';return 'day'}
 function guidance(t,tot){const rem=Math.round(t.calories-tot.calories),p=Math.round(t.protein-tot.protein),which=period();if(which==='afternoon')return {tag:'AFTERNOON CHECK-IN',title:'Make the next choice intentional',message:rem>0?'The late-afternoon snack window is here. If hungry, choose a planned snack with protein and a portion you enjoy. Log it once, then move on.':'You have reached your calorie guide. Check whether you are hungry and choose a satisfying, balanced option if needed.'};if(which==='evening')return {tag:'EVENING RESET',title:'Finish the day with intention',message:'Before seconds or sweets, check hunger and satisfaction. Portion what you want, enjoy it without distraction, and log it. One evening never defines your progress.'};return {tag:'TODAY’S MOMENTUM',title:'Make today’s progress visible',message:tot.calories===0?'Log your meals as the day unfolds. The goal is consistency, not perfection.':'Your plan is a guide. Protect energy and protein through regular meals; a single snack does not undo the day.'}}
-function render(){const area=$('nzMacroRings');if(!area)return;const t=targets(),v=values(),info=guidance(t,v.tot);
+function render(){const area=$('nzMacroRings');if(!area)return;const t=targets(),v=values(),info=v.count?guidance(t,v.tot):{tag:'NO LOGS',title:'Log your first food',message:'Food intake is unknown until you record it.'};
 // Explicitly show remaining allowance; never display negative remainder as if it were available.
-for(const [key,label,unit] of keys){const metric=key==='calories'?'cal':key;const node=area.querySelector('[data-ring="'+metric+'"]');if(!node)continue;const eaten=v.tot[key],goal=t[key],remaining=goal-eaten;const status=node.querySelector('.nzRingStatus');if(status)status.textContent=(remaining>=0?pretty(remaining)+' '+unit+' left':pretty(-remaining)+' '+unit+' above')+' · goal '+pretty(goal);node.dataset.above=remaining<0?'true':'false';node.setAttribute('aria-label',label+': '+pretty(eaten)+' of '+pretty(goal)+' '+unit+'. '+(remaining>=0?pretty(remaining)+' remaining':pretty(-remaining)+' above target')+'. Open 14-day history');}
+for(const [key,label,unit] of keys){const metric=key==='calories'?'cal':key;const node=area.querySelector('[data-ring="'+metric+'"]');if(!node)continue;const eaten=v.tot[key],goal=t[key],remaining=goal-eaten;const status=node.querySelector('.nzRingStatus');if(status)status.textContent=!v.count?'Not logged · goal '+pretty(goal):(remaining>=0?pretty(remaining)+' '+unit+' left':pretty(-remaining)+' '+unit+' above')+' · goal '+pretty(goal);node.dataset.above=remaining<0?'true':'false';node.setAttribute('aria-label',label+': '+pretty(eaten)+' of '+pretty(goal)+' '+unit+'. '+(remaining>=0?pretty(remaining)+' remaining':pretty(-remaining)+' above target')+'. Open 14-day history');}
 const foot=$('nzRingFoot');if(foot)foot.textContent=(v.count?v.count+' foods logged today':'Nothing logged yet today')+' · Suggested initial targets can be changed any time';
 const tag=$('nzCoachTime'),headline=$('nzCoachHeadline'),msg=$('nzCoachMessage');if(tag)tag.textContent=info.tag;if(headline)headline.textContent=info.title;if(msg)msg.textContent=info.message;
 const cal=$('nzCoachCalories'),prot=$('nzCoachProtein');if(cal)cal.textContent=v.tot.calories<=t.calories?pretty(t.calories-v.tot.calories):pretty(v.tot.calories-t.calories);if(prot)prot.textContent=v.tot.protein<=t.protein?pretty(t.protein-v.tot.protein)+'g':pretty(v.tot.protein-t.protein)+'g';const ca=$('nzCoachCalLabel'),pa=$('nzCoachProteinLabel');if(ca)ca.textContent=v.tot.calories<=t.calories?'Calories remaining':'Above calorie target';if(pa)pa.textContent=v.tot.protein<=t.protein?'Protein remaining':'Above protein target';
@@ -18394,7 +18409,7 @@ return !!mini;
 }
 function render(){const mini=$('nzTodayMacroSummary');if(!mini)return;const {sums,targets,count}=state();const radius=32,circ=2*Math.PI*radius;
 for(const m of specs){const value=sums[m.key],goal=N(targets[m.key]),fraction=goal>0?value/goal:0;const fill=mini.querySelector(`[data-fill="${m.key}"]`),pct=mini.querySelector(`[data-pct="${m.key}"]`),txt=mini.querySelector(`[data-value="${m.key}"]`),btn=mini.querySelector(`[data-macro="${m.key}"]`);if(!fill)continue;fill.style.strokeDasharray=String(circ);fill.style.strokeDashoffset=String(circ*(1-Math.min(1,Math.max(0,fraction))));pct.textContent=goal>0?Math.round(fraction*100)+'%':'—';txt.textContent=goal>0?`${Math.round(value)} / ${Math.round(goal)}g`:`${Math.round(value)}g · set goal`;btn.setAttribute('aria-label',`${m.label} ${Math.round(value)} grams of ${goal?Math.round(goal)+' gram goal':'no target set'}. Open Nutrition`)}
-const actual=sums.cal,target=N(targets.calories),value=$('nzThermoValue'),fill=$('nzThermoFill'),note=$('nzThermoNote'),rail=mini.querySelector('.nzCalorieRail');const display=Math.round(actual).toLocaleString();value.innerHTML=target?`${display} <small>/ ${Math.round(target).toLocaleString()} kcal</small>`:`${display} <small>kcal · target not set</small>`;fill.style.width=(target?Math.min(100,actual/target*100):0)+'%';fill.dataset.over=target&&actual>target?'yes':'no';rail.setAttribute('aria-valuenow',String(target?Math.min(100,Math.round(actual/target*100)):0));rail.setAttribute('aria-valuetext',target?`${Math.round(actual)} of ${Math.round(target)} kilocalories`:'No calorie goal set');note.textContent=target?(actual<=target?`${Math.round(target-actual).toLocaleString()} kcal remaining · ${count} ${count===1?'food':'foods'} logged`:`${Math.round(actual-target).toLocaleString()} kcal above target · ${count} ${count===1?'food':'foods'} logged`):'Set a calorie goal in Nutrition to see your daily allowance.';
+const actual=sums.cal,target=N(targets.calories),value=$('nzThermoValue'),fill=$('nzThermoFill'),note=$('nzThermoNote'),rail=mini.querySelector('.nzCalorieRail');const display=Math.round(actual).toLocaleString();value.innerHTML=target?`${display} <small>/ ${Math.round(target).toLocaleString()} kcal</small>`:`${display} <small>kcal · target not set</small>`;fill.style.width=(target?Math.min(100,actual/target*100):0)+'%';fill.dataset.over=target&&actual>target?'yes':'no';rail.setAttribute('aria-valuenow',String(target?Math.min(100,Math.round(actual/target*100)):0));rail.setAttribute('aria-valuetext',target?`${Math.round(actual)} of ${Math.round(target)} kilocalories`:'No calorie goal set');note.textContent=!count?'No food logged · intake unknown':target?(actual<=target?`${Math.round(target-actual).toLocaleString()} kcal remaining · ${count} ${count===1?'food':'foods'} logged`:`${Math.round(actual-target).toLocaleString()} kcal above target · ${count} ${count===1?'food':'foods'} logged`):'Set a calorie goal in Nutrition to see your daily allowance.';
 const rings=$('nzMacroRings');if(rings){const h=rings.querySelector('.nzRingHeader h2');if(h)h.textContent='Daily nutrition · goals';const tags=rings.querySelectorAll('.nzRingUnit');for(const tag of tags){const key=tag.getAttribute('data-ring');if(!key)continue;const label=key==='cal'?'Calories':key[0].toUpperCase()+key.slice(1);const unit=key==='cal'?'kcal':'g';const goal=N(targets[key==='cal'?'calories':key]);const val=sums[key];const caption=tag.querySelector('.nzRingCaption');if(caption)caption.textContent=label;const status=tag.querySelector('.nzRingStatus');if(status)status.textContent=goal?`${Math.round(val)} / ${Math.round(goal)} ${unit}`:`${Math.round(val)} ${unit} · set goal`;let goalLine=tag.querySelector('.nzRingGoalLine');if(!goalLine){goalLine=document.createElement('span');goalLine.className='nzRingGoalLine';tag.append(goalLine)}goalLine.textContent=goal?`${Math.round(val)} / ${Math.round(goal)} ${unit}`:`${Math.round(val)} ${unit} · Set goal`;tag.setAttribute('aria-label',`${label} ${Math.round(val)} of ${goal?Math.round(goal):'unset'} ${unit}. View 14-day trend`);}}
 }
 let queued=false;function schedule(){if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(make())render()})}
@@ -18483,7 +18498,7 @@ function render(){if(!$('nzWeightCenter'))return;const state=read(),all=daily(),
 let hist=$('wcHistory');hist.replaceChildren();for(const r of allRaw.slice(-8).reverse()){let li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('b');a.textContent=`${fmtDate(r.date)} · ${origin(r)}`;b.textContent=Number(r.weightLb).toFixed(1)+' lb';li.append(a,b);hist.append(li)}
 if(!latest){$('wcGoal').textContent='Set your starting weight';$('wcGoalDetail').textContent='Your next milestone will appear here.';$('wcPace').textContent='Add a reading to begin.';$('wcSafety').textContent='Goal guidance uses trends, not one-day fluctuations.';$('wcProgressFill').style.width='0%';$('wcSteps').replaceChildren();$('wcTrendCaption').textContent='No valid weight readings stored on this device.';graph(all,null);return}
 const {goal,long}=milestones(Number(latest.weightLb),state);let remaining=Math.max(0,Number(latest.weightLb)-goal),prev=goal+5,progress=Math.min(100,Math.max(0,(prev-Number(latest.weightLb))/5*100));$('wcGoal').textContent=goal.toFixed(0)+' lb';$('wcGoalDetail').textContent=remaining>0?`${remaining.toFixed(1)} lb to next 5-lb milestone · long-term ${long} lb`:`Milestone reached · long-term ${long} lb`;$('wcProgressFill').style.width=progress+'%';const steps=$('wcSteps');steps.replaceChildren();for(let g=Math.min(goal+5,Math.ceil(Number(latest.weightLb)/5)*5);g>=Math.max(long,goal-10);g-=5){const chip=document.createElement('span');chip.className='wc-step'+(g===goal?' next':g>Number(latest.weightLb)?' done':'');chip.textContent=g+' lb'+(g===goal?' · next':g>Number(latest.weightLb)?' · passed':'');steps.append(chip)}let range=all.filter(r=>timestamp(r.date)>=timestamp(dateKey())-30*86400000),unique=range.length,trend=unique>=2?Number(range.at(-1).weightLb)-Number(range[0].weightLb):null;$('wcTrendCaption').textContent=trend===null?'Add another weigh-in to see your trend.':`${trend>0?'+':''}${trend.toFixed(1)} lb from first to latest logged day in this 30-day period · ${unique} days logged`;
-const eventDate='2026-11-20',hold=timestamp(dateKey())<=timestamp('2027-01-15')&&timestamp(dateKey())>=timestamp('2026-11-06');const guidance=hold?'Surgery and recovery take priority. NONZERO will not prescribe a compensatory calorie deficit during this period.':`For context, 0.5–1 lb/week usually corresponds to roughly a 250–500 kcal/day average energy gap. Actual needs must be calibrated using intake and multiweek weight trends.`;$('wcPace').textContent=remaining>0?`At a gradual 0.5–1 lb/week, this step could take roughly ${Math.ceil(remaining)}–${Math.ceil(remaining*2)} weeks. This is a planning range, not a deadline.`:'The next goal will update as new readings arrive.';$('wcSafety').textContent=guidance;graph(all,goal);}
+const eventDate=state.surgeryPlan?.date||'',hold=NonZeroRecoverySafety.hold(state,dateKey());const guidance=hold?'Surgery and recovery take priority. NONZERO will not prescribe a compensatory calorie deficit during this period.':`For context, 0.5–1 lb/week usually corresponds to roughly a 250–500 kcal/day average energy gap. Actual needs must be calibrated using intake and multiweek weight trends.`;$('wcPace').textContent=remaining>0?`At a gradual 0.5–1 lb/week, this step could take roughly ${Math.ceil(remaining)}–${Math.ceil(remaining*2)} weeks. This is a planning range, not a deadline.`:'The next goal will update as new readings arrive.';$('wcSafety').textContent=guidance;graph(all,goal);}
 function save(){const e=$('wcValue'),date=$('wcDate').value,w=Number(e.value);if(!e.value||!Number.isFinite(w)||w<50||w>700||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)||date>dateKey()){receipt('Enter a valid weight in lb and a date no later than today.',true);return}const old=history().find(x=>x.id==='manual-weight-'+date);if(old&&Math.abs(Number(old.weightLb)-w)>.049&&!window.confirm('Replace the manual weight recorded for '+fmtDate(date)+'?'))return;const input=$('readinessWeightInput'),dt=$('readinessWeightDate'),submit=$('saveReadinessWeight');if(!input||!dt||!submit){receipt('Weight storage unavailable. Nothing was saved.',true);return}input.value=w.toFixed(1);dt.value=date;submit.click();const now=history().find(x=>x.id==='manual-weight-'+date);if(!now||Math.abs(Number(now.weightLb)-w)>.05){receipt('Could not verify this save on your phone. Please retry.',true);return}receipt('Saved '+w.toFixed(1)+' lb for '+fmtDate(date)+' on this phone. Cloud status is separate.');e.value='';$('wcEntry').open=false;render()}
 async function sync(){const b=$('wcSync');if(checking)return;if(typeof cloudReady!=='function'||!cloudReady()){receipt('Cloud is not connected. Your local weight history is unchanged.',true);return}checking=true;b.disabled=true;b.textContent='Checking…';receipt('Checking NONZERO cloud for existing readings…');try{const ok=await pullCloudState({force:true});receipt(ok?'Cloud check finished. Confirm the Apple Health source above.':'Cloud check did not finish. Local history is preserved.',!ok)}catch{receipt('Could not connect. Local weight history is preserved.',true)}finally{checking=false;b.disabled=false;b.textContent='Check sync';render()}}
 function navigate(){document.querySelector('[data-tab="History"]')?.click();setTimeout(()=>{$('nzWeightCenter')?.scrollIntoView({block:'start',behavior:'smooth'});render()},100)}
@@ -18806,7 +18821,7 @@ setTimeout(attachCoachObservers,2400);window.addEventListener('nz-nutrition-clou
    Adjustment requires data coverage, weight trend, >=7-day spacing, and no perioperative hold. */
 (()=>{'use strict';
 const FOOD='nonzero.nutrition.v1',STATE='hipPrehabV2',AUDIT='nonzero.adaptive.goals.v1',BACKUP='nonzero.coach.macro-targets.v1';
-const STAGE={day:'2026-11-20',weight:220},SURGERY='2026-11-20';
+const STAGE={get day(){return read(STATE).surgeryPlan?.date||''},get weight(){return Number(read(STATE).surgeryPlan?.targetWeightLb)||220}},SURGERY=read(STATE).surgeryPlan?.date||'';
 const $=id=>document.getElementById(id);
 function read(k,fallback={}){try{return JSON.parse(localStorage.getItem(k)||'null')??fallback}catch{return fallback}}
 function store(k,v){localStorage.setItem(k,JSON.stringify(v))}
@@ -18820,7 +18835,7 @@ const targetFrom=d=>{const t=d.targets||{};return {calories:finite(t.calories)||
 function meals(){const d=read(FOOD),by=new Map();for(const x of d.entries||[]){if(x?.deleted||x?.deletedAt||!/^\d{4}-\d\d-\d\d$/.test(x.day||'')||days(day(),x.day)<1||days(day(),x.day)>28)continue;let v=by.get(x.day)||{day:x.day,cal:0,protein:0,carbs:0,fat:0,count:0,mealTypes:new Set()};if(Number.isFinite(Number(x.cal))&&Number(x.cal)>=0){v.cal+=Number(x.cal);v.protein+=Number(x.protein)||0;v.carbs+=Number(x.carbs)||0;v.fat+=Number(x.fat)||0;v.count++;if(x.meal)v.mealTypes.add(String(x.meal).toLowerCase());}by.set(x.day,v)}return [...by.values()].map(v=>({...v,mealTypes:v.mealTypes.size,complete:v.count>=4&&v.cal>=1000&&v.mealTypes.size>=2})).sort((a,b)=>a.day.localeCompare(b.day))}
 function weights(){const s=read(STATE),rows=Array.isArray(s.bodyMeasurements)?s.bodyMeasurements:[],by=new Map();for(const r of rows){const d=(r.date||'').slice(0,10),val=finite(r.weightLb);if(!/^\d{4}-\d\d-\d\d$/.test(d)||!val||val<80||val>500||days(day(),d)<0||days(day(),d)>90)continue;const old=by.get(d);if(!old||Number(r.at||0)>Number(old.at||0))by.set(d,{date:d,value:val,at:r.at})}return [...by.values()].sort((a,b)=>a.date.localeCompare(b.date))}
 function trend(ws){if(ws.length<5||days(ws.at(-1).date,ws[0].date)<14)return null;const last=ws.at(-1).date,first=ws.filter(w=>days(last,w.date)>=14&&days(last,w.date)<=35);const recent=ws.filter(w=>days(last,w.date)<=7);if(first.length<2||recent.length<2)return null;const a=median(first.map(w=>w.value)),b=median(recent.map(w=>w.value));const midFirst=first[Math.floor(first.length/2)].date,midLast=recent[Math.floor(recent.length/2)].date;const span=days(midLast,midFirst);if(span<10)return null;return {weekly:round((a-b)*7/span,.1),latest:b,readings:ws.length,span:days(ws.at(-1).date,ws[0].date)} }
-function compute(){const today=day(),food=read(FOOD),prior=read(AUDIT,{enabled:true,history:[]}),current=targetFrom(food),rows=meals(),valid=rows.filter(x=>x.complete&&days(today,x.day)<=21),ws=weights(),tw=trend(ws),surgeryDays=days(today,SURGERY),onHold=surgeryDays>=-21&&surgeryDays<=42;
+function compute(){const today=day(),food=read(FOOD),prior=read(AUDIT,{enabled:true,history:[]}),current=targetFrom(food),rows=meals(),valid=rows.filter(x=>x.complete&&days(today,x.day)<=21),ws=weights(),tw=trend(ws),surgeryDays=days(today,read(STATE).surgeryPlan?.date||''),onHold=NonZeroRecoverySafety.hold(read(STATE),today);
 const avg14=valid.filter(x=>days(today,x.day)<=14),calories14=avg14.length>=7?round(avg14.reduce((a,x)=>a+x.cal,0)/avg14.length):null;
 const reasons=[];if(onHold)reasons.push('Perioperative nutrition hold');if(valid.length<10)reasons.push('Need 10 adequately logged days in the last 21');if(!tw)reasons.push('Need at least 5 weight readings spanning 14+ days');if(!calories14)reasons.push('Need 7 complete food-log days in the last 14');if(prior.enabled===false)reasons.push('Automatic adjustments turned off');const custom=read(BACKUP);if(custom.mode==='custom'&&custom.updatedAt&&Date.now()-Date.parse(custom.updatedAt)<14*86400000)reasons.push('Recent manual goal adjustment protected for 14 days');
 const sufficient=valid.length>=10&&tw&&calories14!=null;
@@ -18858,7 +18873,7 @@ function stageText(s){if(days(s.today,STAGE.day)<=0){const latest=s.weightTrend?
 function render(force=false){const panel=$('nzAdaptivePanel');if(!panel)return;const s=compute(),hash=JSON.stringify([s.current,s.calories14,s.validCount,s.weightTrend,s.onHold,s.prior.enabled,s.prior.lastAppliedDay]);if(!force&&hash===latestHash)return;latestHash=hash;
 $('nzAdaptiveCal').textContent=Math.round(s.current.calories).toLocaleString();$('nzAdaptiveTrend').textContent=s.weightTrend?(s.weightTrend.weekly>=0?'−':'+')+Math.abs(s.weightTrend.weekly).toFixed(1)+' lb/wk':'Learning';
 $('nzAdaptiveSwitch').textContent=s.prior.enabled===false?'Resume adjustments':'Pause adjustments';
-if(s.onHold){$('nzAdaptiveStatus').textContent='RECOVERY HOLD';$('nzAdaptiveSummary').textContent='Your targets stay stable around your November 20 surgery. Adequate nutrition and your surgical team’s guidance come first.'}
+if(s.onHold){$('nzAdaptiveStatus').textContent='RECOVERY HOLD';$('nzAdaptiveSummary').textContent='Your targets stay stable during your configured recovery period. Adequate nutrition and your surgical team’s guidance come first.'}
 else if(s.prior.enabled===false){$('nzAdaptiveStatus').textContent='PAUSED';$('nzAdaptiveSummary').textContent='Automatic changes are paused. Your saved calorie and macro goals remain active.'}
 else if(!s.next||s.validCount<10){$('nzAdaptiveStatus').textContent='LEARNING';$('nzAdaptiveSummary').textContent='Current goals are starting estimates. I need sufficiently complete food logs and reliable weight trends before recommending a change.'}
 else {$('nzAdaptiveStatus').textContent='WEEKLY REVIEW';$('nzAdaptiveSummary').textContent='Your recent eating pattern and weight trend inform a gradual, capped weekly adjustment. No next-day calorie penalties.'}
@@ -18890,7 +18905,7 @@ function foodHistory(){const entries=parse(FOOD,{}).entries||[],valid=[];for(con
 function daySummary(entries){const by=new Map();for(const r of entries){let x=by.get(r.day)||{day:r.day,cal:0,protein:0,counts:0,late:0,mealNames:new Set(),timed:0};x.cal+=r.cal;x.protein+=Math.max(0,numeric(r.protein));x.counts++;if(r.meal)x.mealNames.add(String(r.meal).toLowerCase());const timestamp=r.eatenAt||r.loggedAt||r.createdAt||r.at;const t=timestamp?new Date(timestamp):null;const hour=t&&Number.isFinite(t.getTime())?t.getHours():null;if(hour!==null){x.timed++;if(hour>=19)x.late+=r.cal;}by.set(r.day,x)}return [...by.values()].map(x=>({...x,mealCount:x.mealNames.size,likelyComplete:x.counts>=4&&x.cal>=1000&&x.mealNames.size>=2})).sort((a,b)=>a.day.localeCompare(b.day));}
 function savedMeals(){const result=parse(MEALS,[]);return (Array.isArray(result)?result:[]).filter(x=>x?.name&&Array.isArray(x.items)&&x.items.length).map(x=>({id:String(x.id),name:String(x.name).slice(0,100),category:String(x.category||'Snack'),cal:x.items.reduce((s,y)=>s+numeric(y.cal)*numeric(y.qty||1),0),protein:x.items.reduce((s,y)=>s+numeric(y.protein)*numeric(y.qty||1),0)}));}
 function stagegate(weight){if(!Number.isFinite(weight))return null;const config=parse(WEIGHT,{}).weightJourney||{},long=limit(numeric(config.goalWeightLb)||LONG_GOAL,80,weight);const next=Math.max(long,Math.floor((weight-.001)/5)*5);return {weight:next,long,remaining:Math.max(0,weight-next)};}
-function isHold(date=day()){return date>='2026-11-06'&&date<='2027-01-15';}
+function isHold(date=day()){return NonZeroRecoverySafety.hold(parse(WEIGHT,{}),date);}
 const activeFeedback=()=>parse(FEEDBACK,[]).filter(x=>x&&typeof x==='object').slice(-120);
 function feedbackCount(type,outcome){return activeFeedback().filter(x=>x.type===type&&x.outcome===outcome&&ageDays(x.day)>=0&&ageDays(x.day)<=14).length}
 function compute(ctx={}){const date=ctx.date||day(),hour=ctx.hour??localHour(),weight=weightHistory(),last=weight.at(-1),stage=stagegate(last?Number(last.weightLb):NaN),trend=weightTrend(weight),food=foodHistory(),sums=daySummary(food),today=sums.find(s=>s.day===date)||{cal:0,protein:0,counts:0},complete=sums.filter(s=>s.likelyComplete&&ageDays(s.day)<=21&&s.day!==date),recent=complete.filter(s=>ageDays(s.day)<=14),goals=parse(FOOD,{}).targets||{},calTarget=limit(numeric(goals.calories)||2200,1200,4500),proteinTarget=limit(numeric(goals.protein)||170,40,300),highDay=complete.filter(s=>s.cal>calTarget+300).length,lateWithData=sums.filter(x=>x.day!==date&&ageDays(x.day)<=21&&x.timed>=2),latePattern=lateWithData.length>=5&&lateWithData.filter(x=>x.late>400).length>=Math.ceil(lateWithData.length*.6),meals=savedMeals(),hold=ctx.hold??isHold(date),dataReliable=recent.length>=7&&!!trend;
@@ -18898,7 +18913,7 @@ const recovered=hold,pace=trend?.lbPerWeek??null;
 let eta=null;if(stage&&pace!==null&&pace>.15&&!hold)eta=Math.ceil(stage.remaining/pace*7);
 let kind='establish',headline='Build a reliable picture',explanation='Log meals and weigh in consistently so NONZERO can learn your true pace. No guesses about habits before the data supports them.',primary='Log a meal',secondary='See your weight trend',action='log',altAction='weight';
 const skipType=type=>feedbackCount(type,'dismissed')>=2;
-if(hold){kind='recovery';headline='Protect recovery and consistency';explanation='Your upcoming hip procedure and recovery take priority. Follow your surgical team’s activity and nutrition guidance; there is no calorie catch-up requirement.';const prefs=parse(WEIGHT,{}).suitePreferences?.familyRhythm||{regularTakeoutDays:['Fri','Sat']};if((prefs.regularTakeoutDays||[]).includes(new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'})))explanation+=' If takeout is likely tonight, choose a nourishing dinner you enjoy before the evening gets busy.';primary='Plan a balanced meal';action='meals';secondary='View weight journey';altAction='weight'}
+if(hold){kind='recovery';headline='Protect recovery and consistency';explanation='Your recovery and clinician-approved plan take priority. Follow your surgical team’s activity and nutrition guidance; there is no calorie catch-up requirement.';const prefs=parse(WEIGHT,{}).suitePreferences?.familyRhythm||{regularTakeoutDays:['Fri','Sat']};if((prefs.regularTakeoutDays||[]).includes(new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'})))explanation+=' If takeout is likely tonight, choose a nourishing dinner you enjoy before the evening gets busy.';primary='Plan a balanced meal';action='meals';secondary='View weight journey';altAction='weight'}
 else if(hour>=15&&hour<21&&!skipType('takeout')&&(()=>{const settings=parse(WEIGHT,{}),rhythm=settings.suitePreferences?.familyRhythm||{regularTakeoutDays:['Fri','Sat']},weekday=new Date(date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short'}),planned=(settings.autopilotAgenda?.days||[]).find(x=>x.date===date)?.dinner;return (rhythm.regularTakeoutDays||['Fri','Sat']).includes(weekday)||/take.?out|pickup|restaurant/i.test(String(planned?.name||planned?.title||''));})()){
  const settings=parse(WEIGHT,{}),planned=(settings.autopilotAgenda?.days||[]).find(x=>x.date===date)?.dinner;kind='takeout';headline='Decide on dinner before it decides for you';explanation=(planned?.name?'AutoPilot has dinner planned: '+String(planned.name).slice(0,70)+'. ':'Your family rhythm suggests takeout may be likely tonight. ')+'Choose something satisfying that supports your protein goal. No calorie payback tomorrow.';primary='Choose a saved meal';action='meals';secondary='Log dinner';altAction='log';}
  else if(hour>=19&&today.cal>calTarget+150&&!skipType('evening')){kind='evening';headline='Close the day without compensation';explanation='Today’s logged intake is above your calorie guide. Return to regular meals tomorrow; there is no need to restrict food or add punishment workouts.';primary='Plan tomorrow’s meals';action='meals';secondary='Review my macros';altAction='nutrition'}
@@ -19342,9 +19357,9 @@ const actions=node('div','nzUxActions',null,v);button('Quick check-in',actions,(
 }
 function mount(){makeStyle();sheet();const grid=$('nzKpiDashboard'),landing=$('tabToday')?.querySelector('.todayLanding');if(!grid||!landing)return;
 let actions=$('nzUxActions');if(!actions){actions=node('div',null,null,landing);actions.id='nzUxActions';actions.innerHTML='<button id="nzUxLog" type="button">＋ Log food<small>Describe · Search · Scan · Photo</small></button><button id="nzUxSaved" type="button">Saved meals<small>One-tap repeat</small></button><button id="nzUxBuild" type="button">Save a meal<small>Group today’s foods</small></button>';grid.after(actions);$('nzUxLog').onclick=()=>appOpen();$('nzUxSaved').onclick=meals;$('nzUxBuild').onclick=saveMeal;}
-if(!$('nzUxCoachLink')){const coachBtn=node('button',null,'Explore Coach & behavior insights  →',landing);coachBtn.id='nzUxCoachLink';const where=$('nz7212Coach')||$('nzTodayInsights');if(where)where.before(coachBtn);else actions.after(coachBtn);coachBtn.onclick=()=>open('coach')}
+if(!$('nzUxCoachLink')){const coachBtn=node('button',null,'Behavior & nutrition coaching',landing);coachBtn.id='nzUxCoachLink';const where=$('nz7212Coach')||$('nzTodayInsights');if(where)where.before(coachBtn);else actions.after(coachBtn);coachBtn.onclick=()=>open('coach')}
 const bind=(id,k)=>{const e=$(id);if(!e||e.dataset.nzUxBound)return;e.dataset.nzUxBound='1';e.setAttribute('role',e.tagName==='BUTTON'?'button':'button');if(e.tagName!=='BUTTON'){e.tabIndex=0;e.addEventListener('keydown',x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();open(k)}})}e.addEventListener('click',x=>{if(x.target.closest('button,input,select,a,textarea') && x.target.closest('button,input,select,a,textarea')!==e)return;x.preventDefault();x.stopImmediatePropagation();open(k)},true)};
-for(const [id,k] of [['nzKpiMacroTile','cal'],['nzKpiProteinTile','protein'],['nzKpiWeightTile','coach'],['nzNutritionCard','cal'],['nz7212Coach','coach'],['nzMacroRings','cal']])bind(id,k);
+for(const [id,k] of [['nzMacroRings','cal']])bind(id,k);
 for(const id of ['nzTodayMacroSummary']){const box=$(id);if(box&&!box.dataset.nzUxBound){box.dataset.nzUxBound='1';box.addEventListener('click',e=>{const target=e.target.closest('.nzTodayMacroMini');if(!target)return;const index=[...box.querySelectorAll('.nzTodayMacroMini')].indexOf(target);open(['protein','carbs','fat'][index]||'cal')},true)}}
 const legacy=$('nzPremiumActions');if(legacy)legacy.style.display='none';
 // Replace outdated Noom-specific presentation without mutating enum values in persisted coaching data.
@@ -19613,59 +19628,13 @@ body.nz3Keyboard{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!imp
 @media(max-width:359px){.tabbar button{font-size:10px!important;letter-spacing:-.03em!important}.tabbar{left:4px!important;right:4px!important}#nz3Menu .nz3Panel{padding:11px}}
 @media(prefers-reduced-motion:reduce){#nz3Menu *{transition:none!important;animation:none!important}}
 `;
-let active='Today',lastFocus=null, menuOpen=false;
-function btn(label,fn,where,id){const b=document.createElement('button');b.type='button';b.textContent=label;if(id)b.id=id;b.addEventListener('click',fn);where.append(b);return b}
-function navActive(kind){active=kind;for(const b of document.querySelectorAll('.tabbar button')){const is=(kind==='Today'&&b.dataset.tab==='Today')||(kind==='Train'&&b.dataset.tab==='Plan')||(kind==='Food'&&b.id==='nzNutritionNav')||(kind==='Insights'&&b.id==='nz3InsightsNav')||(kind==='Coach'&&b.id==='nz3CoachNav');b.classList.toggle('active',is);if(['nz3InsightsNav','nz3CoachNav','nzNutritionNav'].includes(b.id)||['Today','Plan'].includes(b.dataset.tab))b.setAttribute('aria-current',is?'page':'false')}}
-function analytics(kind){const t=window.NONZERO_UX_ANALYTICS_TEST;if(t?.open){t.open(kind);return true}return false}
-function food(){const b=$('nzNutritionNav');if(b){b.click();navActive('Food')} }
-function coach(){q('[data-tab="Today"]')?.click();if(!analytics('coach'))q('[data-tab="Coach"]')?.click();navActive('Coach')}
-function insights(){q('[data-tab="Today"]')?.click();if(!analytics('cal'))q('[data-tab="History"]')?.click();navActive('Insights')}
-function closeMenu(){const m=$('nz3Menu');if(m)m.hidden=true;menuOpen=false;lastFocus?.focus?.({preventScroll:true});lastFocus=null}
-function openMenu(){const m=$('nz3Menu');if(!m)return;lastFocus=document.activeElement;m.hidden=false;menuOpen=true;$('nz3MenuClose')?.focus({preventScroll:true})}
-function menuRoute(fn){closeMenu();fn()}
-function buildMenu(){if($('nz3Menu'))return;const m=document.createElement('div');m.id='nz3Menu';m.hidden=true;m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','NONZERO tools and settings');m.innerHTML='<div class="nz3Panel"><div class="nz3Top"><h2>Tools & settings</h2><button id="nz3MenuClose" type="button">Close ✕</button></div><div id="nz3MenuItems"></div><small>Connections and Wall controls stay here when not needed. Your records, cloud keys, and workout settings are unchanged.</small></div>';document.body.append(m);
- $('nz3MenuClose').addEventListener('click',closeMenu);m.addEventListener('click',e=>{if(e.target===m)closeMenu()});
- const v=$('nz3MenuItems');
- btn('Connections & cloud',()=>menuRoute(()=>{$('homeConnections')?.click()}),v,'nz3Connections');
- btn('Wall remote',()=>menuRoute(()=>{const b=q('#tabToday .todayHeader .nzWallInlineButton')||q('.nzWallInlineButton')||$('wallModeBtn');b?.click()}),v,'nz3WallRemote');
- btn('Progress & workout history',()=>menuRoute(()=>q('[data-tab="History"]')?.click()),v,'nz3History');
- btn('AutoPilot family schedule',()=>menuRoute(()=>{const b=$('suiteViewFamily');if(b)b.click();else window.open('https://luka731chris.github.io/AutoPilot/','_blank','noopener')}),v,'nz3Family');
- btn('Advanced settings',()=>menuRoute(()=>q('[data-tab="Settings"]')?.click()),v,'nz3Settings');
- btn('More diagnostics',()=>menuRoute(()=>$('nzMoreNav')?.click()),v,'nz3More');
-}
-function updateGlobalMenu(){const button=$('nz3FloatingMenu');if(!button)return;const onToday=!$('tabToday')?.classList.contains('hidden')&&(!$('nzNutritionModal')||$('nzNutritionModal').hidden);button.hidden=onToday;}
-function shell(){const hd=q('#tabToday .todayHeader');if(!hd||$('nz3HeadTools'))return;
- const st=document.createElement('style');st.id='nz3Style';st.textContent=css;document.head.append(st);
- const tools=document.createElement('div');tools.id='nz3HeadTools';const status=document.createElement('span');status.id='nz3Cloud';status.setAttribute('aria-label','Cloud status available in Connections');status.title='Cloud status: open Connections for live verification';status.textContent='◌';tools.append(status);btn('⋯',openMenu,tools,'nz3MenuBtn').setAttribute('aria-label','Tools and settings');hd.append(tools);
- buildMenu();
- if(!$('nz3FloatingMenu')){const global=btn('⋯',openMenu,document.body,'nz3FloatingMenu');global.setAttribute('aria-label','Tools and settings');global.hidden=true;}
- const todayTab=$('tabToday');if(todayTab&&!todayTab.dataset.nz3MenuObserve){todayTab.dataset.nz3MenuObserve='1';new MutationObserver(updateGlobalMenu).observe(todayTab,{attributes:true,attributeFilter:['class']})}
- const modalTab=$('nzNutritionModal');if(modalTab&&!modalTab.dataset.nz3MenuObserve){modalTab.dataset.nz3MenuObserve='1';new MutationObserver(updateGlobalMenu).observe(modalTab,{attributes:true,attributeFilter:['hidden']})}
- updateGlobalMenu();
- const version=hd.querySelector('.flowBrand small');if(version&&!version.dataset.nz3Qa){version.dataset.nz3Qa='1';version.textContent=version.textContent.trim()+' · QA3'}
- const nav=q('.tabbar');if(nav){const history=nav.querySelector('[data-tab="History"]');const more=$('nzMoreNav');if(history)history.setAttribute('aria-hidden','true');if(more)more.setAttribute('aria-hidden','true');
- if(!$('nz3InsightsNav'))btn('Insights',insights,nav,'nz3InsightsNav');
- if(!$('nz3CoachNav'))btn('Coach',coach,nav,'nz3CoachNav');
- const all=nav.querySelectorAll('button');for(const b of all){if(['Today','Plan'].includes(b.dataset.tab))b.addEventListener('click',()=>navActive(b.dataset.tab==='Today'?'Today':'Train'));if(b.id==='nzNutritionNav')b.addEventListener('click',()=>navActive('Food'))}
- navActive('Today');}
- const workout=q('#tabToday .flowPlan');if(workout&&!$('nz3ContextWall')){const e=document.createElement('div');e.id='nz3ContextWall';e.hidden=true;e.innerHTML='<span>Workout controls</span><button type="button" id="nz3WorkoutWall">Wall remote</button>';workout.append(e);$('nz3WorkoutWall').onclick=()=>{(q('#tabToday .todayHeader .nzWallInlineButton')||q('.nzWallInlineButton')||$('wallModeBtn'))?.click()}}
- $('nzNutritionModal')?.querySelector('.nzPanel')?.style.setProperty('padding-bottom','160px','important');
- updateContext();updateViewport();
-}
-function updateContext(){const box=$('nz3ContextWall');if(!box)return;const mode=(document.body.dataset.todayScene||'').toLowerCase();const workoutMode=/(workout|performance|ride|active|session)/.test(mode);const text=($('homeStart')?.textContent||'').toLowerCase();const session=!!q('#rideRemote:not([hidden])');box.hidden=!(workoutMode||session||(/end workout|pause workout|resume workout/.test(text)))}
 function updateViewport(){document.documentElement.style.setProperty('--nz3-chrome-gap',isStandalone()?'0px':(matchMedia('(orientation: landscape)').matches?'30px':'38px'));
- const activeElement=document.activeElement;const editing=activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(activeElement.tagName);const vv=window.visualViewport;const cramped=!!(vv&&vv.height<window.innerHeight*0.73);document.body.classList.toggle('nz3Keyboard',!!(editing&&cramped));
-}
-function init(){shell();updateContext();updateViewport();updateGlobalMenu()}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();for(const ms of [400,1500,3000])setTimeout(init,ms);
-window.addEventListener('resize',updateViewport);window.addEventListener('orientationchange',()=>setTimeout(updateViewport,200));window.visualViewport?.addEventListener('resize',updateViewport);document.addEventListener('focusin',()=>setTimeout(updateViewport,50));document.addEventListener('focusout',()=>setTimeout(updateViewport,180));document.addEventListener('visibilitychange',()=>{if(!document.hidden)init()});
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuOpen){e.preventDefault();closeMenu()}if(e.key==='Tab'&&menuOpen){const b=[...$('nz3Menu').querySelectorAll('button')].filter(x=>x.offsetParent!==null);const first=b[0],last=b.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
-function bindAnalyticsClose(){const m=$('nzUxOverlay');if(!m||m.dataset.nz3Observe)return;m.dataset.nz3Observe='1';new MutationObserver(()=>{if(m.hidden&&['Coach','Insights'].includes(active))navActive('Today')}).observe(m,{attributes:true,attributeFilter:['hidden']})}
-for(const ms of [600,1700,3200])setTimeout(bindAnalyticsClose,ms);
-const watcher=new MutationObserver(()=>{if(document.hidden)return;updateContext()});if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>watcher.observe(document.body,{attributes:true,attributeFilter:['data-today-scene'],subtree:false}));else watcher.observe(document.body,{attributes:true,attributeFilter:['data-today-scene'],subtree:false});
-window.NONZERO_QA3_TEST={init,openMenu,closeMenu,navActive,insights,coach,food,updateContext,updateViewport};
+const a=document.activeElement,v=window.visualViewport;document.body.classList.toggle('nz3Keyboard',!!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&v&&v.height<innerHeight*.73));}
+function init(){if(!$('nz3Style')){const st=document.createElement('style');st.id='nz3Style';st.textContent=css;document.head.append(st)}updateViewport()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+window.addEventListener('resize',updateViewport);window.visualViewport?.addEventListener('resize',updateViewport);
+document.addEventListener('focusin',()=>setTimeout(updateViewport,50));document.addEventListener('focusout',()=>setTimeout(updateViewport,180));
 })();
-
 </script>
 
 <style id="nzQA4ViewportFit">
@@ -19736,75 +19705,9 @@ body .tabbar > button{min-width:0!important;overflow-wrap:normal!important}
 #nzConvAlternatives{display:grid;gap:8px;margin:8px 0}#nzConvAlternatives p{font-size:13px;color:#c8d8df;margin:6px 0}#nzConvAlternatives .nzConvCandidate{display:block;width:100%;text-align:left;min-height:48px;padding:12px;border-radius:12px;border:1px solid #66838b;background:#173840;color:#f1faf7;font:inherit}#nzConvAlternatives .nzConvCandidate:focus-visible{outline:3px solid #9ee6ce;outline-offset:2px}
 </style>
 
-<div id="nzWallQuick" data-health="unknown">
-  <button type="button" id="nzWqToggle" class="nz-wq-pill" aria-expanded="false" aria-controls="nzWqPanel" aria-label="Wall status and diagnostics"><span class="nz-wq-dot"></span><span id="nzWqLabel">Wall · Checking</span></button>
-  <section id="nzWqPanel" class="nz-wq-panel" hidden aria-label="Pi Systems Health quick access">
-    <div class="nz-wq-head"><strong>Pi Wall</strong><button type="button" class="nz-wq-close" id="nzWqClose" aria-label="Close">×</button></div>
-    <div id="nzWqDetail" class="nz-wq-note">Wall heartbeat status is checked through your existing cloud connection.</div>
-    <button type="button" class="nz-wq-main" id="nzWqOpen">Systems Health &amp; Flight Recorder</button>
-    <button type="button" class="nz-wq-secondary" id="nzWqCheck">Refresh Wall status</button>
-    <label for="nzWqAddress">Pi address (saved on this device)</label><input id="nzWqAddress" type="text" inputmode="url" autocomplete="off" spellcheck="false" value="192.168.1.208" placeholder="192.168.1.208" />
-    <div id="nzWqFeedback" class="nz-wq-feedback" role="status">Connect to the same home network as the Pi to open local diagnostics.</div>
-  </section>
-</div>
-<script id="nz-wall-quick-script">
-(()=>{'use strict';
-const root=document.getElementById('nzWallQuick'),toggle=document.getElementById('nzWqToggle'),panel=document.getElementById('nzWqPanel'),label=document.getElementById('nzWqLabel'),detail=document.getElementById('nzWqDetail'),address=document.getElementById('nzWqAddress'),feedback=document.getElementById('nzWqFeedback');
-const KEY='nonzero.pi.quickAccess.address.v1';
-try{address.value=localStorage.getItem(KEY)||'192.168.1.208'}catch(_){}
-function base(){let v=address.value.trim();if(!v)throw Error('Enter the Pi address.');if(!/^https?:\/\//i.test(v))v='http://'+v;let u=new URL(v);if(!/^https?:$/.test(u.protocol)||!u.hostname||u.username||u.password)throw Error('Enter a valid Pi IP address or hostname.');if(!u.port)u.port='8787';return u.origin}
-function save(){try{localStorage.setItem(KEY,address.value.trim())}catch(_){}}
-function openPanel(on){panel.hidden=!on;toggle.setAttribute('aria-expanded',String(on));if(on)refresh()}
-toggle.addEventListener('click',()=>openPanel(panel.hidden));document.getElementById('nzWqClose').addEventListener('click',()=>openPanel(false));
-address.addEventListener('change',()=>{save();feedback.textContent='Pi address saved.'});
-document.getElementById('nzWqOpen').addEventListener('click',()=>{try{save();let url=base()+'/diagnostics';let w=window.open(url,'_blank','noopener,noreferrer');if(!w)window.location.href=url;feedback.textContent='Opening '+url}catch(e){feedback.textContent=e.message}});
-document.getElementById('nzWqCheck').addEventListener('click',async()=>{feedback.textContent='Refreshing cloud Wall heartbeat…';try{if(typeof fetchWallHealth==='function')await fetchWallHealth();refresh();feedback.textContent='Wall heartbeat checked. This does not test the Pi local web port.'}catch(e){feedback.textContent='Status check failed: '+e.message}});
-function refresh(){try{let h=typeof systemHealth!=='undefined'?systemHealth:null;let isFresh=!!h?.wall;let seen=!!h?.lastCheckedAt;let status=isFresh?'ok':seen?'bad':'unknown';root.dataset.health=status;label.textContent=isFresh?'Wall · Online':seen?'Wall · Attention':'Wall · Unverified';detail.textContent=isFresh?'Recent Wall heartbeat received via Cloudflare. Local diagnostics may still be unreachable.':seen?'No fresh Wall heartbeat. Open diagnostics or check Pi network connection.':'Waiting for Wall heartbeat. This is not a direct Pi connection test.'}catch(_){root.dataset.health='unknown';label.textContent='Wall · Unverified'}}
-refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
-})();
-</script>
-
-<style id="nzIntegratedDiagnosticsStyles">
-#nzDiagOverlay[hidden]{display:none!important}#nzDiagOverlay{position:fixed;inset:0;z-index:2147483600;background:#0b121d;color:#eaf6f5;overflow:auto;overscroll-behavior:contain;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}#nzDiagOverlay *{box-sizing:border-box}#nzDiagOverlay .nzdc{max-width:720px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 17px calc(30px + env(safe-area-inset-bottom))}#nzDiagOverlay .nzdcTop{display:flex;justify-content:space-between;align-items:center;gap:10px}#nzDiagOverlay .nzdcBrand{letter-spacing:.19em;font-size:11px;color:#8de8d9;font-weight:800}#nzDiagOverlay h2{font-size:clamp(30px,7vw,44px);letter-spacing:-.05em;margin:12px 0 8px;color:#f1faf9}#nzDiagOverlay h3{font-size:17px;margin:0 0 8px}#nzDiagOverlay p{color:#abc1ca;font-size:13px;line-height:1.5}#nzDiagOverlay .nzdcGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}#nzDiagOverlay .nzdcTile,#nzDiagOverlay .nzdcCard{background:#142333;border:1px solid #2b4051;border-radius:16px;padding:16px}#nzDiagOverlay .nzdcTile small{font-size:11px;color:#9eb8c3;letter-spacing:.05em}#nzDiagOverlay .nzdcTile strong{display:block;font-size:17px;margin-top:10px;overflow-wrap:anywhere}#nzDiagOverlay button{min-height:46px;padding:12px 14px;border-radius:11px;border:1px solid #45616a;background:#243b49;color:#f1faf9;font-weight:750;font-size:14px;cursor:pointer}#nzDiagOverlay button:disabled{opacity:.5}#nzDiagOverlay button.nzdcPrimary{background:#8de8d9;color:#102b31;border-color:#8de8d9;width:100%}#nzDiagOverlay .nzdcActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}#nzDiagOverlay .nzdcActions button{width:100%}#nzDiagOverlay .nzdcClose{background:transparent;border-color:#435768;min-width:70px}#nzDiagOverlay .nzdcNote{color:#9fb8c4;font-size:12px}#nzDiagOverlay .nzdcStatus{min-height:32px;padding:10px 0;color:#b6d2d8;font-size:13px}#nzDiagOverlay pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:370px;overflow:auto;font-size:12px;line-height:1.5;color:#d7e7e9;background:#09141e;border-radius:10px;padding:12px}#nzDiagOverlay input{width:100%;min-height:44px;border-radius:10px;border:1px solid #45616a;background:#0b1926;color:white;font-size:16px;padding:12px}#nzDiagOverlay .nzdcCode{margin:12px 0}#nzDiagOverlay .nzdcCode label{display:block;font-size:12px;color:#b8cbd0;margin-bottom:7px}#nzDiagOverlay .nzdcLink{background:transparent!important;color:#8de8d9!important;border:0!important;text-decoration:underline;font-size:12px}#nzDiagOverlay .nzdcFoot{margin-top:16px}#nzDiagOverlay .nzdcHidden{display:none!important}
-
-/* Workout history: one component-owned control row, no global overrides */
+<style>/* Workout history: one component-owned control row, no global overrides */
 .nzWorkoutHistoryTools{display:grid;gap:8px;margin:12px 0 16px}.nzWorkoutHistoryTools input{width:100%;min-height:44px;border-radius:10px;padding:10px 12px}.sessionTimeCell .nzDeleteWorkout{border:1px solid #a43d3d;color:#f3b2b2;background:transparent;margin-left:6px}.sessionRow{min-height:56px}
 </style>
-<section id="nzDiagOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="nzDiagTitle"><div class="nzdc">
-<div class="nzdcTop"><span class="nzdcBrand">NONZERO / SYSTEMS</span><button class="nzdcClose" type="button" id="nzDiagClose">Done ✕</button></div>
-<h2 id="nzDiagTitle">Systems Health<span style="color:#8de8d9">.</span></h2><p>Wall health, watchdog evidence, flight recordings and archived diagnostic reports.</p>
-<div class="nzdcGrid"><div class="nzdcTile"><small>PI WALL</small><strong id="nzDiagPi">Not checked</strong></div><div class="nzdcTile"><small>WATCHDOG</small><strong id="nzDiagWatch">Not checked</strong></div><div class="nzdcTile"><small>CLOUD STATE</small><strong id="nzDiagCloud">Not checked</strong></div><div class="nzdcTile"><small>REPORT ARCHIVE</small><strong id="nzDiagArchive">Not checked</strong></div></div>
-<div class="nzdcCard"><h3>Diagnostic Command Center</h3><p class="nzdcNote">Your existing Wall authorization can be reused. No new pairing code is generated here.</p>
-<div class="nzdcCode"><label for="nzDiagCode">Wall remote access code (only if needed)</label><input id="nzDiagCode" type="password" autocomplete="off" placeholder="Leave blank if already saved on this phone"></div>
-<button type="button" class="nzdcPrimary" id="nzSystemRecovery">Open Wall recovery controls</button><p class="nzdcNote">Connect to home Wi-Fi. Opens the authenticated local Pi control center for repair, restart and reboot.</p><button type="button" class="nzdcPrimary" id="nzDiagRun">Run Full Diagnostics</button>
-<div class="nzdcActions"><button type="button" id="nzDiagWatchBtn">Check Watchdog</button><button type="button" id="nzDiagCapture">Capture Flight Recorder</button><button type="button" id="nzDiagHistory">Saved Reports</button><button type="button" id="nzDiagDownload">Download ZIP</button></div>
-<div id="nzDiagStatus" class="nzdcStatus" role="status" aria-live="polite">Ready. Requires the Pi diagnostics service on your home network.</div><pre id="nzDiagResults" hidden></pre><div id="nzDiagReports"></div>
-<div class="nzdcFoot"><button type="button" class="nzdcLink" id="nzDiagFallback">Open local Pi diagnostics (reliable fallback)</button><button type="button" class="nzdcLink" id="nzDiagForget">Forget saved diagnostic code</button></div>
-<p class="nzdcNote">When NONZERO is hosted on HTTPS, Safari may block direct requests to the Pi's HTTP service. If that happens, use the local diagnostics fallback; the Pi backend and its report archive still work. Uploading this HTML alone does not install Pi-side watchdog endpoints.</p></div></div></section>
-<script id="nz-integrated-diagnostics">
-(()=>{'use strict';
-const $=id=>document.getElementById(id),overlay=$('nzDiagOverlay'),KEY='nonzero.wall.diagnostics.code.v1';
-function host(){const v=$('nzWqAddress')?.value?.trim()||'192.168.1.208';const u=new URL(/^https?:\/\//i.test(v)?v:'http://'+v);if(!u.port)u.port='8787';if(u.username||u.password||!['http:','https:'].includes(u.protocol))throw Error('Invalid Pi address');return u.origin}
-function code(){let v=$('nzDiagCode').value.trim();if(v)return v;try{return localStorage.getItem(KEY)||''}catch(_){return ''}}
-function save(v){try{localStorage.setItem(KEY,v)}catch(_){}}
-function status(v){$('nzDiagStatus').textContent=v}
-function show(v){overlay.hidden=!v;document.body.style.overflow=v?'hidden':'';if(v){try{const v=localStorage.getItem(KEY);if(v)status('Saved Wall authorization found. Ready to run diagnostics.')}catch(_){}}}
-function fallback(){window.location.href=host()+'/diagnostics'}
-async function req(path,method='GET'){const c=code();if(!c)throw Error('Enter your existing Wall remote access code once, or open local diagnostics.');let r;try{r=await fetch(host()+path,{method,headers:{'X-NONZERO-DIAGNOSTIC-CODE':c},cache:'no-store',signal:AbortSignal.timeout(18000)})}catch(e){throw Error('Safari could not reach the Pi API from this page (possibly HTTPS/HTTP browser restrictions). Tap “Open local Pi diagnostics” below. '+e.message)}if(r.status===401||r.status===403)throw Error('Code rejected. Use the current Wall remote access code. Do not reset cloud pairing.');if(!r.ok)throw Error('Pi returned HTTP '+r.status+' — this endpoint may require the Pi backend update.');save(c);return r}
-async function execute(btn,task){btn.disabled=true;try{await task()}catch(e){status(e.message)}finally{btn.disabled=false}}
-function result(data){const p=$('nzDiagResults');p.hidden=false;p.textContent=JSON.stringify(data,null,2)}
-$('nzWqOpen').onclick=()=>{document.getElementById('nzWqPanel').hidden=true;$('nzWqToggle').setAttribute('aria-expanded','false');show(true)};
-$('nzSystemRecovery').onclick=()=>{try{fallback()}catch(e){status(e.message)}};
-$('nzDiagClose').onclick=()=>show(false);$('nzDiagFallback').onclick=()=>{try{fallback()}catch(e){status(e.message)}};
-$('nzDiagForget').onclick=()=>{try{localStorage.removeItem(KEY)}catch(_){}$('nzDiagCode').value='';status('Saved diagnostic authorization cleared. Existing Wall pairing is unchanged.')};
-$('nzDiagRun').onclick=()=>execute($('nzDiagRun'),async()=>{status('Running full diagnostic audit…');const d=await(await req('/api/diagnostics/summary')).json();result(d);$('nzDiagPi').textContent='Audit received';$('nzDiagCloud').textContent='See detailed results';status('Audit complete. Details displayed below.')});
-$('nzDiagWatchBtn').onclick=()=>execute($('nzDiagWatchBtn'),async()=>{status('Checking watchdog…');const d=await(await req('/api/diagnostics/watchdog')).json();result(d);$('nzDiagWatch').textContent='Report received';status('Watchdog status received.')});
-$('nzDiagCapture').onclick=()=>execute($('nzDiagCapture'),async()=>{status('Capturing flight recorder…');const d=await(await req('/api/diagnostics/capture','POST')).json();result(d);status('Capture completed. View Saved Reports to download.')});
-$('nzDiagHistory').onclick=()=>execute($('nzDiagHistory'),async()=>{status('Loading report archive…');const d=await(await req('/api/diagnostics/archive')).json();const root=$('nzDiagReports');root.replaceChildren();if(!Array.isArray(d))throw Error('Unexpected archive response');$('nzDiagArchive').textContent=d.length+' saved';for(const item of d){if(!/^[a-zA-Z0-9_.-]+\.zip$/.test(item.name))continue;const b=document.createElement('button');b.type='button';b.style.cssText='display:block;width:100%;margin-top:8px;text-align:left';b.textContent=item.name+' · Download';b.onclick=()=>execute(b,async()=>{const r=await req('/api/diagnostics/archive/download?name='+encodeURIComponent(item.name));await download(r,item.name)});root.appendChild(b)}status('Report history loaded.')});
-async function download(r,name){const blob=await r.blob();const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
-$('nzDiagDownload').onclick=()=>execute($('nzDiagDownload'),async()=>{status('Generating report ZIP…');const r=await req('/api/diagnostics/download');await download(r,'NONZERO-Diagnostic-Report.zip');status('ZIP requested. Check Safari downloads.')});
-})();
-</script>
 <script>
 (()=>{'use strict';const $=id=>document.getElementById(id), names=['Heel slides — 3 × 10 each leg','Lying hip adduction — 3 × 10 each leg','Glute squeezes','Pillow squeezes between knees','Quad extensions with pillow under knee','Supported standing knee raises','Supported standing side leg raises','Supported heel-to-toe raises','Supported standing hamstring curls'], fields=['walking','pain','swelling','confidence','gait'];
 const date=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
@@ -19814,11 +19717,92 @@ const key=()=> 'nz.rehab.v1:'+scope();let data={days:{},pending:{}};let currentS
 function load(){currentScope=scope();try{data=JSON.parse(localStorage.getItem(key())||'null')||{days:{},pending:{}}}catch{data={days:{},pending:{}}}}
 function persist(){localStorage.setItem(key(),JSON.stringify(data))}
 function status(t){$('nzRehabStatus').textContent=t}
-function focus(d){if(d<'2026-12-05')return 'Practice comfortable supported movement and cane-assisted gait.';if(d<'2026-12-09')return 'If symptoms remain stable, discuss gradual walking progression with PT.';if(d==='2026-12-09')return 'Clinical review checkpoint: confirm restrictions and progression.';return 'Continue the cleared routine; add only clinician-approved changes.'}
-function render(){const d=$('nzRehabDate').value,r=data.days[d]||empty();$('nzRehabBody').hidden=!data.enabled;$('nzRehabToggle').textContent=data.enabled?'Return to training':'Enable recovery';$('nzRehabDay').textContent='Post-op day '+Math.round((Date.parse(d)-Date.parse('2026-11-20'))/86400000);$('nzRehabFocus').textContent=focus(d);$('nzRehabList').replaceChildren();names.forEach((n,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:flex;gap:10px;padding:9px 0;align-items:center';c.type='checkbox';c.checked=r.done.includes(i);c.dataset.rehabIndex=i;l.append(c,document.createTextNode(n));$('nzRehabList').append(l)});$('nzRehabMetrics').replaceChildren();fields.forEach(k=>{const l=document.createElement('label'),i=document.createElement('input');l.style.cssText='display:block;margin:8px 0';l.textContent=({walking:'Walking minutes',pain:'Pain (0–10)',swelling:'Swelling (0–10)',confidence:'Confidence (0–10)',gait:'Gait quality (0–10)'})[k];i.type='number';i.min=0;i.max=k==='walking'?1440:10;i.step=1;i.id='nzRehab_'+k;i.value=r[k]??'';l.append(i);$('nzRehabMetrics').append(l)});$('nzRehabHistory').textContent=Object.entries(data.days).sort().reverse().slice(0,14).map(([d,r])=>d+' · '+r.done.length+'/9 · '+(r.walking??'—')+' min').join(' | ')||'No saved days';}
+function focus(d){return 'Continue your clinician-cleared PT plan. Confirm any progression with your physical therapist; the date alone does not establish clearance.';}
+function render(){const d=$('nzRehabDate').value,r=data.days[d]||empty();if(typeof data.enabled==='boolean'){try{localStorage.setItem('nonzero.ui.recovery.v1',String(data.enabled))}catch{}}$('nzRehabBody').hidden=!data.enabled;$('nzRehabToggle').textContent=data.enabled?'Return to training':'Enable recovery';const op=typeof state==='object'?state.surgeryPlan?.date:null,elapsed=op?Math.round((Date.parse(d)-Date.parse(op))/86400000):NaN;$('nzRehabDay').textContent=Number.isFinite(elapsed)?(elapsed<0?'Before procedure · '+(-elapsed)+' days':'Post-op day '+elapsed):'Set your surgery date in Training & recovery settings';$('nzRehabFocus').textContent=focus(d);$('nzRehabList').replaceChildren();names.forEach((n,i)=>{const l=document.createElement('label'),c=document.createElement('input');l.style.cssText='display:flex;gap:10px;padding:9px 0;align-items:center';c.type='checkbox';c.checked=r.done.includes(i);c.dataset.rehabIndex=i;l.append(c,document.createTextNode(n));$('nzRehabList').append(l)});$('nzRehabMetrics').replaceChildren();fields.forEach(k=>{const l=document.createElement('label'),i=document.createElement('input');l.style.cssText='display:block;margin:8px 0';l.textContent=({walking:'Walking minutes',pain:'Pain (0–10)',swelling:'Swelling (0–10)',confidence:'Confidence (0–10)',gait:'Gait quality (0–10)'})[k];i.type='number';i.min=0;i.max=k==='walking'?1440:10;i.step=1;i.id='nzRehab_'+k;i.value=r[k]??'';l.append(i);$('nzRehabMetrics').append(l)});$('nzRehabHistory').textContent=Object.entries(data.days).sort().reverse().slice(0,14).map(([d,r])=>d+' · '+r.done.length+'/9 · '+(r.walking??'—')+' min').join(' | ')||'No saved days';}
 async function request(method,day,value){if(!cloudReady())throw Error('Cloud not configured');const r=await fetch(cloudConfig.endpoint.replace(/\/$/,'')+'/rehab'+(day?'?day='+encodeURIComponent(day):''),{method,headers:{'Content-Type':'application/json','X-NONZERO-Key':cloudConfig.syncKey},body:method==='PUT'?JSON.stringify(value):undefined,signal:AbortSignal.timeout(10000),cache:'no-store'});if(!r.ok)throw Error('Sync '+r.status);return (await r.json()).value}
 async function sync(){if(busy)return;busy=true;const bound=scope();try{if(bound!==currentScope)throw Error('Connection changed; reload before syncing');for(const d of Object.keys(data.pending)){await request('PUT',d==='mode'?null:d,d==='mode'?{enabled:data.enabled}:data.days[d]);if(scope()!==bound)throw Error('Connection changed');delete data.pending[d];persist()}const d=$('nzRehabDate').value;const [m,r]=await Promise.all([request('GET',null),request('GET',d)]);if(scope()!==bound)throw Error('Connection changed');if(m&&!data.pending.mode)data.enabled=m.enabled;if(r&&!data.pending[d])data.days[d]=r;persist();render();status('Cloud confirmed')}catch(e){status('Local records retained · '+e.message)}finally{busy=false}}
 load();$('nzRehabDate').value=date();render();$('nzRehabToggle').onclick=()=>{if(busy||scope()!==currentScope)return;data.enabled=!data.enabled;data.pending.mode=true;persist();render();sync()};$('nzRehabDate').onchange=()=>{render();sync()};$('nzRehabSave').onclick=()=>{if(busy||scope()!==currentScope){status('Wait for sync or reload after changing connection');return}const r=empty();r.done=[...$('nzRehabList').querySelectorAll('input:checked')].map(c=>Number(c.dataset.rehabIndex));for(const k of fields){const i=$('nzRehab_'+k);if(!i.checkValidity()){status('Check metric ranges');return}r[k]=i.value===''?null:Number(i.value)}const d=$('nzRehabDate').value;if(!d)return;data.days[d]=r;data.pending[d]=true;try{persist()}catch{status('Local storage unavailable; not saved');return}render();status(r.pain>=7?'High pain reported: contact your care team if unusual or worsening.':'Saved locally');sync()};$('nzRehabRetry').onclick=sync;sync();
+})();
+</script>
+<style id="nz14Simplified">
+body .tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body.trainingFocus .tabbar,html body.nz3Keyboard .tabbar{display:none!important}
+html body .tabbar>button[data-tab="History"],html body .tabbar>button[data-tab="Settings"]{display:flex!important}
+body .tabbar>button[data-tab="Coach"],body .tabbar>#nzMoreNav, #nz3HeadTools,#nz3FloatingMenu,#nzWallQuick,#nz3ContextWall{display:none!important}
+body[data-page="Coach"] .tabbar>button[data-tab="History"]{background:#27343a!important;color:#f4d35e!important;outline:1px solid #b3954d!important}
+#tabSettings .nz14Group{border:1px solid #39505e;border-radius:16px;background:#112633;margin:12px 0;padding:12px}
+#tabSettings .nz14Group>summary{font-size:16px;font-weight:760;color:#f4d35e;cursor:pointer;padding:10px 4px;min-height:44px}
+#tabSettings .nz14Group>.card{margin:10px 0;padding:12px;background:#142a36}
+#tabSettings .nz14Heading{margin:6px 0 12px;font-size:24px}
+.nz14HealthCard{border:1px solid #496577;border-radius:13px;background:#102630;padding:12px;margin:12px 0}
+#nz14Health{width:100%;display:flex;justify-content:space-between;align-items:center;background:#f4d35e!important;color:#10212b!important;min-height:50px!important;font-weight:800;border-radius:12px}
+.nz14HealthCard details{margin-top:10px}
+.nz14PageSwitch{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0 16px;border:1px solid #41586a;padding:4px;border-radius:13px;background:#132630}
+.nz14PageSwitch button{min-height:44px;border-radius:9px;color:#c5d7dd;background:transparent}
+.nz14PageSwitch button[aria-current="page"]{color:#f4d35e;background:#2a4049;border:1px solid #786a3d}
+#nz14FoodActions{display:grid;grid-template-columns:1fr;gap:8px;margin:12px 0}
+#nz14FoodActions button{min-height:49px}
+#nz14FoodLog{background:#f4d35e!important;color:#10212b!important;font-weight:800}
+#nzUxActions,#nzPremiumActions,#nzQLog,#nzOpenNutrition,#nzTodayAddFood,#nzRingLog,#nzCoachQuick,#nz7210FoodHub,#nzNutritionBack,#nz7211RecoveryPanel,#nzKpiWeightTile,#nzTodayNutrition,#nzAutoPilotToday,#nzKpiStatusTile{display:none!important}
+#tabToday #nzUxCoachLink,#tabToday #nzRhythmHome{display:none!important}
+#tabToday .nzWallInlineButton,#wallModeBtn,#quoteBtn{display:none!important}
+#focusToolbar .ridePhoneOpen{display:inline-flex!important}
+#focusRideViewBtn,#focusSoundtrackBtn,#homeWeek,#nzRhythmLink,#rrPhoneSound,#rrWallSound,#rrPrev,#rrNext{display:none!important}
+body.trainingFocus #rideGoalCard .ridePhoneOpen{display:none!important}
+#nzRemoteAudio,#nzRemoteScenesToggle,#nzRemoteRecovery,#nzRemoteOriginal{display:none!important}
+#nzRemoteDrawer #nzRemoteAdvancedToggle{display:none!important}
+#tabSettings #nz14Remote{width:100%;min-height:48px}
+#nz14FoodActions #nzSavedLibraryEntry,#nz14FoodActions #nzRecipeEntry{margin:0!important}
+#nz14ProgressExtras{margin-bottom:12px}
+#tabToday #nz14TodayLog{width:100%;min-height:48px;margin:8px 0;background:#f4d35e!important;color:#13232b!important;font-weight:750}
+#nz14WallTools{display:grid;gap:8px}
+#nz14WallTools button{min-height:44px}
+#manualWallDetails .wallCommandGrid button:not([data-wall-command="quote-next"]){display:none!important}
+#manualWallDetails .wallCommandGrid label{grid-column:1/-1;display:grid;gap:6px}
+#nz14WallMode{min-height:46px;width:100%}
+#nz14Wall #wallControlsCard>h2{display:none!important}
+</style>
+<script id="nz14CanonicalNavigation">
+(()=>{'use strict';const $=id=>document.getElementById(id),q=s=>document.querySelector(s);
+const tab=t=>q('.tabbar [data-tab="'+t+'"]')?.click();
+const make=(tag,id,text)=>{let e=document.createElement(tag);if(id)e.id=id;if(text)e.textContent=text;return e};
+function button(id,label,act){const b=make('button',id,label);b.type='button';b.onclick=act;return b}
+function progress(){for(const [page,selected] of [['History','History'],['Coach','Coach']]){const root=$('tab'+page);if(!root||root.querySelector('.nz14PageSwitch'))continue;const bar=make('div');bar.className='nz14PageSwitch';for(const [k,l] of [['History','Training & history'],['Coach','Weight & coaching']]){const b=button('',l,()=>tab(k));if(k===selected)b.setAttribute('aria-current','page');bar.append(b)}root.prepend(bar)}
+const coach=$('tabCoach');if(coach&&!$('nz14ProgressExtras')){const x=make('details','nz14ProgressExtras');x.className='card';x.append(make('summary','','Behavior & nutrition coaching'));x.append(button('nz14Behavior','Behavior insights',()=>window.NONZERO_UX_ANALYTICS_TEST?.open('coach')));coach.append(x)}
+}
+function settings(){const root=$('tabSettings');if(!root||$('nz14SettingsTitle'))return;root.prepend(make('h1','nz14SettingsTitle','Settings'));$('nz14SettingsTitle').className='nz14Heading';
+const items=[...root.children].filter(e=>e.matches('section.card,details.card'));
+const group=(id,label,els,open=false)=>{const d=make('details',id);d.className='nz14Group';d.open=open;d.append(make('summary','',label));for(const el of els.filter(Boolean))d.append(el);root.append(d);return d};
+const wall=group('nz14Wall','Garage Wall',[$('wallControlsCard'),$('rokuPairingCard')],true);
+const guided=$('guidedSetupCard'),cloud=items.find(e=>e.querySelector('#cloudSetupDetails'));
+const connection=group('nz14Connections','Connections & sync',[guided,cloud,$('optionalHealth'),$('weightConnectionCard'),items.find(e=>e.querySelector('#pm5ConnectionStatus'))]);
+group('nz14Training','Training & recovery',items.filter(e=>e.querySelector('#startDate,#surgeryDate')));
+group('nz14Data','Data & backup',items.filter(e=>e.parentElement===root));
+const card=$('wallControlsCard'),details=$('manualWallDetails');if(card&&details){
+ const grid=details.querySelector('.wallCommandGrid');if(grid){const lbl=make('label','','Wall mode override');const sel=make('select','nz14WallMode');for(const [v,l] of [['','Choose a mode'],['ambient','Ambient'],['performance','Performance'],['night','Night'],['deep','Deep Hibernate']]){const o=make('option','',l);o.value=v;sel.append(o)}lbl.append(sel);grid.prepend(lbl);sel.onchange=()=>{const command=sel.value;if(!command)return;const b=grid.querySelector('[data-wall-command="'+command+'"]');if(b&&!b.disabled)b.click();sel.value=''}}
+
+ const tool=make('div','nz14WallTools');tool.append(button('nz14Remote','Ride, scene & soundtrack controls',()=>{const b=q('.ridePhoneOpen');if(b)b.click();else $('nzRemoteOpen')?.click()}));details.querySelector('.settingsDisclosureBody')?.append(tool);}
+const key='nonzero.pi.quickAccess.address.v1',a=$('nz14Address');
+try{a.value=localStorage.getItem(key)||'nonzero-pi.local'}catch{a.value='nonzero-pi.local'}
+function url(){let v=a.value.trim();if(!v)throw Error('Enter the Pi address');if(!/^https?:\/\//i.test(v))v='http://'+v;const u=new URL(v);if(u.username||u.password||!['http:','https:'].includes(u.protocol)||u.pathname!=='/'||u.search||u.hash)throw Error('Use a Pi hostname or IP, without a path');if(!u.port)u.port='8787';return u.origin+'/diagnostics'}
+a.onchange=()=>{try{url();localStorage.setItem(key,a.value.trim());$('nz14AddressStatus').textContent='Address saved'}catch(e){$('nz14AddressStatus').textContent=e.message}};
+$('nz14Health').onclick=()=>{try{const target=url();try{localStorage.setItem(key,a.value.trim())}catch{}window.location.assign(target)}catch(e){$('nz14AddressStatus').textContent=e.message;a.closest('details').open=true}};
+}
+
+function nutrition(){const panel=q('#nzNutritionModal .nzPanel');if(!panel)return;let action=$('nz14FoodActions');if(!action){action=make('div','nz14FoodActions');const h=button('nz14FoodLog','＋ Log food',()=>$('nzQLog')?.click());action.append(h);action.append(button('nz14FoodTrends','Nutrition trends & journal',()=>window.NONZERO_UX_ANALYTICS_TEST?.open('cal')));action.append(button('nz14EatingRhythm','Eating rhythms',()=>window.NONZERO_RHYTHM_TEST?.open()));panel.querySelector('.nzNutritionTitleBar')?.after(action);if(!action.isConnected)panel.prepend(action)}
+for(const id of ['nzSavedLibraryEntry','nzRecipeEntry']){const e=$(id);if(e&&e.parentElement!==action)action.insertBefore(e,$('nz14FoodTrends'))}
+}
+function today(){const card=$('nzNutritionCard');if(card&&!$('nz14TodayLog'))card.append(button('nz14TodayLog','＋ Log food',()=>$('nzQLog')?.click()));
+const rehab=$('nzRehabToggle');if(rehab)rehab.setAttribute('aria-label','Toggle rehabilitation mode');
+}
+function current(){const nav=q('.tabbar');if(!nav)return;const food=$('nzNutritionModal')&&!$('nzNutritionModal').hidden;const page=document.body.dataset.page||'Today';for(const b of nav.querySelectorAll('button')){const on=food?b.id==='nzNutritionNav':!!b.dataset.tab&&b.dataset.tab===(page==='Coach'?'History':page);if(b.id==='nzMoreNav'||b.dataset.tab==='Coach')continue;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')}}
+function init(){progress();settings();nutrition();today();current()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+for(const ms of [300,1000,2500,5000])setTimeout(init,ms);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('.tabbar'))setTimeout(current,0);if(['homeConnections','systemStatusButton','openWeightSettings','wcSettings','nzOpenCloudSettings'].includes(b.id))setTimeout(()=>{const x=$('nz14Connections');if(x)x.open=true},0)});
+new MutationObserver(current).observe(document.body,{attributes:true,attributeFilter:['data-page']});
+const m=$('nzNutritionModal');if(m)new MutationObserver(()=>{nutrition();current()}).observe(m,{attributes:true,attributeFilter:['hidden']});
+document.addEventListener('suite-state-changed',()=>setTimeout(init,60));window.addEventListener('focus',init);
 })();
 </script>
 </body>
