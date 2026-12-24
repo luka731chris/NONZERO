@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.19 · Mobile diagnostics</title>
+    <title>NONZERO v7.23.20 · One-tap diagnostics</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.19", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "mobile-cloud-heartbeat-diagnostics", "sourceCommit": "58226579699d417237fd7ad8d1f5d041b5b675e4", "generatedAt": "2026-12-23"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.20", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "one-tap-network-diagnostic-delivery", "sourceCommit": "d877b6ecb733a67c6e9d022c1bf9b44ae68fa9f5", "generatedAt": "2026-12-23"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,7 +4019,7 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.19</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.20</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -11260,7 +11260,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.19', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.20', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -20010,7 +20010,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.19',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.20',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20019,5 +20019,64 @@ window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElem
 })();
 </script>
 
-</body>
+<style>#nz20DiagnosticCard{border:1px solid #d9c980;padding:14px;border-radius:12px;background:#162a35}#nz20Generate{width:100%;min-height:52px;background:#f4d35e;color:#10212b;font-weight:800;border-radius:10px;font-size:16px}#nz20DiagnosticStatus{font-size:13px;color:#c5d8dd;margin:10px 0 0;line-height:1.4}</style><script id="nz20DiagnosticDelivery">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let pending=null,checking=false,timer=null;
+function config(){
+ if(!cloudReady())throw Error('Cloud connection unavailable; no report was requested.');
+ const u=new URL(cloudConfig.endpoint);
+ if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Cloud connection unavailable.');
+ return {url:u.href.replace(/\/$/,'')+'/diagnostics/request',key:cloudConfig.syncKey};
+}
+async function request(method,id){
+ const c=config(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ try{
+  const r=await fetch(c.url+(method==='GET'&&id?'?id='+encodeURIComponent(id):''),{method,headers:{'X-NONZERO-Key':c.key,'Content-Type':'application/json'},body:method==='POST'?JSON.stringify({id}):undefined,cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal});
+  if(r.status===404)throw Error('Diagnostics delivery service not deployed.');
+  if(r.status===429)throw Error('Diagnostics queue is full. Check report delivery.');
+  if(!r.ok)throw Error('Cloud request could not be verified.');
+  const d=await r.json();if(!d.ok)throw Error('Cloud request could not be verified.');return d.job;
+ }finally{clearTimeout(timer);}
+}
+function show(job){
+ if(!job)return;
+ const s=$('nz20DiagnosticStatus');
+ const status=job.status;
+ if(status==='saved'){s.textContent='Saved to Pi Diagnostics · '+new Date(job.updated).toLocaleString();pending=null;return;}
+ pending=job.id;
+ s.textContent=status==='captured'?'Captured on Pi · queued for laptop delivery':'Request accepted · waiting for Pi capture';
+}
+async function poll(){
+ if(checking||document.hidden||!$('nz20DiagnosticStatus'))return;
+ checking=true;
+ try{show(await request('GET',pending));}catch{}finally{checking=false;}
+}
+async function generate(){
+ const b=$('nz20Generate'),s=$('nz20DiagnosticStatus');if(b.disabled)return;
+ b.disabled=true;s.textContent='Requesting diagnostic capture…';
+ try{
+  // Retry after an unconfirmed response uses the same request ID, never duplicates.
+  const id=b.dataset.retry||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
+  b.dataset.retry=id;
+  const j=await request('POST',id);if(!j)throw Error('Request not confirmed.');
+  delete b.dataset.retry;show(j);
+ }catch(e){s.textContent=e.message||'Request could not be confirmed. Tap to retry.';}
+ finally{b.disabled=false;}
+}
+function mount(){
+ const title=$('nz14SettingsTitle');
+ if(!title||$('nz20Generate'))return;
+ const card=document.createElement('section');card.id='nz20DiagnosticCard';card.className='card';
+ const b=document.createElement('button');b.type='button';b.id='nz20Generate';b.textContent='Generate diagnostics';b.onclick=generate;
+ const s=document.createElement('p');s.id='nz20DiagnosticStatus';s.setAttribute('role','status');s.setAttribute('aria-live','polite');s.textContent='Reports are saved to your Pi Diagnostics folder.';
+ card.append(b,s);title.after(card);
+ poll();timer=setInterval(()=>{if(document.body.dataset.page==='Settings'||pending)poll();},15000);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+new MutationObserver(()=>{if(!$('nz20Generate'))mount();}).observe(document.body,{childList:true,subtree:true});
+})();
+
+</script></body>
 </html>
