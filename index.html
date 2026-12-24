@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.17 · Favorites</title>
+    <title>NONZERO v7.23.19 · Mobile diagnostics</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.17", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "food-favorites-quick-log", "sourceCommit": "ad2c855a7338006b39c8db4907a6557c0abc213b", "generatedAt": "2026-12-22"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.19", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "mobile-cloud-heartbeat-diagnostics", "sourceCommit": "58226579699d417237fd7ad8d1f5d041b5b675e4", "generatedAt": "2026-12-23"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,11 +4019,11 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.17</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.19</small></span>
             <h1 id="homeDate"></h1>
           </div>
-          <button id="homeConnections" aria-label="Open connection settings" type="button">
-            Connections
+          <button id="homeConnections" aria-label="Open settings" type="button">
+            Settings
           </button>
         </header>
         <section id="nzRehab" style="margin:12px 0;padding:16px;border:1px solid #526477;border-radius:16px;background:#142536;color:#f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#f4ce45">RECOVERY MODE</strong><button type="button" id="nzRehabToggle">Enable recovery</button></div><div id="nzRehabBody" hidden><h2 id="nzRehabDay"></h2><p id="nzRehabFocus"></p><label>Rehab date <input type="date" id="nzRehabDate"></label><div id="nzRehabList"></div><p>Complete your prescribed routine only. Couch or bed for lying exercises; use stable support for standing exercises.</p><div id="nzRehabMetrics"></div><button type="button" id="nzRehabSave">Save day</button><button type="button" id="nzRehabRetry">Sync / retry</button><p id="nzRehabStatus" role="status"></p><h3>Recent saved days</h3><div id="nzRehabHistory"></div></div></section><div class="todayLanding">
@@ -4765,7 +4765,7 @@ unit=lb</pre>
         </section>
         <section class="card" id="wallControlsCard">
           <h2>Garage Wall</h2>
-<div class="nz14HealthCard"><button type="button" id="nz14Health">Wall health report <span aria-hidden="true">↗</span></button><p class="small">Live status, 24/72-hour stability history, diagnostics and recovery. Requires home Wi-Fi.</p><details><summary>Wall address</summary><label for="nz14Address">Local Pi address</label><input id="nz14Address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.208"><p id="nz14AddressStatus" class="small" role="status"></p></details></div>
+<div class="nz14HealthCard"><p class="small">Cloud heartbeat from anywhere. Local stability history and recovery require home Wi-Fi.</p><details><summary>Wall address</summary><label for="nz14Address">Local Pi address</label><input id="nz14Address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.208"><p id="nz14AddressStatus" class="small" role="status"></p></details></div>
 
           <p>
             <a href="http://nonzero-pi.local:8788/?show=1" target="_blank" rel="noopener noreferrer"
@@ -5321,10 +5321,10 @@ unit=lb</pre>
       <nav class="tabbar">
         <button data-tab="Today" class="active">Today</button>
         <button data-tab="Plan">Training</button>
-        <button id="nzNutritionNav" type="button">Nutrition</button>
+        <button id="nzNutritionNav" type="button">Food</button>
         <button data-tab="History">Progress</button>
         <button id="nzMoreNav" type="button" hidden>More</button>
-        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings">Settings</button>
+        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings" hidden>Settings</button><button type="button" id="nz14Health" aria-label="Open Wall diagnostics and health report">Diagnostics</button>
       </nav>
     </div>
 
@@ -11260,7 +11260,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.17', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.19', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19865,7 +19865,7 @@ function settings(){const root=$('tabSettings');if(!root||$('nz14SettingsTitle')
 const items=[...root.children].filter(e=>e.matches('section.card,details.card'));
 const group=(id,label,els,open=false)=>{const d=make('details',id);d.className='nz14Group';d.open=open;d.append(make('summary','',label));for(const el of els.filter(Boolean))d.append(el);root.append(d);return d};
 const wall=group('nz14Wall','Garage Wall',[$('wallControlsCard'),$('rokuPairingCard')],true);
-const guided=$('guidedSetupCard'),cloud=items.find(e=>e.querySelector('#cloudSetupDetails'));
+wall.open=false;const guided=$('guidedSetupCard'),cloud=items.find(e=>e.querySelector('#cloudSetupDetails'));
 const connection=group('nz14Connections','Connections & sync',[guided,cloud,$('optionalHealth'),$('weightConnectionCard'),items.find(e=>e.querySelector('#pm5ConnectionStatus'))]);
 group('nz14Training','Training & recovery',items.filter(e=>e.querySelector('#startDate,#surgeryDate')));
 group('nz14Data','Data & backup',items.filter(e=>e.parentElement===root));
@@ -19874,23 +19874,23 @@ const card=$('wallControlsCard'),details=$('manualWallDetails');if(card&&details
 
  const tool=make('div','nz14WallTools');tool.append(button('nz14Remote','Ride, scene & soundtrack controls',()=>{const b=q('.ridePhoneOpen');if(b)b.click();else $('nzRemoteOpen')?.click()}));details.querySelector('.settingsDisclosureBody')?.append(tool);}
 const key='nonzero.pi.quickAccess.address.v1',a=$('nz14Address');
-try{a.value=localStorage.getItem(key)||'nonzero-pi.local'}catch{a.value='nonzero-pi.local'}
+try{a.value=localStorage.getItem(key)||'192.168.1.208'}catch{a.value='192.168.1.208'}
 function url(){let v=a.value.trim();if(!v)throw Error('Enter the Pi address');if(!/^https?:\/\//i.test(v))v='http://'+v;const u=new URL(v);if(u.username||u.password||!['http:','https:'].includes(u.protocol)||u.pathname!=='/'||u.search||u.hash)throw Error('Use a Pi hostname or IP, without a path');if(!u.port)u.port='8787';return u.origin+'/diagnostics'}
 a.onchange=()=>{try{url();localStorage.setItem(key,a.value.trim());$('nz14AddressStatus').textContent='Address saved'}catch(e){$('nz14AddressStatus').textContent=e.message}};
-$('nz14Health').onclick=()=>{try{const target=url();try{localStorage.setItem(key,a.value.trim())}catch{}window.location.assign(target)}catch(e){$('nz14AddressStatus').textContent=e.message;a.closest('details').open=true}};
+$('nz14Health').onclick=()=>window.NZMobileDiagnostics.open();
 }
 
-function nutrition(){const panel=q('#nzNutritionModal .nzPanel');if(!panel)return;let action=$('nz14FoodActions');if(!action){action=make('div','nz14FoodActions');const h=button('nz14FoodLog','＋ Log food',()=>$('nzQLog')?.click());action.append(h);action.append(button('nz14FoodTrends','Nutrition trends & journal',()=>window.NONZERO_UX_ANALYTICS_TEST?.open('cal')));action.append(button('nz14EatingRhythm','Eating rhythms',()=>window.NONZERO_RHYTHM_TEST?.open()));action.append(button('nz16Journal','Day food journal',()=>window.NZFoodCapture?.open?.('day')));panel.querySelector('.nzNutritionTitleBar')?.after(action);if(!action.isConnected)panel.prepend(action)}
-for(const id of ['nzSavedLibraryEntry','nzRecipeEntry']){const e=$(id);if(e&&e.parentElement!==action)action.insertBefore(e,$('nz14FoodTrends'))}
+function nutrition(){const panel=q('#nzNutritionModal .nzPanel');if(!panel)return;let action=$('nz14FoodActions');if(!action){action=make('div','nz14FoodActions');const h=button('nz14FoodLog','＋ Log food',()=>$('nzQLog')?.click());action.append(h);const insight=make('details','nz18FoodInsights');insight.append(make('summary','','Nutrition insights'));insight.append(button('nz14FoodTrends','Nutrition trends',()=>window.NONZERO_UX_ANALYTICS_TEST?.open('cal')));insight.append(button('nz14EatingRhythm','Eating rhythms',()=>window.NONZERO_RHYTHM_TEST?.open()));action.append(insight);panel.querySelector('.nzNutritionTitleBar')?.after(action);if(!action.isConnected)panel.prepend(action)}
+for(const id of ['nzSavedLibraryEntry','nzRecipeEntry']){const e=$(id);if(e&&e.parentElement!==action)action.insertBefore(e,$('nz18FoodInsights'));if(e&&id==='nzSavedLibraryEntry')e.textContent='★ Favorites';}
 }
-function today(){const card=$('nzNutritionCard');if(card&&!$('nz14TodayLog'))card.append(button('nz14TodayLog','＋ Log food',()=>$('nzQLog')?.click()));
+function today(){const settingsEntry=$('homeConnections');if(settingsEntry){settingsEntry.onclick=()=>tab('Settings');settingsEntry.textContent='Settings';settingsEntry.setAttribute('aria-label','Open Settings')}const card=$('nzNutritionCard');if(card&&!$('nz14TodayLog'))card.append(button('nz14TodayLog','＋ Log food',()=>$('nzQLog')?.click()));
 const rehab=$('nzRehabToggle');if(rehab)rehab.setAttribute('aria-label','Toggle rehabilitation mode');
 }
-function current(){const nav=q('.tabbar');if(!nav)return;const food=$('nzNutritionModal')&&!$('nzNutritionModal').hidden;const page=document.body.dataset.page||'Today';for(const b of nav.querySelectorAll('button')){const on=food?b.id==='nzNutritionNav':!!b.dataset.tab&&b.dataset.tab===(page==='Coach'?'History':page);if(b.id==='nzMoreNav'||b.dataset.tab==='Coach')continue;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')}}
+function current(){const nav=q('.tabbar');if(!nav)return;const food=$('nzNutritionModal')&&!$('nzNutritionModal').hidden;const page=document.body.dataset.page||'Today';for(const b of nav.querySelectorAll('button')){const on=food?b.id==='nzNutritionNav':!!b.dataset.tab&&b.dataset.tab===(page==='Coach'?'History':page==='Settings'?'Today':page);if(b.id==='nzMoreNav'||b.id==='nz14Health'||b.dataset.tab==='Coach'||b.dataset.tab==='Settings')continue;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')}}
 function init(){progress();settings();nutrition();today();current()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 for(const ms of [300,1000,2500,5000])setTimeout(init,ms);
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('.tabbar'))setTimeout(current,0);if(['homeConnections','systemStatusButton','openWeightSettings','wcSettings','nzOpenCloudSettings'].includes(b.id))setTimeout(()=>{const x=$('nz14Connections');if(x)x.open=true},0)});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('.tabbar'))setTimeout(current,0);if(['systemStatusButton','openWeightSettings','wcSettings','nzOpenCloudSettings'].includes(b.id))setTimeout(()=>{const x=$('nz14Connections');if(x)x.open=true},0)});
 new MutationObserver(current).observe(document.body,{attributes:true,attributeFilter:['data-page']});
 const m=$('nzNutritionModal');if(m)new MutationObserver(()=>{nutrition();current()}).observe(m,{attributes:true,attributeFilter:['hidden']});
 document.addEventListener('suite-state-changed',()=>setTimeout(init,60));window.addEventListener('focus',init);
@@ -19901,5 +19901,123 @@ document.addEventListener('suite-state-changed',()=>setTimeout(init,60));window.
 #nz7212Slot #nzConvStatus:not(:empty){position:sticky;top:0;z-index:2;background:#183a46;border:1px solid #476b73;border-radius:10px;padding:8px 10px}#nz7212Slot #nzConvStatus:empty{display:none}
 #nz16View .nz17Favorite{border-color:#d9c980;color:#f5df9d;font-weight:750}#nz16View .nz17FavRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 10px;align-items:center}#nz16View .nz17FavInfo{min-width:0}#nz16View .nz17QuickLog{min-width:90px;min-height:48px;margin:0}#nz16View .nz17FavOptions{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#nz16View .nz17FavOptions>button{font-size:13px;min-height:44px;background:transparent}#nz16View .nz17FavOptions summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#b9d0d5;font-size:13px}#nz16View .nz17FavOptions details button{margin-right:6px}
 </style>
+<style id="nz18Navigation">
+html body .tabbar{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+html body .tabbar>button[data-tab="Settings"]{display:none!important}
+html body .tabbar>button#nz14Health{display:flex!important;align-items:center;justify-content:center;width:100%!important;min-width:0!important;min-height:48px!important;padding:5px 2px!important;background:#f4d35e!important;color:#16282e!important;font-size:clamp(10px,2.6vw,13px)!important;border-radius:10px!important;line-height:1.15!important;white-space:normal!important}
+html body #tabToday .todayHeader #homeConnections{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px!important;min-width:86px!important}
+#nz18FoodInsights{padding:10px;border:1px solid #496577;border-radius:12px}
+#nz18FoodInsights>summary{font-weight:750;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#nz18FoodInsights button{width:100%;margin-top:6px}
+</style><script id="nz19DiagnosticsCore">
+(function(root){
+'use strict';
+const FRESH_MS=7*60*1000, FUTURE_MS=60*1000;
+function safeHealth(h, now=Date.now()){
+ if(!h||typeof h!=='object'||!Number.isFinite(h.at)||h.at<=0||h.at>now+FUTURE_MS)return null;
+ const str=(v)=>typeof v==='string'?v.slice(0,80):'unknown';
+ const num=(v)=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:null;
+ return {at:h.at,mode:str(h.mode),version:str(h.version),uptimeSeconds:num(h.uptimeSeconds),
+ pm5:h.pm5&&typeof h.pm5==='object'?{connected:h.pm5.connected===true,fresh:h.pm5.fresh!==false,bridgeState:str(h.pm5.bridgeState),error:!!h.pm5.error}:null,
+ pm5Bridge:typeof h.services?.pm5Bridge==='boolean'?h.services.pm5Bridge:null};
+}
+async function probe(fetcher,url,key,timeout=8000){
+ const ac=new AbortController();let timer;
+ try{
+  return await Promise.race([new Promise(resolve=>{timer=setTimeout(()=>{ac.abort();resolve({kind:'timeout'});},timeout)}),
+   (async()=>{try{
+    const response=await fetcher(url,{method:'GET',headers:key?{'X-NONZERO-Key':key}:{},cache:'no-store',credentials:'omit',redirect:'error',signal:ac.signal});
+    if(!response.ok)return {kind:'http',status:response.status};
+    const data=await response.json();
+    return {kind:'ok',data};
+   }catch{return {kind:'unreachable'};}})()]);
+ }finally{clearTimeout(timer);}
+}
+function assess(publicResult,wallResult,cached,now=Date.now()){
+ const p=publicResult||{kind:'not-configured'},w=wallResult||{kind:'not-configured'};
+ const returned=w.kind==='ok'&&w.data?.ok===true&&Object.hasOwn(w.data,'health');
+ const live=returned?safeHealth(w.data.health,now):null;
+ const saved=safeHealth(cached,now);
+ const last=live&&(!saved||live.at>=saved.at)?live:saved;
+ const cloud=p.kind==='ok'&&p.data?.ok===true?'Responding':w.kind==='ok'&&returned?'Responding':p.kind==='http'||w.kind==='http'?'HTTP error response':p.kind==='not-configured'?'Not configured':'Could not verify';
+ const auth=returned?'Accepted':w.kind==='http'&&[401,403].includes(w.status)?'Rejected':w.kind==='not-configured'?'Not configured':'Not verified';
+ const age=last?Math.max(0,now-last.at):null;
+ let status,detail;
+ if(returned&&live&&last===live&&age<=FRESH_MS){status='Recent heartbeat';detail='Wall reported to the cloud recently. This does not prove the TV is currently rendering.';}
+ else if(returned&&w.data.health===null){status='No heartbeat stored';detail='Cloud is reachable, but has no current Wall heartbeat. Pi power, SSH and screen status are unknown.';}
+ else if(returned&&live){status='Heartbeat delayed';detail='The last heartbeat is older than the expected reporting window, or the cloud returned an older record. Power, network and display status are unknown.';}
+ else if(returned){status='Invalid heartbeat';detail='The cloud returned a heartbeat with an invalid timestamp.';}
+ else{status='Wall status unknown';detail='Could not retrieve a valid heartbeat. Any saved reading below is historical only.';}
+ return {checkedAt:now,cloud,auth,status,detail,ageMs:age,lastKnown:last,source:last?(last===live?'cloud':'saved on phone'):'none',publicProbe:{kind:p.kind,status:p.status||null},wallProbe:{kind:w.kind,status:w.status||null}};
+}
+root.NZMobileDiagCore={safeHealth,probe,assess,FRESH_MS};
+if(typeof module!=='undefined')module.exports=root.NZMobileDiagCore;
+})(typeof window!=='undefined'?window:globalThis);
+
+</script>
+<style id="nz19DiagnosticsStyle">
+#nz19Diag{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(100%,560px);max-width:100%;max-height:100dvh;border:1px solid #48616b;border-radius:18px;padding:20px;background:#101e27;color:#f2f7f8;overflow:auto;overscroll-behavior:contain}
+#nz19Diag:not([open]){display:none!important}#nz19Diag::backdrop{background:#02080de8}
+#nz19Diag h2{font-size:25px;margin:0}#nz19Diag p{margin:8px 0;color:#c0d0d8;line-height:1.4}#nz19Diag button,#nz19Diag a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px;border-radius:10px;border:1px solid #4a6877;font:inherit;font-weight:700;text-decoration:none;background:#213743;color:#f7fafb;cursor:pointer}#nz19Diag button:disabled{opacity:.55;cursor:wait}
+#nz19Diag .nz19Row{display:flex;justify-content:space-between;gap:10px;align-items:center}#nz19Diag .nz19Primary{background:#f4d35e;color:#15242a;border-color:#f4d35e}#nz19Diag .nz19Actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}#nz19Diag .nz19Card{border:1px solid #405e6a;padding:14px;border-radius:14px;margin:12px 0;background:#162a35}
+#nz19Diag dl{margin:12px 0;display:grid;grid-template-columns:minmax(105px,1fr) 1.6fr;gap:12px 8px;font-size:14px}#nz19Diag dt{color:#afc5cd}#nz19Diag dd{margin:0;overflow-wrap:anywhere;font-weight:650}#nz19Diag input{box-sizing:border-box;width:100%;font-size:16px;background:#0c1e29;color:white;padding:12px;border:1px solid #54717e;border-radius:8px;margin:8px 0}#nz19Diag small{color:#c0d0d8}#nz19Diag a[aria-disabled=true]{pointer-events:none;opacity:.55}
+</style>
+<dialog id="nz19Diag" aria-labelledby="nz19Title">
+ <div class="nz19Row"><h2 id="nz19Title">Wall diagnostics</h2><button id="nz19Close" type="button" aria-label="Close diagnostics">Close</button></div>
+ <p>Check the Wall from anywhere, even if its local diagnostics page is unavailable.</p>
+ <div class="nz19Card" role="status" aria-live="polite"><strong id="nz19Status">Checking…</strong><p id="nz19Detail"></p><dl id="nz19Facts"></dl></div>
+ <div class="nz19Actions"><button id="nz19Refresh" class="nz19Primary" type="button">Refresh health</button><button id="nz19Share" type="button" disabled>Share report</button></div>
+ <div class="nz19Card"><strong>Local diagnostics &amp; recovery</strong><p>For live Pi metrics, crash logs and recovery controls, open the Pi on your home Wi-Fi. An SSH connection is not required.</p>
+ <a id="nz19Local" href="http://192.168.1.208:8787/diagnostics" target="_blank" rel="noopener noreferrer">Open Pi diagnostics</a>
+ <details><summary>Pi address</summary><label for="nz19Address">Hostname or IP address</label><input id="nz19Address" autocomplete="off" spellcheck="false" inputmode="url"><small id="nz19AddressMsg"></small></details>
+ <p><small>If this page cannot open, the Pi may still be online in UniFi. Its local web service, Wi-Fi isolation or browser restrictions may be responsible. The cloud cannot reboot an unreachable Pi.</small></p></div>
+</dialog>
+<script id="nz19DiagnosticsUI">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), core=window.NZMobileDiagCore, dlg=$('nz19Diag'), addressKey='nonzero.pi.quickAccess.address.v1';
+let report=null,run=0,opener=null;
+function localAddress(){
+ try{
+  let val=$('nz19Address').value.trim();if(!/^https?:\/\//i.test(val))val='http://'+val;
+  const u=new URL(val);if(u.username||u.password||u.pathname!=='/'||u.search||u.hash||!['http:','https:'].includes(u.protocol))throw Error();
+  if(!u.port)u.port='8787';$('nz19Local').href=u.origin+'/diagnostics';$('nz19Local').removeAttribute('aria-disabled');$('nz19AddressMsg').textContent='Address saved';
+  try{localStorage.setItem(addressKey,$('nz19Address').value.trim());if($('nz14Address'))$('nz14Address').value=$('nz19Address').value.trim();}catch{}
+ }catch{$('nz19Local').removeAttribute('href');$('nz19Local').setAttribute('aria-disabled','true');$('nz19AddressMsg').textContent='Enter a valid Pi hostname or IP.';}
+}
+async function cacheKey(endpoint,key){
+ try{const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(endpoint+'\n'+key));return 'nonzero.wall.last-known.v1.'+Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');}catch{return null;}
+}
+function show(r){
+ report=r;$('nz19Status').textContent=r.status;$('nz19Detail').textContent=r.detail;
+ const h=r.lastKnown, rows=[['Cloud service',r.cloud],['Account connection',r.auth],['Last heartbeat',h?new Date(h.at).toLocaleString():'Unavailable'],['Age',h?Math.floor(r.ageMs/60000)+' min ago':'Unavailable'],['Reading source',r.source],['Wall version',h?.version||'Unknown'],['Last reported mode',h?.mode||'Unknown'],['Reported uptime',h?.uptimeSeconds!=null?Math.floor(h.uptimeSeconds/60)+' min':'Unknown'],['Last PM5 status',h?.pm5?(h.pm5.error?'Reported error':h.pm5.connected?(h.pm5.fresh?'Connected':'Stale'):'Not connected'):'Unknown'],['Pi SSH / TV image','Not measured'],['Checked',new Date(r.checkedAt).toLocaleTimeString()]];
+ const list=$('nz19Facts');list.replaceChildren();for(const [label,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);}
+ $('nz19Share').disabled=false;
+}
+async function refresh(){
+ const id=++run;$('nz19Refresh').disabled=true;$('nz19Share').disabled=true;$('nz19Status').textContent='Checking…';$('nz19Detail').textContent='Checking cloud connection and last Wall heartbeat.';$('nz19Facts').replaceChildren();report=null;
+ try{
+  let endpoint='',key='';try{if(cloudReady()){const u=new URL(cloudConfig.endpoint);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash){endpoint=u.href.replace(/\/$/,'');key=cloudConfig.syncKey;}}}catch{}
+  if(!endpoint){if(id===run)show(core.assess(null,null,null));return;}
+  const ck=await cacheKey(endpoint,key);let saved=null;try{if(ck)saved=JSON.parse(localStorage.getItem(ck)||'null');}catch{}
+  const [p,w]=await Promise.all([core.probe(fetch,endpoint+'/health',null),core.probe(fetch,endpoint+'/wall/health',key)]);
+  if(id!==run)return;
+  const r=core.assess(p,w,saved);
+  if(ck&&r.lastKnown&&r.source==='cloud')try{localStorage.setItem(ck,JSON.stringify(r.lastKnown));}catch{}
+  show(r);
+ }catch{if(id===run)show(core.assess({kind:'unreachable'},{kind:'unreachable'},null));}
+ finally{if(id===run)$('nz19Refresh').disabled=false;}
+}
+$('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{run++;opener?.focus();});
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.19',...report},null,2);
+ try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
+ try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
+ const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElement;try{$('nz19Address').value=localStorage.getItem(addressKey)||'192.168.1.208';}catch{$('nz19Address').value='192.168.1.208';}localAddress();dlg.showModal();refresh();}};
+})();
+</script>
+
 </body>
 </html>
