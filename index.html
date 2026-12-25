@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.20 · One-tap diagnostics</title>
+    <title>NONZERO v7.23.21 · Diagnostics</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.20", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "one-tap-network-diagnostic-delivery", "sourceCommit": "d877b6ecb733a67c6e9d022c1bf9b44ae68fa9f5", "generatedAt": "2026-12-23"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.21", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "verified-diagnostic-progress-and-fallback", "sourceCommit": "1e82a3aed7ed23ef55436755b2e785d94ba043e1", "generatedAt": "2026-12-24"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,7 +4019,7 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.20</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.21</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -11251,16 +11251,16 @@ renderHealthReview();
       if (pref.value) adapter.preferencesChanged?.(pref.value);
       if (label)
         label.textContent =
-          status.suiteVersion === '2026.12.21.75'
-            ? 'Worker contract verified · connected'
-            : 'Connected · reported contract differs from this candidate';
+          ['2026.12.21.75','2026.12.22.76','2026.12.24.77','2026.12.24.78'].includes(status.suiteVersion)
+            ? 'Connected'
+            : 'Connected · compatibility details below';
       const wall = status.wall,
         stamp = Number(wall?.lastStateAt || wall?.ts || 0),
         version = wall?.version;
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.20', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.21', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -11295,7 +11295,7 @@ renderHealthReview();
     const h = document.createElement('section');
     h.id = 'suiteConnections';
     h.className = 'suite-card';
-    h.innerHTML = `<div class="suite-heading"><h2>Suite connection</h2><button type="button" id="suiteCheck">Check connection</button></div><p id="suiteConnectionStatus" role="status">Local mode · logging still works</p><p id="suiteConnectionDetail" class="suite-muted"></p><details><summary>Connect another device</summary><label>Connection link or code<input id="suitePairCode" autocomplete="off" type="password" placeholder="Paste from your connected device"></label><button id="suiteClaim" type="button">Connect this device</button><div class="suite-actions"><button type="button" id="suitePairPhone">Connect phone</button><button type="button" id="suitePairPlanner">Connect planner</button></div><p class="suite-muted">Links expire in 15 minutes. Use a separate link for each device.</p><p id="suitePairOutput" hidden class="suite-code"></p></details><details><summary>App shortcuts</summary><label>Phone app address<input id="suitePhoneURL" type="url" placeholder="https://…"></label><label>AutoPilot address<input id="suitePlannerURL" type="url" placeholder="https://…"></label><button type="button" id="suiteSaveLinks">Save shortcuts</button></details><p id="suiteConnectionMessage" role="status"></p>`;
+    h.innerHTML = `<div class="suite-heading"><h2>Suite connection</h2><button type="button" id="suiteCheck">Check connection</button></div><p id="suiteConnectionStatus" role="status">Local mode · logging still works</p><details><summary>Connection details</summary><p id="suiteConnectionDetail" class="suite-muted"></p></details><details><summary>Connect another device</summary><label>Connection link or code<input id="suitePairCode" autocomplete="off" type="password" placeholder="Paste from your connected device"></label><button id="suiteClaim" type="button">Connect this device</button><div class="suite-actions"><button type="button" id="suitePairPhone">Connect phone</button><button type="button" id="suitePairPlanner">Connect planner</button></div><p class="suite-muted">Links expire in 15 minutes. Use a separate link for each device.</p><p id="suitePairOutput" hidden class="suite-code"></p></details><details><summary>App shortcuts</summary><label>Phone app address<input id="suitePhoneURL" type="url" placeholder="https://…"></label><label>AutoPilot address<input id="suitePlannerURL" type="url" placeholder="https://…"></label><button type="button" id="suiteSaveLinks">Save shortcuts</button></details><p id="suiteConnectionMessage" role="status"></p>`;
     host.prepend(h);
     const prefs = a.getPreferences();
     for (const [id, k] of [
@@ -20010,7 +20010,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.20',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.21',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20019,64 +20019,93 @@ window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElem
 })();
 </script>
 
-<style>#nz20DiagnosticCard{border:1px solid #d9c980;padding:14px;border-radius:12px;background:#162a35}#nz20Generate{width:100%;min-height:52px;background:#f4d35e;color:#10212b;font-weight:800;border-radius:10px;font-size:16px}#nz20DiagnosticStatus{font-size:13px;color:#c5d8dd;margin:10px 0 0;line-height:1.4}</style><script id="nz20DiagnosticDelivery">
+<style>
+#nz20DiagnosticCard{background:#09151f;color:#edf5f7;border:1px solid #334853;border-radius:18px;padding:16px;box-shadow:0 6px 24px #0003;margin:12px 0;box-sizing:border-box}
+#nz20DiagnosticCard *{box-sizing:border-box}#nz20DiagnosticCard h3{margin:0 0 12px;font-size:18px;letter-spacing:0;text-transform:none;color:#f5d45e}
+#nz20Generate{width:100%;min-height:52px;background:#f5d45e;color:#10212b;font-weight:800;border:0;border-radius:12px;font-size:16px}
+#nz20Generate:disabled{opacity:.55}#nz20DiagnosticPanel{background:#142832;border-radius:12px;margin-top:12px;padding:14px}
+#nz20DiagnosticStatus{font-size:17px;font-weight:750;margin:0 0 6px;color:#f1f5f6;line-height:1.3}
+#nz20DiagnosticMessage{font-size:13px;color:#b8cbd2;line-height:1.45;margin:0 0 12px}
+.nz21-step{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:7px;padding:10px 0;border-top:1px solid #30434d;font-size:13px}
+.nz21-step .mark{font-size:17px;color:#859ca6}.nz21-step .value{color:#b8cbd2;text-align:right;font-size:12px}.nz21-step[data-state=done] .mark{color:#63c994}.nz21-step[data-state=active] .mark{color:#f5d45e}.nz21-step[data-state=partial] .mark{color:#f5d45e}
+#nz21Destination{margin-top:12px;border-radius:10px;background:#0a1c27;padding:12px;font-size:12px;color:#c4d6dd;overflow-wrap:anywhere;line-height:1.5}
+#nz20DiagnosticCard details{margin-top:12px;font-size:12px;color:#b8cbd2}#nz21Tech{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}
+#nz20DiagnosticPanel[data-state=saved] #nz20DiagnosticStatus{color:#63c994}#nz20DiagnosticPanel[data-state=partial] #nz20DiagnosticStatus{color:#f5d45e}
+</style><script id="nz20DiagnosticDelivery">
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-let pending=null,checking=false,timer=null;
+const DEST='D:\\Documents\\Chris\\NonZero\\Pi Diagnostics',KEY='nonzero.diagnostics.pending.v21';
+let pending=null,job=null,busy=false,failures=0,next=0,technical='',scope='',submitting=false,needsRetry=false;
+const terminal=j=>j&&['saved','partial_saved'].includes(j.status);
 function config(){
- if(!cloudReady())throw Error('Cloud connection unavailable; no report was requested.');
+ if(!cloudReady())throw Error('Cloud connection unavailable');
  const u=new URL(cloudConfig.endpoint);
- if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Cloud connection unavailable.');
+ if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Cloud connection unavailable');
  return {url:u.href.replace(/\/$/,'')+'/diagnostics/request',key:cloudConfig.syncKey};
 }
+async function syncScope(){
+ const c=config(),a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c.url+'\n'+c.key));
+ const current=Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,'0')).join('');
+ if(scope!==current){scope=current;pending=null;job=null;needsRetry=false;technical='';failures=0;next=0;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.scope===scope&&/^[a-f0-9]{32}$/.test(saved.id)){pending=saved.id;needsRetry=!!saved.retry}}catch{}}
+}
+function persist(){try{if(pending)localStorage.setItem(KEY,JSON.stringify({scope,id:pending,retry:needsRetry}));else localStorage.removeItem(KEY)}catch{}}
 async function request(method,id){
- const c=config(),controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+ const c=config(),controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),8000);
  try{
   const r=await fetch(c.url+(method==='GET'&&id?'?id='+encodeURIComponent(id):''),{method,headers:{'X-NONZERO-Key':c.key,'Content-Type':'application/json'},body:method==='POST'?JSON.stringify({id}):undefined,cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal});
-  if(r.status===404)throw Error('Diagnostics delivery service not deployed.');
-  if(r.status===429)throw Error('Diagnostics queue is full. Check report delivery.');
-  if(!r.ok)throw Error('Cloud request could not be verified.');
-  const d=await r.json();if(!d.ok)throw Error('Cloud request could not be verified.');return d.job;
- }finally{clearTimeout(timer);}
+  if(!r.ok)throw Error('Diagnostics endpoint HTTP '+r.status);
+  const d=await r.json();if(!d.ok)throw Error('Request not verified');return d.job;
+ }finally{clearTimeout(timeout);}
 }
-function show(job){
- if(!job)return;
- const s=$('nz20DiagnosticStatus');
- const status=job.status;
- if(status==='saved'){s.textContent='Saved to Pi Diagnostics · '+new Date(job.updated).toLocaleString();pending=null;return;}
- pending=job.id;
- s.textContent=status==='captured'?'Captured on Pi · queued for laptop delivery':'Request accepted · waiting for Pi capture';
+function row(i,state,value){const r=$('nz21Step'+i);if(!r)return;r.dataset.state=state;r.querySelector('.mark').textContent=state==='done'?'✓':state==='active'?'◉':state==='partial'?'!':'○';r.querySelector('.value').textContent=value;}
+function render(){
+ if(!$('nz20DiagnosticStatus'))return;
+ const s=job?.status,age=job?Date.now()-job.created:0,late=age>=180000;
+ let title='Ready to collect',message='One tap starts a diagnostic request. The report is saved directly to your computer.',state='idle';
+ const verified=!!job,full=s==='captured'||s==='saved',partial=s==='partial_captured'||s==='partial_saved',fallback=s==='fallback_saved',saved=s==='saved'||s==='partial_saved'||fallback;
+ row(0,pending||verified?'done':'idle',pending||verified?'Requested':'Ready');
+ row(1,verified?'done':pending?'active':'idle',verified?'Accepted':pending?'Connecting':'Pending');
+ row(2,verified?'done':'idle',verified?'Queue verified':'Pending');
+ row(3,full?'done':partial?'partial':fallback?'partial':verified?'active':'idle',full?'Collected':partial?'Partial capture':fallback?'Unavailable at capture':verified?(late?'Delayed':'Collecting'):'Pending');
+ row(4,saved?(full?'done':'partial'):(full||partial)?'active':'idle',saved?'Verified':(full||partial)?'Saving':'Pending');
+ if(submitting){title='Starting diagnostics…';message='Connecting securely and creating your request.';state='active'}
+ else if(s==='saved'){title='Diagnostics complete';message='The computer confirmed the report was saved and checked for integrity.';state='saved'}
+ else if(s==='partial_saved'||fallback){title='Partial report saved';message=fallback?'Your computer saved a cloud queue report. The Pi capture is still pending and can be delivered when available.':'Your computer verified a partial Pi report. Some diagnostic checks could not be collected.';state='partial'}
+ else if(s==='captured'||s==='partial_captured'){title=late?'Report ready · waiting for computer':'Saving diagnostic report…';message='The report is retained on the Pi. Keep your Windows computer signed in and reachable; delivery retries automatically.';state='active'}
+ else if(verified){title=late?'Pi is taking longer than expected':'Collecting diagnostics…';message=late?'The request is retained. The system will retry; if configured, your computer can save a partial cloud report.':'Checking the system. You can safely close this app after your request is accepted.';state='active'}
+ else if(needsRetry||pending){title='Request not yet confirmed';message='Reconnecting automatically. No report has been confirmed.';state='active'}
+ if(needsRetry&&failures>=6){title='Request could not be confirmed';message='Automatic submission retries paused. Tap Retry request to check or resend the same request.';}
+ if(failures){message+=' Connection interrupted; status will refresh automatically.';if(!verified&&!pending){title='Unable to check diagnostics';message='Check your connected account and internet connection, then try again.'}}
+ $('nz20DiagnosticPanel').dataset.state=state;$('nz20DiagnosticStatus').textContent=title;$('nz20DiagnosticMessage').textContent=message;
+ $('nz21Destination').textContent=(saved?'Verified save destination: ':'Save destination: ')+DEST;
+ $('nz21Tech').textContent=[job?'Request: '+job.id+'\nStatus: '+job.status+'\nUpdated: '+new Date(job.updated).toLocaleString()+'\nBytes: '+job.bytes:'No confirmed request',technical,'Queue verification is not a full D1 or phone audit.'].filter(Boolean).join('\n');
+ const b=$('nz20Generate');b.disabled=busy||submitting||!!(pending&&!terminal(job)&&!fallback&&!(needsRetry&&failures>=6));b.textContent=b.disabled?'Diagnostics in progress':needsRetry&&failures>=6?'Retry request':fallback?'Generate another report':'Generate diagnostics';
 }
-async function poll(){
- if(checking||document.hidden||!$('nz20DiagnosticStatus'))return;
- checking=true;
- try{show(await request('GET',pending));}catch{}finally{checking=false;}
+async function poll(force=false){
+ if(busy||document.hidden||!$('nz20DiagnosticStatus')||(!force&&(Date.now()<next||needsRetry&&failures>=6)))return;
+ busy=true;render();
+ try{
+  await syncScope();
+  if(needsRetry&&pending){submitting=true;render();const j=await request('POST',pending);if(!j)throw Error('No job returned');job=j;needsRetry=false;persist();}
+  else{const j=await request('GET',terminal(job)?null:pending);if(j){job=j;pending=j.id;persist()}else if(pending){needsRetry=true;persist()}}
+  failures=0;technical='';next=Date.now()+(terminal(job)?30000:5000);
+ }catch(e){technical=e.message||'Connection interrupted';failures++;next=Date.now()+Math.min(60000,5000*2**Math.min(failures-1,4))}
+ finally{submitting=false;busy=false;render();}
 }
 async function generate(){
- const b=$('nz20Generate'),s=$('nz20DiagnosticStatus');if(b.disabled)return;
- b.disabled=true;s.textContent='Requesting diagnostic capture…';
- try{
-  // Retry after an unconfirmed response uses the same request ID, never duplicates.
-  const id=b.dataset.retry||Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');
-  b.dataset.retry=id;
-  const j=await request('POST',id);if(!j)throw Error('Request not confirmed.');
-  delete b.dataset.retry;show(j);
- }catch(e){s.textContent=e.message||'Request could not be confirmed. Tap to retry.';}
- finally{b.disabled=false;}
+ if(busy||$('nz20Generate').disabled)return;
+ try{await syncScope();if(needsRetry&&pending){failures=0;await poll(true);return;}pending=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');job=null;needsRetry=true;persist();render();await poll(true)}catch(e){technical=e.message;failures++;render()}
 }
 function mount(){
- const title=$('nz14SettingsTitle');
- if(!title||$('nz20Generate'))return;
- const card=document.createElement('section');card.id='nz20DiagnosticCard';card.className='card';
- const b=document.createElement('button');b.type='button';b.id='nz20Generate';b.textContent='Generate diagnostics';b.onclick=generate;
- const s=document.createElement('p');s.id='nz20DiagnosticStatus';s.setAttribute('role','status');s.setAttribute('aria-live','polite');s.textContent='Reports are saved to your Pi Diagnostics folder.';
- card.append(b,s);title.after(card);
- poll();timer=setInterval(()=>{if(document.body.dataset.page==='Settings'||pending)poll();},15000);
+ const title=$('nz14SettingsTitle');if(!title||$('nz20Generate'))return;
+ const card=document.createElement('section');card.id='nz20DiagnosticCard';card.innerHTML='<h3>Diagnostics</h3><button id="nz20Generate" type="button">Generate diagnostics</button><div id="nz20DiagnosticPanel"><p id="nz20DiagnosticStatus" role="status" aria-live="polite">Ready to collect</p><p id="nz20DiagnosticMessage"></p>'+['Phone request','Cloudflare Worker','Database queue','Raspberry Pi &amp; Wall','Save diagnostic report'].map((v,i)=>'<div id="nz21Step'+i+'" class="nz21-step"><span class="mark" aria-hidden="true">○</span><span>'+v+'</span><span class="value">Pending</span></div>').join('')+'<div id="nz21Destination"></div><details><summary>Technical details</summary><pre id="nz21Tech"></pre></details></div>';
+ title.after(card);$('nz20Generate').onclick=generate;render();poll(true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
-new MutationObserver(()=>{if(!$('nz20Generate'))mount();}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{if(!$('nz20Generate'))mount()}).observe(document.body,{childList:true,subtree:true});
+setInterval(()=>{if(document.body.dataset.page==='Settings'||pending&&!terminal(job))poll()},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});
 })();
-
 </script></body>
 </html>
