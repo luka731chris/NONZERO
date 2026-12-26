@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.22 · Diagnostics</title>
+    <title>NONZERO v7.23.24 · Diagnostics</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.22", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "verified-diagnostic-progress-and-fallback", "sourceCommit": "1e82a3aed7ed23ef55436755b2e785d94ba043e1", "generatedAt": "2026-12-24"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.24", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "verified-diagnostic-progress-and-fallback", "sourceCommit": "1e82a3aed7ed23ef55436755b2e785d94ba043e1", "generatedAt": "2026-12-24"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,13 +4019,18 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.22</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.24</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
             Settings
           </button>
         </header>
+        <section id="nz97Quick" aria-label="System diagnostics">
+          <div><strong>System diagnostics</strong><p id="nz97Status" role="status" aria-live="polite">Ready to collect</p></div>
+          <button id="nz97Generate" type="button">Run diagnostics</button>
+          <div class="nz97Links"><button id="nz97Details" type="button">View progress</button><button id="nz97Health" type="button">Check Wall health</button></div>
+        </section>
         <section id="nzRehab" style="margin:12px 0;padding:16px;border:1px solid #526477;border-radius:16px;background:#142536;color:#f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#f4ce45">RECOVERY MODE</strong><button type="button" id="nzRehabToggle">Enable recovery</button></div><div id="nzRehabBody" hidden><h2 id="nzRehabDay"></h2><p id="nzRehabFocus"></p><label>Rehab date <input type="date" id="nzRehabDate"></label><div id="nzRehabList"></div><p>Complete your prescribed routine only. Couch or bed for lying exercises; use stable support for standing exercises.</p><div id="nzRehabMetrics"></div><button type="button" id="nzRehabSave">Save day</button><button type="button" id="nzRehabRetry">Sync / retry</button><p id="nzRehabStatus" role="status"></p><h3>Recent saved days</h3><div id="nzRehabHistory"></div></div></section><div class="todayLanding">
           <p id="homeMotivation" class="flowMotivation"></p>
           <section class="flowPlan">
@@ -11260,7 +11265,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.22', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.24', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19967,7 +19972,7 @@ if(typeof module!=='undefined')module.exports=root.NZMobileDiagCore;
  <p>Check the Wall from anywhere, even if its local diagnostics page is unavailable.</p>
  <div class="nz19Card" role="status" aria-live="polite"><strong id="nz19Status">Checking…</strong><p id="nz19Detail"></p><dl id="nz19Facts"></dl></div>
  <div class="nz19Actions"><button id="nz19Refresh" class="nz19Primary" type="button">Refresh health</button><button id="nz19Share" type="button" disabled>Share report</button></div>
- <div class="nz19Card"><strong>Local diagnostics &amp; recovery</strong><p>For live Pi metrics, crash logs and recovery controls, open the Pi on your home Wi-Fi. An SSH connection is not required.</p>
+ <div class="nz19Card"><strong>Local diagnostics &amp; recovery</strong><p>If the Wall is offline, a phone workout cannot reach it until network recovery. PM5 motion should still open Performance locally. For live Pi metrics, crash logs and recovery controls, open the Pi on your home Wi-Fi. An SSH connection is not required.</p>
  <a id="nz19Local" href="http://192.168.1.208:8787/diagnostics" target="_blank" rel="noopener noreferrer">Open Pi diagnostics</a>
  <details><summary>Pi address</summary><label for="nz19Address">Hostname or IP address</label><input id="nz19Address" autocomplete="off" spellcheck="false" inputmode="url"><small id="nz19AddressMsg"></small></details>
  <p><small>If this page cannot open, the Pi may still be online in UniFi. Its local web service, Wi-Fi isolation or browser restrictions may be responsible. The cloud cannot reboot an unreachable Pi.</small></p></div>
@@ -20010,7 +20015,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.22',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.24',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20020,6 +20025,7 @@ window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElem
 </script>
 
 <style>
+#nz97Quick{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 14px;margin:8px 0 12px;border:1px solid #334853;border-radius:14px;background:#142832;color:#edf5f7}#nz97Quick strong{font-size:15px;color:#f5d45e}#nz97Status{font-size:13px;line-height:1.4;color:#b8cbd2;margin:4px 0 0;overflow-wrap:anywhere}#nz97Quick[data-state=saved] #nz97Status{color:#63c994}#nz97Quick[data-state=partial] #nz97Status{color:#f5d45e}#nz97Generate{min-height:44px;background:#f5d45e!important;color:#10212b!important;border:0;font-weight:800;font-size:13px;border-radius:10px;padding:8px 12px}#nz97Generate:disabled{opacity:.6}#nz97Quick .nz97Links{grid-column:1/-1;display:flex;gap:8px}#nz97Quick .nz97Links button{flex:1;min-height:44px;font-size:12px;background:#203844!important;color:#eaf2f4!important;border:1px solid #3b5361;border-radius:9px}
 #nz20DiagnosticCard{background:#09151f;color:#edf5f7;border:1px solid #334853;border-radius:18px;padding:16px;box-shadow:0 6px 24px #0003;margin:12px 0;box-sizing:border-box}
 #nz20DiagnosticCard *{box-sizing:border-box}#nz20DiagnosticCard h3{margin:0 0 12px;font-size:18px;letter-spacing:0;text-transform:none;color:#f5d45e}
 #nz20Generate{width:100%;min-height:52px;background:#f5d45e;color:#10212b;font-weight:800;border:0;border-radius:12px;font-size:16px}
@@ -20036,7 +20042,7 @@ window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElem
 'use strict';
 const $=id=>document.getElementById(id);
 const DEST='D:\\Documents\\Chris\\NonZero\\Pi Diagnostics',KEY='nonzero.diagnostics.pending.v21';
-let pending=null,job=null,busy=false,failures=0,next=0,technical='',scope='',submitting=false,needsRetry=false;
+let pending=null,job=null,busy=false,failures=0,next=0,technical='',scope='',submitting=false,needsRetry=false,generating=false;
 const terminal=j=>j&&['saved','partial_saved'].includes(j.status);
 function config(){
  if(!cloudReady())throw Error('Cloud connection unavailable');
@@ -20078,11 +20084,13 @@ function render(){
  else if(verified){title=late?'Pi is taking longer than expected':'Collecting diagnostics…';message=late?'The request is retained. The system will retry; if configured, your computer can save a partial cloud report.':'Checking the system. You can safely close this app after your request is accepted.';state='active'}
  else if(needsRetry||pending){title='Request not yet confirmed';message='Reconnecting automatically. No report has been confirmed.';state='active'}
  if(needsRetry&&failures>=6){title='Request could not be confirmed';message='Automatic submission retries paused. Tap Retry request to check or resend the same request.';}
- if(failures){message+=' Connection interrupted; status will refresh automatically.';if(!verified&&!pending){title='Unable to check diagnostics';message='Check your connected account and internet connection, then try again.'}}
+ if(failures){message+=' Connection interrupted; status will refresh automatically.';if(!verified&&!pending){title='Unable to check diagnostics';message='Check your connection, or tap Check Wall health on Today for the local-network fallback.'}}
  $('nz20DiagnosticPanel').dataset.state=state;$('nz20DiagnosticStatus').textContent=title;$('nz20DiagnosticMessage').textContent=message;
- $('nz21Destination').textContent=(saved&&(s!=='saved'||pinned)?'Verified save destination: ':'Save destination: ')+DEST;
+ $('nz21Destination').textContent=(saved&&(fallback||pinned)?'Verified save destination: ':'Save destination: ')+DEST;
  $('nz21Tech').textContent=[job?'Request: '+job.id+'\nStatus: '+job.status+'\nUpdated: '+new Date(job.updated).toLocaleString()+'\nBytes: '+job.bytes:'No confirmed request',technical,'Queue verification is not a full D1 or phone audit.'].filter(Boolean).join('\n');
- const b=$('nz20Generate');b.disabled=busy||submitting||!!(pending&&!terminal(job)&&!fallback&&!(needsRetry&&failures>=6));b.textContent=b.disabled?'Diagnostics in progress':needsRetry&&failures>=6?'Retry request':fallback?'Generate another report':'Generate diagnostics';
+ const b=$('nz20Generate');b.disabled=busy||submitting||generating||!!(pending&&!terminal(job)&&!fallback&&!(needsRetry&&failures>=6));b.textContent=b.disabled?'Diagnostics in progress':needsRetry&&failures>=6?'Retry request':fallback?'Generate another report':'Generate diagnostics';
+ const quick=$('nz97Quick'),qb=$('nz97Generate');if(quick&&qb){quick.dataset.state=state;$('nz97Status').textContent=title;qb.disabled=b.disabled;qb.textContent=b.disabled?'In progress':needsRetry&&failures>=6?'Retry request':'Run diagnostics';}
+
 }
 async function poll(force=false){
  if(busy||document.hidden||!$('nz20DiagnosticStatus')||(!force&&(Date.now()<next||needsRetry&&failures>=6)))return;
@@ -20096,17 +20104,20 @@ async function poll(force=false){
  finally{submitting=false;busy=false;render();}
 }
 async function generate(){
- if(busy||$('nz20Generate').disabled)return;
- try{await syncScope();if(needsRetry&&pending){failures=0;await poll(true);return;}pending=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');job=null;needsRetry=true;persist();render();await poll(true)}catch(e){technical=e.message;failures++;render()}
+ if(busy||generating||$('nz20Generate').disabled)return;
+ generating=true;render();
+ try{await syncScope();if(needsRetry&&pending){failures=0;await poll(true);return;}pending=Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('');job=null;needsRetry=true;persist();render();await poll(true)}catch(e){technical=e.message;failures++}finally{generating=false;render()}
 }
 function mount(){
  const title=$('nz14SettingsTitle');if(!title||$('nz20Generate'))return;
  const card=document.createElement('section');card.id='nz20DiagnosticCard';card.innerHTML='<h3>Diagnostics</h3><button id="nz20Generate" type="button">Generate diagnostics</button><div id="nz20DiagnosticPanel"><p id="nz20DiagnosticStatus" role="status" aria-live="polite">Ready to collect</p><p id="nz20DiagnosticMessage"></p>'+['Phone request','Cloudflare Worker','Database queue','Raspberry Pi &amp; Wall','Save diagnostic report'].map((v,i)=>'<div id="nz21Step'+i+'" class="nz21-step"><span class="mark" aria-hidden="true">○</span><span>'+v+'</span><span class="value">Pending</span></div>').join('')+'<div id="nz21Destination"></div><details><summary>Technical details</summary><pre id="nz21Tech"></pre></details></div>';
- title.after(card);$('nz20Generate').onclick=generate;render();poll(true);
+ title.after(card);$('nz20Generate').onclick=generate;
+ const quick=$('nz97Generate');if(quick){quick.onclick=generate;$('nz97Details').onclick=()=>{document.querySelector('.tabbar [data-tab="Settings"]')?.click();setTimeout(()=>card.scrollIntoView({block:'start',behavior:'smooth'}),80);};$('nz97Health').onclick=()=>window.NZMobileDiagnostics?.open();}
+ render();poll(true);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 new MutationObserver(()=>{if(!$('nz20Generate'))mount()}).observe(document.body,{childList:true,subtree:true});
-setInterval(()=>{if(document.body.dataset.page==='Settings'||pending&&!terminal(job))poll()},5000);
+setInterval(()=>{if(['Settings','Today'].includes(document.body.dataset.page)||pending&&!terminal(job))poll()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});
 })();
 </script></body>
