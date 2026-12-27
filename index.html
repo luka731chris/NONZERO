@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.24 · Diagnostics</title>
+    <title>NONZERO v7.23.27 · Diagnostics</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.24", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "verified-diagnostic-progress-and-fallback", "sourceCommit": "1e82a3aed7ed23ef55436755b2e785d94ba043e1", "generatedAt": "2026-12-24"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.27", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "reconciled-connection-and-independent-health", "sourceCommit": "06a5860292d3240ffbbe703941c5d2360b3ff9e6", "generatedAt": "2026-12-26", "sourceBlob": "30f3c997071383be56a592a4416337253ebe9d9e"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4019,7 +4019,7 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.24</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.27</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -4770,7 +4770,7 @@ unit=lb</pre>
         </section>
         <section class="card" id="wallControlsCard">
           <h2>Garage Wall</h2>
-<div class="nz14HealthCard"><p class="small">Cloud heartbeat from anywhere. Local stability history and recovery require home Wi-Fi.</p><details><summary>Wall address</summary><label for="nz14Address">Local Pi address</label><input id="nz14Address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.208"><p id="nz14AddressStatus" class="small" role="status"></p></details></div>
+<div class="nz14HealthCard"><p class="small">Check Wall connection from anywhere. Local stability history and recovery require home Wi-Fi.</p><details><summary>Wall address</summary><label for="nz14Address">Local Pi address</label><input id="nz14Address" inputmode="url" autocomplete="off" spellcheck="false" placeholder="192.168.1.208"><p id="nz14AddressStatus" class="small" role="status"></p></details></div>
 
           <p>
             <a href="http://nonzero-pi.local:8788/?show=1" target="_blank" rel="noopener noreferrer"
@@ -4847,6 +4847,8 @@ unit=lb</pre>
           <div class="syncstatus">
             <span id="syncDot" class="syncdot"></span><span id="syncStatus">Local only</span>
           </div>
+          <button id="copyExistingSyncKeyBtn" type="button" style="width:100%;min-height:44px;margin-top:6px">Copy key for AutoPilot</button>
+              <p id="copyExistingSyncKeyStatus" class="small" role="status" aria-live="polite" style="margin:7px 0 12px"></p>
           <details class="settingsDisclosure" id="cloudSetupDetails">
             <summary>Cloud connection</summary>
             <div class="settingsDisclosureBody">
@@ -4870,10 +4872,11 @@ unit=lb</pre>
                   placeholder="Generate or paste your shared key"
                 />
               </div>
-              <div class="row">
-                <button id="generateSyncKeyBtn">Generate key</button
-                ><button id="syncNowBtn">Sync now</button>
-              </div>
+              <div class="row"><button id="syncNowBtn">Sync now</button></div>
+              <details style="margin-top:10px"><summary>Advanced · new account only</summary>
+                <p class="small">Do not generate a new key to connect AutoPilot or an existing Wall.</p>
+                <button id="generateSyncKeyBtn" type="button">Generate key</button>
+              </details>
             </div>
           </details>
         </section>
@@ -9176,7 +9179,7 @@ function renderSystemStatus() {
       done: systemHealth.wall,
       title: 'Pi and Wall online',
       detail: systemHealth.wall
-        ? 'Fresh Wall heartbeat received'
+        ? 'Wall connected recently'
         : 'Check the Pi, Wall browser, and pairing'
     },
     {
@@ -9271,7 +9274,7 @@ async function fetchWallHealth() {
       cache: 'no-store'
     });
     const x = await res.json();
-    if (!res.ok || !x?.health) throw new Error(x?.error || 'No heartbeat');
+    if (!res.ok || !x?.health) throw new Error(x?.error || 'No recent Wall connection');
     const age = Math.max(0, Date.now() - Number(x.health.at || 0)),
       fresh = age < 900000;
     const pm5 = x.health.pm5 || null,
@@ -9301,7 +9304,7 @@ async function fetchWallHealth() {
       pm5: false,
       pm5Known: false
     };
-    s.textContent = 'NO RECENT WALL HEARTBEAT';
+    s.textContent = 'WALL HAS NOT CONFIRMED';
     s.className = 'err';
     d.textContent = String(e.message || e);
     document.getElementById('manualWallDetails')?.setAttribute('open', '');
@@ -10776,6 +10779,31 @@ document.getElementById('syncKey').addEventListener('change', () => {
   checkWorkerHealth();
   pullCloudState();
 });
+// Copy only the existing saved connection; do not regenerate or transmit credentials.
+async function copyExistingSyncKey(){
+  const status=document.getElementById('copyExistingSyncKeyStatus');
+  const key=String(cloudConfig?.syncKey||'').trim();
+  if(key.length<16){status.textContent='No saved key. Use your existing NONZERO connection.';return false;}
+  try{
+    if(!navigator.clipboard?.writeText)throw new Error('Clipboard unavailable');
+    await navigator.clipboard.writeText(key);
+    status.textContent='Copied. Paste into AutoPilot’s private sync key field. Keep it private.';
+    return true;
+  }catch{
+    const fallback=document.createElement('textarea');
+    fallback.value=key;fallback.setAttribute('readonly','');fallback.setAttribute('aria-label','Private key for copying');
+    fallback.style.cssText='position:fixed;left:-9999px;top:0';
+    document.body.appendChild(fallback);
+    let copied=false;
+    try{fallback.focus();fallback.select();fallback.setSelectionRange(0,key.length);copied=document.execCommand('copy')===true;}catch{}
+    finally{fallback.remove();document.getElementById('copyExistingSyncKeyBtn')?.focus();}
+    if(copied){status.textContent='Copied. Paste into AutoPilot’s private sync key field. Keep it private.';return true;}
+    status.textContent='Automatic copy unavailable. Use the private copy dialog.';
+    window.prompt('Copy your existing private sync key. Do not share it publicly.',key);
+    return false;
+  }
+}
+document.getElementById('copyExistingSyncKeyBtn').addEventListener('click',copyExistingSyncKey);
 document.getElementById('generateSyncKeyBtn').addEventListener('click', () => {
   const key = makeSyncKey();
   document.getElementById('syncKey').value = key;
@@ -11256,16 +11284,14 @@ renderHealthReview();
       if (pref.value) adapter.preferencesChanged?.(pref.value);
       if (label)
         label.textContent =
-          ['2026.12.21.75','2026.12.22.76','2026.12.24.77','2026.12.24.78','2026.12.25.79'].includes(status.suiteVersion)
-            ? 'Connected'
-            : 'Connected · compatibility details below';
+          'Cloud connected';
       const wall = status.wall,
         stamp = Number(wall?.lastStateAt || wall?.ts || 0),
         version = wall?.version;
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.24', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.27', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19948,11 +19974,11 @@ function assess(publicResult,wallResult,cached,now=Date.now()){
  const auth=returned?'Accepted':w.kind==='http'&&[401,403].includes(w.status)?'Rejected':w.kind==='not-configured'?'Not configured':'Not verified';
  const age=last?Math.max(0,now-last.at):null;
  let status,detail;
- if(returned&&live&&last===live&&age<=FRESH_MS){status='Recent heartbeat';detail='Wall reported to the cloud recently. This does not prove the TV is currently rendering.';}
- else if(returned&&w.data.health===null){status='No heartbeat stored';detail='Cloud is reachable, but has no current Wall heartbeat. Pi power, SSH and screen status are unknown.';}
- else if(returned&&live){status='Heartbeat delayed';detail='The last heartbeat is older than the expected reporting window, or the cloud returned an older record. Power, network and display status are unknown.';}
- else if(returned){status='Invalid heartbeat';detail='The cloud returned a heartbeat with an invalid timestamp.';}
- else{status='Wall status unknown';detail='Could not retrieve a valid heartbeat. Any saved reading below is historical only.';}
+ if(returned&&live&&last===live&&age<=FRESH_MS){status='Wall connected recently';detail='Wall reported to the cloud recently. This does not prove the TV is currently rendering.';}
+ else if(returned&&w.data.health===null){status='No recent Wall connection stored';detail='Cloud is reachable, but has no recent Wall connection. Pi power, SSH and screen status are unknown.';}
+ else if(returned&&live){status='Wall connection delayed';detail='The last connection is older than the expected reporting window, or the cloud returned an older record. Power, network and display status are unknown.';}
+ else if(returned){status='Wall status unavailable';detail='The cloud returned an invalid Wall status timestamp.';}
+ else{status='Wall status unknown';detail='Could not retrieve a valid Wall status. Any saved reading below is historical only.';}
  return {checkedAt:now,cloud,auth,status,detail,ageMs:age,lastKnown:last,source:last?(last===live?'cloud':'saved on phone'):'none',publicProbe:{kind:p.kind,status:p.status||null},wallProbe:{kind:w.kind,status:w.status||null}};
 }
 root.NZMobileDiagCore={safeHealth,probe,assess,FRESH_MS};
@@ -19995,12 +20021,12 @@ async function cacheKey(endpoint,key){
 }
 function show(r){
  report=r;$('nz19Status').textContent=r.status;$('nz19Detail').textContent=r.detail;
- const h=r.lastKnown, rows=[['Cloud service',r.cloud],['Account connection',r.auth],['Last heartbeat',h?new Date(h.at).toLocaleString():'Unavailable'],['Age',h?Math.floor(r.ageMs/60000)+' min ago':'Unavailable'],['Reading source',r.source],['Wall version',h?.version||'Unknown'],['Last reported mode',h?.mode||'Unknown'],['Reported uptime',h?.uptimeSeconds!=null?Math.floor(h.uptimeSeconds/60)+' min':'Unknown'],['Last PM5 status',h?.pm5?(h.pm5.error?'Reported error':h.pm5.connected?(h.pm5.fresh?'Connected':'Stale'):'Not connected'):'Unknown'],['Pi SSH / TV image','Not measured'],['Checked',new Date(r.checkedAt).toLocaleTimeString()]];
+ const h=r.lastKnown, rows=[['Cloud service',r.cloud],['Account connection',r.auth],['Last Wall connection',h?new Date(h.at).toLocaleString():'Unavailable'],['Age',h?Math.floor(r.ageMs/60000)+' min ago':'Unavailable'],['Reading source',r.source],['Wall version',h?.version||'Unknown'],['Last reported mode',h?.mode||'Unknown'],['Reported uptime',h?.uptimeSeconds!=null?Math.floor(h.uptimeSeconds/60)+' min':'Unknown'],['Last PM5 status',h?.pm5?(h.pm5.error?'Reported error':h.pm5.connected?(h.pm5.fresh?'Connected':'Stale'):'Not connected'):'Unknown'],['Pi SSH / TV image','Not measured'],['Checked',new Date(r.checkedAt).toLocaleTimeString()]];
  const list=$('nz19Facts');list.replaceChildren();for(const [label,value] of rows){const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;list.append(dt,dd);}
  $('nz19Share').disabled=false;
 }
 async function refresh(){
- const id=++run;$('nz19Refresh').disabled=true;$('nz19Share').disabled=true;$('nz19Status').textContent='Checking…';$('nz19Detail').textContent='Checking cloud connection and last Wall heartbeat.';$('nz19Facts').replaceChildren();report=null;
+ const id=++run;$('nz19Refresh').disabled=true;$('nz19Share').disabled=true;$('nz19Status').textContent='Checking…';$('nz19Detail').textContent='Checking cloud connection and last Wall connection.';$('nz19Facts').replaceChildren();report=null;
  try{
   let endpoint='',key='';try{if(cloudReady()){const u=new URL(cloudConfig.endpoint);if(u.protocol==='https:'&&!u.username&&!u.password&&!u.search&&!u.hash){endpoint=u.href.replace(/\/$/,'');key=cloudConfig.syncKey;}}}catch{}
   if(!endpoint){if(id===run)show(core.assess(null,null,null));return;}
@@ -20015,7 +20041,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.24',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.27',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20042,6 +20068,7 @@ window.NZMobileDiagnostics={open(){if(dlg.open)return;opener=document.activeElem
 'use strict';
 const $=id=>document.getElementById(id);
 const DEST='D:\\Documents\\Chris\\NonZero\\Pi Diagnostics',KEY='nonzero.diagnostics.pending.v21';
+let lastHealth=null;
 let pending=null,job=null,busy=false,failures=0,next=0,technical='',scope='',submitting=false,needsRetry=false,generating=false;
 const terminal=j=>j&&['saved','partial_saved'].includes(j.status);
 function config(){
@@ -20053,7 +20080,7 @@ function config(){
 async function syncScope(){
  const c=config(),a=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c.url+'\n'+c.key));
  const current=Array.from(new Uint8Array(a),n=>n.toString(16).padStart(2,'0')).join('');
- if(scope!==current){scope=current;pending=null;job=null;needsRetry=false;technical='';failures=0;next=0;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.scope===scope&&/^[a-f0-9]{32}$/.test(saved.id)){pending=saved.id;needsRetry=!!saved.retry}}catch{}}
+ if(scope!==current){scope=current;pending=null;job=null;lastHealth=null;needsRetry=false;technical='';failures=0;next=0;try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved?.scope===scope&&/^[a-f0-9]{32}$/.test(saved.id)){pending=saved.id;needsRetry=!!saved.retry}}catch{}}
 }
 function persist(){try{if(pending)localStorage.setItem(KEY,JSON.stringify({scope,id:pending,retry:needsRetry}));else localStorage.removeItem(KEY)}catch{}}
 async function request(method,id){
@@ -20061,13 +20088,13 @@ async function request(method,id){
  try{
   const r=await fetch(c.url+(method==='GET'&&id?'?id='+encodeURIComponent(id):''),{method,headers:{'X-NONZERO-Key':c.key,'Content-Type':'application/json'},body:method==='POST'?JSON.stringify({id}):undefined,cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal});
   if(!r.ok)throw Error('Diagnostics endpoint HTTP '+r.status);
-  const d=await r.json();if(!d.ok)throw Error('Request not verified');return d.job;
+  const d=await r.json();if(!d.ok)throw Error('Request not verified');lastHealth=d.health||null;return d.job;
  }finally{clearTimeout(timeout);}
 }
 function row(i,state,value){const r=$('nz21Step'+i);if(!r)return;r.dataset.state=state;r.querySelector('.mark').textContent=state==='done'?'✓':state==='active'?'◉':state==='partial'?'!':'○';r.querySelector('.value').textContent=value;}
 function render(){
  if(!$('nz20DiagnosticStatus'))return;
- const s=job?.status,age=job?Date.now()-job.created:0,late=age>=180000;
+ const s=job?.status,age=job?Date.now()-job.created:0,late=age>=30000;
  let title='Ready to collect',message='One tap starts a diagnostic request. The report is saved directly to your computer.',state='idle';
  const pinned=Number.isSafeInteger(job?.revision)&&job.revision>0&&/^[a-f0-9]{64}$/.test(job.sha256||'');
  const verified=!!job,full=s==='captured'||s==='saved'&&pinned,partial=s==='partial_captured'||s==='partial_saved',fallback=s==='fallback_saved',saved=s==='saved'||s==='partial_saved'||fallback;
@@ -20081,14 +20108,15 @@ function render(){
  else if(s==='saved'){title='Legacy report received';message='This report predates the archive-verification update. Generate a new report after all components are updated.';state='partial'}
  else if(s==='partial_saved'||fallback){title='Partial report saved';message=fallback?'Your computer saved a cloud queue report. The Pi capture is still pending and can be delivered when available.':'Your computer verified a partial Pi report. Some diagnostic checks could not be collected.';state='partial'}
  else if(s==='captured'||s==='partial_captured'){title=late?'Report ready · waiting for computer':'Saving diagnostic report…';message='The report is retained on the Pi. Keep your Windows computer signed in and reachable; delivery retries automatically.';state='active'}
- else if(verified){title=late?'Pi is taking longer than expected':'Collecting diagnostics…';message=late?'The request is retained. The system will retry; if configured, your computer can save a partial cloud report.':'Checking the system. You can safely close this app after your request is accepted.';state='active'}
+ else if(verified){title=late?'Request queued · no Pi capture yet':'Request accepted · capture pending';message=late?'You can close this screen. The request is saved in the cloud and will retry automatically.':'The Pi and computer work independently; you can safely close this app.';state=late?'partial':'active'}
  else if(needsRetry||pending){title='Request not yet confirmed';message='Reconnecting automatically. No report has been confirmed.';state='active'}
  if(needsRetry&&failures>=6){title='Request could not be confirmed';message='Automatic submission retries paused. Tap Retry request to check or resend the same request.';}
+ if(lastHealth){const a=Math.max(0,Math.round((Date.now()-lastHealth.receivedAt)/1000));message+=' Last independent Pi snapshot '+a+'s ago'+(a>90?' (stale; live status unknown).':': backend '+lastHealth.backend+', renderer '+lastHealth.renderer+', collector '+lastHealth.collector+'.');}else if(verified){message+=' Independent Pi health not yet received.';}
  if(failures){message+=' Connection interrupted; status will refresh automatically.';if(!verified&&!pending){title='Unable to check diagnostics';message='Check your connection, or tap Check Wall health on Today for the local-network fallback.'}}
  $('nz20DiagnosticPanel').dataset.state=state;$('nz20DiagnosticStatus').textContent=title;$('nz20DiagnosticMessage').textContent=message;
  $('nz21Destination').textContent=(saved&&(fallback||pinned)?'Verified save destination: ':'Save destination: ')+DEST;
  $('nz21Tech').textContent=[job?'Request: '+job.id+'\nStatus: '+job.status+'\nUpdated: '+new Date(job.updated).toLocaleString()+'\nBytes: '+job.bytes:'No confirmed request',technical,'Queue verification is not a full D1 or phone audit.'].filter(Boolean).join('\n');
- const b=$('nz20Generate');b.disabled=busy||submitting||generating||!!(pending&&!terminal(job)&&!fallback&&!(needsRetry&&failures>=6));b.textContent=b.disabled?'Diagnostics in progress':needsRetry&&failures>=6?'Retry request':fallback?'Generate another report':'Generate diagnostics';
+ const b=$('nz20Generate');b.disabled=busy||submitting||generating||!!(pending&&!terminal(job)&&!fallback&&!(needsRetry&&failures>=6));b.textContent=b.disabled?(late?'Queued — automatic retry':'Diagnostics in progress'):needsRetry&&failures>=6?'Retry request':fallback?'Generate another report':'Generate diagnostics';
  const quick=$('nz97Quick'),qb=$('nz97Generate');if(quick&&qb){quick.dataset.state=state;$('nz97Status').textContent=title;qb.disabled=b.disabled;qb.textContent=b.disabled?'In progress':needsRetry&&failures>=6?'Retry request':'Run diagnostics';}
 
 }
@@ -20120,5 +20148,6 @@ new MutationObserver(()=>{if(!$('nz20Generate'))mount()}).observe(document.body,
 setInterval(()=>{if(['Settings','Today'].includes(document.body.dataset.page)||pending&&!terminal(job))poll()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});
 })();
-</script></body>
+</script><style>#suiteConnections details:has(#suitePairCode){display:none!important}</style>
+</body>
 </html>
