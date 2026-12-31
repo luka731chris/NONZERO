@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.29", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "reconciled-connection-and-independent-health", "sourceCommit": "06a5860292d3240ffbbe703941c5d2360b3ff9e6", "generatedAt": "2026-12-26", "sourceBlob": "30f3c997071383be56a592a4416337253ebe9d9e"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.30", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "health-intelligence-and-agenda-recovery", "sourceCommit": "8785b90c9ce6525a9657a5bd91251985950672f7", "generatedAt": "2026-12-31", "sourceBlob": "e54e078a0ad41f7bb8514096b8e02eff969e480d"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4053,7 +4053,7 @@ const api={validateDraft,validateApproved,program,activity};if(typeof module==='
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.29</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.30</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -4061,7 +4061,7 @@ const api={validateDraft,validateApproved,program,activity};if(typeof module==='
           </button>
         </header>
 <div class="todayLanding">
-<section id="nz29Activity" aria-label="Activity today"><div class="nz29Title"><h2>Activity today</h2><button id="nz29HealthLink" type="button">Apple Health</button></div><div class="nz29Metrics"><div><span>Workout minutes</span><strong id="nz29Mins">—</strong></div><div><span>Sessions</span><strong id="nz29Sessions">—</strong></div><div><span>Apple Health</span><strong id="nz29Apple">—</strong><small>Imported workouts</small></div></div><p id="nz29ActivityStatus"></p></section>
+<section id="nz29Activity" aria-label="Activity today"><div class="nz29Title"><h2>Activity today</h2><button id="nz29HealthLink" type="button">Apple Health</button></div><div class="nz29Metrics"><div><span>Workout minutes</span><strong id="nz29Mins">—</strong></div><div><span>Sessions</span><strong id="nz29Sessions">—</strong></div><div><span>Apple Health</span><strong id="nz29Apple">—</strong><small>Imported workouts</small></div></div><div class="nz29Metrics"><div><span>Steps</span><strong id="nzAHSteps">—</strong><small id="nzAHStepsSource">Awaiting export</small></div><div><span>Active energy</span><strong id="nzAHEnergy">—</strong><small id="nzAHEnergySource">Awaiting export</small></div></div><p id="nz29ActivityStatus"></p></section>
           <p id="homeMotivation" class="flowMotivation"></p>
           <section class="flowPlan">
             <div class="flowEyebrow" id="homeEyebrow">TODAY’S PLAN</div>
@@ -4606,7 +4606,7 @@ const api={validateDraft,validateApproved,program,activity};if(typeof module==='
               Updates run when iOS allows, while the phone is unlocked. Uploaded changes can take up
               to 15 minutes to appear. Missing exports never delete your saved workouts.
             </p>
-            <div id="healthImportReview"></div>
+            <div id="healthImportReview"></div><div class="card"><h3>Automatic health metrics</h3><p id="nzAHStatus" role="status">Checking health connection…</p><p class="small" id="nzAHLast"></p><div class="row"><button id="nzAHRefresh" type="button">Refresh health data</button><button id="nzAHSetupMetrics" type="button">Set up metrics export</button></div><details><summary>Latest readings by source</summary><p class="small">Daily summaries are not added across sources. Historical readings remain in D1; missing data is not zero.</p><div id="nzAHMetrics"></div></details><details><summary>Health metric history</summary><select id="nzAHMetricName" aria-label="Metric"></select><button id="nzAHHistoryMore" type="button">Load readings</button><p id="nzAHHistoryStatus" role="status"></p><div id="nzAHHistory"></div></details></div>
           </section>
         </details>
         <section class="card" id="guidedSetupCard">
@@ -5739,7 +5739,10 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
       for (const [id, v] of Object.entries(lh.review || {}))
         if (!equal(v, bh.review?.[id])) review[id] = v;
       for (const id of Object.keys(decisions)) delete review[id];
-      out.healthImport = { ...clone(rh), decisions, review };
+      for (const id of Object.keys(bh.review || {})) if (!(id in (lh.review || {})) && equal(review[id], bh.review[id])) delete review[id];
+      out.healthImport = { ...clone(rh), decisions, review,
+        inboxCursor: Math.max(Number(rh.inboxCursor||0),Number(lh.inboxCursor||0)),
+        lastCheckedAt:Math.max(Number(rh.lastCheckedAt||0),Number(lh.lastCheckedAt||0)) };
       out.sessions = out.sessions.filter(
         (x) =>
           !x.healthKit ||
@@ -6092,6 +6095,7 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
         uuid: w.uuid,
         sourceBundle: w.sourceBundle,
         sourceName: w.sourceName || 'Apple Health',
+        heartRate: w.heartRate || null,
         importedAt: now
       },
       postMetrics: {
@@ -6150,7 +6154,7 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
             existing.duration !== fresh.duration ||
             existing.startedAt !== fresh.startedAt ||
             existing.postMetrics?.distance !== fresh.postMetrics.distance ||
-            existing.postMetrics?.calories !== fresh.postMetrics.calories
+            existing.postMetrics?.calories !== fresh.postMetrics.calories || JSON.stringify(existing.healthKit?.heartRate||null)!==JSON.stringify(fresh.healthKit.heartRate||null)
           ) {
             Object.assign(existing, fresh);
             stats.updated++;
@@ -6170,7 +6174,10 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
             Math.abs(Number(row.duration) - w.duration) < 2
         )
       );
-      if (candidates.length) {
+      const exact=candidates.length===1&&['bike','row'].includes(w.type)&&['bike','row','erg'].includes(candidates[0].type)&&/pm5|concept2/i.test(String(candidates[0].completionSource||candidates[0].source||''))&&!candidates[0].healthKit&&Number.isFinite(Number(candidates[0].startedAt))&&Number(candidates[0].startedAt)>0&&Math.abs(Number(candidates[0].startedAt)-w.startedAt)<=120000&&Math.abs(Number(candidates[0].duration)-w.duration)<=Math.max(1,w.duration*.05);
+      if(exact){
+        const row=candidates[0];row.healthKit={uuid:w.uuid,sourceBundle:w.sourceBundle,sourceName:w.sourceName,heartRate:w.heartRate||null,importedAt:now};row.updatedAt=now;stats.updated++;
+      } else if (candidates.length) {
         hi.review[w.uuid] = { workout: w, candidateKeys: candidates.map(key), receivedAt: now };
         stats.review++;
       } else {
@@ -6196,6 +6203,7 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
         uuid,
         sourceBundle: w.sourceBundle,
         sourceName: w.sourceName,
+        heartRate: w.heartRate || null,
         importedAt: now
       };
       row.updatedAt = now;
@@ -7053,7 +7061,7 @@ async function pullCloudState({ force = false } = {}) {
       document.getElementById('storageRecoveryNotice')?.remove();
       renderAfterSessionChange();
       queueCloudPush();
-    } else if (force || remoteRev > cloudRevision || remoteTime > localTime) {
+    } else if (force || remoteRev > cloudRevision || remoteTime > localTime || (!remote.suiteAgendaUnavailable && Number(remote.state.autopilotAgenda?.updatedAt||0)>Number(state.autopilotAgenda?.updatedAt||0))) {
       const latest = JSON.parse(JSON.stringify(state));
       applyCanonicalState(remote, { render: true });
       if (cloudMutationSeq !== pullSeq) {
@@ -11140,6 +11148,7 @@ async function checkHealthExport() {
     label.textContent = `${data.enabled ? 'Ready to receive workouts' : 'Imports paused'} · ${data.totalReceived} received · ${data.pendingReview} to review${data.lastReceivedAt ? ' · last upload ' + new Date(data.lastReceivedAt).toLocaleString() : '. Run the first manual export in Health Auto Export.'}`;
     await pullCloudState({ force: true });
     renderHealthReview();
+    await window.NZHealthSync?.sync(true);
   } catch (error) {
     label.textContent = error.message;
   }
@@ -11148,7 +11157,9 @@ async function toggleHealthExport() {
   const label = document.getElementById('appleHealthStatus');
   try {
     healthExportURL();
-    const enabled = state.healthImport?.autoExport?.enabled === false;
+    const current=window.NZHealthSync?.enabled();
+    if(current==null)throw Error("Check health connection first.");
+    const enabled = !current;
     const response = await fetch(
       normalizeEndpoint(cloudConfig.endpoint) + '/health/import/control',
       {
@@ -11160,6 +11171,7 @@ async function toggleHealthExport() {
     const data = await response.json();
     if (!response.ok) throw Error(data.error || 'Could not change import setting');
     await checkHealthExport();
+    await window.NZHealthSync?.sync(true);
   } catch (error) {
     label.textContent = error.message;
   }
@@ -11182,7 +11194,7 @@ function renderHealthReview() {
   const toggle = document.getElementById('toggleHealthExportBtn');
   if (toggle)
     toggle.textContent =
-      state.healthImport?.autoExport?.enabled === false ? 'Resume imports' : 'Pause imports';
+      window.NZHealthSync?.enabled() === false ? 'Resume imports' : 'Pause imports';
   const host = document.getElementById('healthImportReview');
   if (!host) return;
   const pending = Object.entries(state.healthImport?.review || {});
@@ -11358,7 +11370,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.29', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.30', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -11366,6 +11378,8 @@ renderHealthReview();
                 minute: '2-digit'
               })
             : 'No shared agenda published yet',
+          status.agendaCoverage ? (status.agendaCoverage.hasToday ? 'Today: '+status.agendaCoverage.visibleToday+' visible events' : 'Agenda does not cover today') : '',
+          status.delivery?.phase ? 'Wall agenda: '+status.delivery.phase : '',
           version
             ? 'Wall last reported ' + version
             : 'Wall has not reported yet',
@@ -16549,6 +16563,7 @@ document.getElementById('focusRestBtn').onclick = () => {
       pm5Recorded: { rideIds: g.rideIds, elapsedSeconds: g.seconds },
       updatedAt: now
     };
+    if(replaced?.healthKit&&replaced.type==='bike'&&Math.abs(Number(replaced.startedAt)-g.start)<=120000&&Math.abs(Number(replaced.duration)-g.duration)<=Math.max(1,g.duration*.05))record.healthKit=clone(replaced.healthKit);
     state.sessions = (state.sessions || []).filter((r) => !replaced || key(r) !== key(replaced));
     state.sessions.push(record);
     state.pm5Replacements = {
@@ -20108,7 +20123,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.29',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.30',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20307,7 +20322,7 @@ function el(t,v){const x=document.createElement(t);if(v)x.textContent=v;return x
 function set(id,v){const e=$(id);if(e&&e.textContent!==String(v))e.textContent=String(v);}
 function account(){return cloudReady()?cloudConfig.endpoint+'|'+cloudConfig.syncKey:'local';}
 function showSettings(id){selectAppPage('Settings');const e=$(id);if(e){let n=e;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement;}e.scrollIntoView({block:'start'});}}
-function paint(){const r=M.activity(state.sessions,localDateStr());set('nz29Mins',Math.round(r.minutes));set('nz29Sessions',r.sessions);set('nz29Apple',r.apple);const stamp=Number(state.healthImport?.lastCheckedAt)||0;set('nz29ActivityStatus',stamp?'Workout import checked '+new Date(stamp).toLocaleString():'Apple Health workouts appear when Health Auto Export is configured. Steps and active energy are not synced by the current bridge.');
+function paint(){const r=M.activity(state.sessions,localDateStr());set('nz29Mins',Math.round(r.minutes));set('nz29Sessions',r.sessions);set('nz29Apple',r.apple);const stamp=Number(state.healthImport?.lastCheckedAt)||0;if(!window.NZHealthSync)set('nz29ActivityStatus',stamp?'Workout import checked '+new Date(stamp).toLocaleString():'Apple Health workouts appear when Health Auto Export is configured. Health metrics appear after the metrics automation is connected.');
 const p=M.validateApproved(state.rehabPlanV1),post=surgeryDaysRemaining();$('nz29PTLink').hidden=!(post!=null&&post<0);set('nz29PTCurrent',p?'PT note '+p.noteDate+' · home plan reviewed '+p.reviewDate+(M.program(p,localDateStr())?' · current':' · review required'):'No independently cleared home program saved. Import your latest reference or enter clinician-approved activities.');
 }
 function status(s){set('nz29PTStatus',s);}
@@ -20330,6 +20345,124 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))setTimeout(paint,0);});
 let last='';setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='Today'){const sig=JSON.stringify([state.sessions?.length,state._meta?.updatedAt,state.healthImport?.lastCheckedAt,localDateStr()]);if(last!==sig){last=sig;paint();}}},30000);
 paint();
+})();
+
+</script>
+<script id="nz-health-intelligence-30">
+// Health inbox client: no raw health metric samples are copied to shared Wall state.
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+let busy=false,next=0,failures=0,scope='',snapshot=null;
+const account=()=>cloudReady()?normalizeEndpoint(cloudConfig.endpoint)+'|'+cloudConfig.syncKey:'';
+function show(id,t){if($(id))$(id).textContent=t;}
+async function request(path){
+ const binding=account();if(!binding)throw Error('Connect NONZERO cloud first.');
+ const res=await fetch(normalizeEndpoint(cloudConfig.endpoint)+path,{headers:{'X-NONZERO-Key':cloudConfig.syncKey},cache:'no-store',signal:AbortSignal.timeout(12000)});
+ if(binding!==account())throw Error('Connection changed. Try again.');
+ const d=await res.json();if(!res.ok||!d.ok)throw Error(res.status===404?'Health Worker update required.':d.error||'HTTP '+res.status);
+ return d;
+}
+function value(r){
+ const s=r.sample||{}, unit=r.units||'';
+ const fmt=x=>Number.isFinite(x)?new Intl.NumberFormat(undefined,{maximumFractionDigits:2}).format(x):'—';
+ if(Number.isFinite(s.systolic)&&Number.isFinite(s.diastolic))return fmt(s.systolic)+' / '+fmt(s.diastolic)+' '+unit;
+ if(Number.isFinite(s.totalSleep))return fmt(s.totalSleep)+' '+unit;
+ if(Number.isFinite(s.qty))return fmt(s.qty)+' '+unit;
+ if(Number.isFinite(s.Avg))return fmt(s.Avg)+' '+unit+' avg';
+ return 'Sample recorded';
+}
+function date(r){return new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(r.at))}
+function label(name){return name.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());}
+function rows(host,items){
+ host.replaceChildren();
+ for(const r of items){
+  const row=document.createElement('div');row.className='reportCard';
+  const title=document.createElement('b');title.textContent=label(r.name)+' · '+value(r);
+  const sub=document.createElement('p');sub.className='small';sub.textContent=r.source+' · '+date(r);
+  row.append(title,sub);host.append(row);
+ }
+}
+function paint(){
+ if(!snapshot||scope!==account())return;
+ const {status,metrics}=snapshot;
+ show('nzAHStatus',(status.enabled?'Enabled':'Paused')+' · '+status.totalReceived+' unique workouts · '+status.metricRecords+' metric records');
+ show('nzAHLast','Workouts: '+(status.lastReceivedAt?new Date(status.lastReceivedAt).toLocaleString():'not received')+' · Metrics: '+(status.lastMetricsAt?new Date(status.lastMetricsAt).toLocaleString():'not received'));
+ $('toggleHealthExportBtn').textContent=status.enabled?'Pause imports':'Resume imports';
+ const host=$('nzAHMetrics');rows(host,metrics.rows);
+ if(metrics.truncated)show('nzAHLast',$('nzAHLast').textContent+' · latest list limited; use history');
+ const selector=$('nzAHMetricName'),current=selector.value;
+ selector.replaceChildren();
+ for(const name of [...new Set(metrics.rows.map(r=>r.name))]){
+  const option=document.createElement('option');option.value=name;option.textContent=label(name);selector.append(option);
+ }
+ if([...selector.options].some(x=>x.value===current))selector.value=current;
+ // Never sum across sources. A single source's current daily summary is safe to display with its source.
+ for(const [name,id] of [['step_count','nzAHSteps'],['active_energy','nzAHEnergy']]){
+  const today=metrics.rows.filter(r=>(r.name===name||(name==='active_energy'&&r.name==='active_energy_burned'))&&Number.isFinite(r.sample?.qty)&&typeof r.sample?.date==='string'&&r.sample.date.slice(0,10)===localDateStr());
+  show(id,today.length===1?value(today[0]):today.length>1?'Multiple sources':'—');
+  show(id+'Source',today.length===1?today[0].source:today.length>1?'See Apple Health details':'No current daily summary');
+ }
+ show('nz29ActivityStatus',status.lastReceivedAt?'Apple Health workouts received '+new Date(status.lastReceivedAt).toLocaleString():'Waiting for first Apple Health workout upload');
+}
+async function sync(force=false){
+ const binding=account();
+ if(scope!==binding){scope=binding;snapshot=null;historyCursor=0;historyName='';next=0;$('nzAHHistory').replaceChildren();$('nzAHMetrics').replaceChildren();$('nzAHMetricName').replaceChildren();show('nzAHStatus',binding?'Checking health data':'Connect NONZERO cloud first');show('nzAHLast','');for(const id of ['nzAHSteps','nzAHEnergy']){show(id,'—');show(id+'Source','Waiting for data');}}
+ if(!binding||busy||!force&&Date.now()<next||document.hidden&&!force)return;
+ busy=true;
+ try{
+  // Wait for pending local edits and the current canonical state before applying inbox records.
+  const ready=await resumeCloudSync();if(ready===false||localDirty||cloudPushInFlight||cloudPullInFlight||stateStorageRecovered)throw Error('Waiting for existing workout sync');
+  const [status,metrics]=await Promise.all([request('/health/import/status'),request('/health/import/metrics')]);
+  if(binding!==account())return;
+  snapshot={status,metrics};paint();
+  // Do not add imports to an unverified account's locally recovered state.
+  if(!Array.isArray(state.sessions)||localDirty||cloudPushInFlight||cloudPullInFlight)return;
+  const cursor=Number(state.healthImport?.inboxCursor||0);
+  const page=await request('/health/import/workouts?after='+cursor);
+  if(binding!==account()||localDirty||cloudPushInFlight||cloudPullInFlight||Number(state.healthImport?.inboxCursor||0)!==cursor)return;
+  if(page.workouts.length){
+   const old=state;
+   const merged=NonZeroHealthImport.merge(old,{workouts:page.workouts,now:Date.now()});
+   merged.state.healthImport.inboxCursor=page.cursor;
+   state=merged.state;
+   try{save();}catch(e){state=old;throw e;}
+   renderAfterSessionChange();
+   // Existing canonical optimistic sync persists cursor and session mutations together.
+   await drainCloudPush();
+  }
+  show('nzAHStatus',status.enabled?'Enabled · '+status.totalReceived+' unique workouts · '+status.metricRecords+' metric records':'Paused · previously received records retained');
+  failures=0;next=Date.now()+(page.more?5000:60000);
+ }catch(e){failures=Math.min(5,failures+1);next=Date.now()+Math.min(300000,15000*2**failures);show('nzAHStatus','Sync pending · '+e.message);}
+ finally{busy=false;}
+}
+let historyCursor=0,historyName='';
+async function history(reset){
+ const b=$('nzAHHistoryMore');b.disabled=true;
+ try{
+  const name=$('nzAHMetricName').value;if(!name)return;
+  if(reset||name!==historyName){historyCursor=0;historyName=name;$('nzAHHistory').replaceChildren();}
+  const d=await request('/health/import/metrics?name='+encodeURIComponent(name)+'&after='+historyCursor);
+  if(!d.rows.length){show('nzAHHistoryStatus','No additional stored readings');return;}
+  const temp=document.createElement('div');rows(temp,d.rows);$('nzAHHistory').append(...temp.children);historyCursor=d.cursor;
+  show('nzAHHistoryStatus',d.more?'More records available':'End of stored readings');
+ }catch(e){show('nzAHHistoryStatus',e.message)}finally{b.disabled=false;}
+}
+$('nzAHHistoryMore').onclick=()=>history(false);
+$('nzAHMetricName').onchange=()=>{historyCursor=0;historyName='';$('nzAHHistory').replaceChildren();};
+$('nzAHSetupMetrics').onclick=()=>{
+ try{
+  if(!snapshot||scope!==account())throw Error('Check connection first, after deploying the Worker.');
+  if((snapshot.status.lastMetricsAt||sessionStorage.getItem('nz.ah.metricsSetup'))&&!confirm('Metrics have already been received. Create another routine only if the original is missing. Continue?'))return;
+  if(String(cloudConfig.syncKey).includes(','))throw Error('Use manual REST configuration for this key.');
+  const params={url:healthExportURL(),name:'NONZERO Health Metrics',datatype:'healthMetrics',format:'json',aggregatedata:'true',interval:'days',aggregatesleep:'true',period:'previous7days',syncinterval:'minutes',syncquantity:'30',headers:'X-NONZERO-Key,'+cloudConfig.syncKey,requesttimeout:'60',batchrequests:'true',notifyonupdate:'false',notifywhenrun:'false',enabled:'true'};
+  sessionStorage.setItem('nz.ah.metricsSetup','1');location.href='com.HealthExport://automation?'+Object.entries(params).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
+ }catch(e){show('nzAHStatus',e.message);}
+};
+$('nzAHRefresh').onclick=()=>sync(true);
+window.NZHealthSync={sync,enabled:()=>scope===account()&&snapshot?snapshot.status.enabled:null};
+window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+setInterval(()=>sync(),5000);setTimeout(()=>sync(),1500);
 })();
 
 </script>
