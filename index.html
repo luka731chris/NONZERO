@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0f172a" />
 
-    <title>NONZERO v7.23.27 · Diagnostics</title>
+    <title>NONZERO · Today</title>
     <style>
 .wj-panel {
   color: #eaf0f8;
@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.27", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "reconciled-connection-and-independent-health", "sourceCommit": "06a5860292d3240ffbbe703941c5d2360b3ff9e6", "generatedAt": "2026-12-26", "sourceBlob": "30f3c997071383be56a592a4416337253ebe9d9e"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.29", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "reconciled-connection-and-independent-health", "sourceCommit": "06a5860292d3240ffbbe703941c5d2360b3ff9e6", "generatedAt": "2026-12-26", "sourceBlob": "30f3c997071383be56a592a4416337253ebe9d9e"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4012,6 +4012,40 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
 @media(prefers-reduced-motion:reduce){body.todayFlow *,body.todayFlow *::before,body.todayFlow *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
+<script id="nz29PlanModel">
+(function(root){
+'use strict';
+const day=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s+'T00:00:00Z').toISOString().slice(0,10)===s;
+const text=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.length<=max&&!/[<>\x00-\x1f]/.test(v);
+function validateDraft(x){
+ if(!x||x.schema!=='nz-pt-plan-v1'||!day(x.noteDate)||!Array.isArray(x.items)||x.items.length>24||!x.items.length)return null;
+ const items=x.items.map(i=>i&&text(i.name,100)&&text(i.dose,160)&&['strength','cardio','mobility'].includes(i.kind)?{name:i.name.trim(),dose:i.dose.trim(),kind:i.kind}:null);
+ if(items.some(i=>!i))return null;
+ return {schema:x.schema,noteDate:x.noteDate,items};
+}
+function validateApproved(p){
+ if(!p||p.schema!=='nz-pt-approved-v1'||!day(p.noteDate)||!day(p.reviewDate)||p.reviewDate<p.noteDate||!Number.isFinite(p.updatedAt)||!Array.isArray(p.days)||p.days.length!==7||p.days.some(d=>!['rest','strength','cardio','mobility'].includes(d)))return null;
+ const valid=validateDraft({schema:'nz-pt-plan-v1',noteDate:p.noteDate,items:p.items});
+ if(!valid||!valid.items.every(i=>text(i.dose,160)&&!/(clinic reference|confirm home dose|confirm independent use)/i.test(i.dose))||!p.days.some(d=>d!=='rest')||p.days.some(d=>d!=='rest'&&!valid.items.some(i=>i.kind===d)))return null;
+ return {...valid,schema:p.schema,reviewDate:p.reviewDate,updatedAt:p.updatedAt,days:p.days.slice()};
+}
+function program(input,date){
+ const p=validateApproved(input);if(!p||!day(date)||date<p.reviewDate||date<p.noteDate)return null;
+ const age=Math.round((Date.parse(date)-Date.parse(p.reviewDate))/86400000);
+ if(age>14)return null; // review freshness gate, not clinical recovery milestone
+ const kind=p.days[new Date(date+'T12:00:00Z').getUTCDay()];
+ const items=p.items.filter(i=>i.kind===kind).map(i=>[i.name,i.dose]);
+ if(kind==='rest')return {name:'Recovery · no scheduled training',type:'recovery',source:'rehab-cleared',why:'No clinician-confirmed session scheduled for today. Follow your care-team instructions.',full:[],minimum:[],flare:[]};
+ return {name:'Rehab · '+({strength:'Strength',cardio:'Cardio',mobility:'Mobility'}[kind]),type:kind==='cardio'?'aerobic':kind==='strength'?'strength':'recovery',source:'rehab-cleared',why:'Clinician-confirmed home plan · reviewed '+p.reviewDate+'. Follow the stated dose; no automatic progression.',full:items,minimum:items.slice(),flare:[]};
+}
+function activity(rows,date){const seen=new Set(),result={sessions:0,minutes:0,apple:0,appleMinutes:0};
+ for(const r of rows||[]){if(!r||r.date!==date||r.completed===false||!Number.isFinite(Number(r.duration))||Number(r.duration)<0)continue;const id=r.id||r.sessionId||r.healthKit?.uuid;if(id&&seen.has(id))continue;if(id)seen.add(id);result.sessions++;result.minutes+=Number(r.duration);if(r.completionSource==='apple-health'||r.healthKit?.uuid){result.apple++;result.appleMinutes+=Number(r.duration);}}
+ return result;
+}
+const api={validateDraft,validateApproved,program,activity};if(typeof module==='object')module.exports=api;else root.NZRehabHome=api;
+})(globalThis);
+
+</script>
 </head>
   <body class="todayFlow" data-today-scene="home">
     <div class="wrap">
@@ -4019,26 +4053,22 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.27</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.29</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
             Settings
           </button>
         </header>
-        <section id="nz97Quick" aria-label="System diagnostics">
-          <div><strong>System diagnostics</strong><p id="nz97Status" role="status" aria-live="polite">Ready to collect</p></div>
-          <button id="nz97Generate" type="button">Run diagnostics</button>
-          <div class="nz97Links"><button id="nz97Details" type="button">View progress</button><button id="nz97Health" type="button">Check Wall health</button></div>
-        </section>
-        <section id="nzRehab" style="margin:12px 0;padding:16px;border:1px solid #526477;border-radius:16px;background:#142536;color:#f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#f4ce45">RECOVERY MODE</strong><button type="button" id="nzRehabToggle">Enable recovery</button></div><div id="nzRehabBody" hidden><h2 id="nzRehabDay"></h2><p id="nzRehabFocus"></p><label>Rehab date <input type="date" id="nzRehabDate"></label><div id="nzRehabList"></div><p>Complete your prescribed routine only. Couch or bed for lying exercises; use stable support for standing exercises.</p><div id="nzRehabMetrics"></div><button type="button" id="nzRehabSave">Save day</button><button type="button" id="nzRehabRetry">Sync / retry</button><p id="nzRehabStatus" role="status"></p><h3>Recent saved days</h3><div id="nzRehabHistory"></div></div></section><div class="todayLanding">
+<div class="todayLanding">
+<section id="nz29Activity" aria-label="Activity today"><div class="nz29Title"><h2>Activity today</h2><button id="nz29HealthLink" type="button">Apple Health</button></div><div class="nz29Metrics"><div><span>Workout minutes</span><strong id="nz29Mins">—</strong></div><div><span>Sessions</span><strong id="nz29Sessions">—</strong></div><div><span>Apple Health</span><strong id="nz29Apple">—</strong><small>Imported workouts</small></div></div><p id="nz29ActivityStatus"></p></section>
           <p id="homeMotivation" class="flowMotivation"></p>
           <section class="flowPlan">
             <div class="flowEyebrow" id="homeEyebrow">TODAY’S PLAN</div>
             <h2 id="homeSession"></h2>
             <p id="homeSessionMeta" class="flowMeta"></p>
             <p id="homeSessionReason"></p>
-            <p id="homeOutline" class="flowOutline"></p>
+            <p id="homeOutline" class="flowOutline"></p><button id="nz29PTLink" type="button" class="flowSecondary">Review PT plan →</button>
             <button id="homeStart" class="primary" type="button">Start workout</button
             ><button id="homeCustomize" class="flowSecondary" type="button">
               Customize workout <span aria-hidden="true">→</span></button
@@ -4099,7 +4129,19 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
             <button id="wallModeBtn">WALL</button>
           </div>
 
-          <div class="restCard" id="restCard">
+          <details id="nzWallTimerPanel" style="margin:12px 0;padding:12px;background:var(--card,#172b3e);border:1px solid #677485;border-radius:12px">
+<summary style="font-weight:800;cursor:pointer">Wall timers · full-screen</summary>
+<div style="display:grid;gap:10px;margin-top:12px">
+<label>Timer type<select id="nzWtType" style="width:100%"><option value="countdown">Countdown / timed hold</option><option value="stopwatch">Stopwatch</option><option value="interval">Work / rest intervals</option><option value="emom">EMOM</option><option value="tabata">Tabata</option><option value="amrap">AMRAP</option><option value="rounds">Timed rounds</option></select></label>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<label>Work sec<input id="nzWtWork" type="number" min="1" max="3600" value="60" style="width:100%"></label>
+<label>Rest sec<input id="nzWtRest" type="number" min="0" max="3600" value="30" style="width:100%"></label>
+<label>Rounds<input id="nzWtRounds" type="number" min="1" max="99" value="1" style="width:100%"></label></div>
+<div id="nzWtFace" style="font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums">00:00</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="nzWtStart" class="primary">Start on Wall</button><button type="button" id="nzWtPause">Pause</button><button type="button" id="nzWtStop">Stop</button><button type="button" id="nzWtPreset">Save preset</button></div>
+<small id="nzWtStatus" role="status">Start a workout first. Timer sync uses your existing paired account.</small>
+</div></details>
+<div class="restCard" id="restCard">
             <div class="small">RECOVER</div>
             <div class="restClock" id="restClock">01:30</div>
             <div class="small" id="restNext">NEXT UP</div>
@@ -4517,6 +4559,14 @@ body.todayFlow .tabbar button{min-height:46px;line-height:1.15;white-space:norma
       </main>
 
       <main id="tabSettings" class="hidden">
+<details id="nz29Diagnostics" class="nz14Group"><summary>Diagnostics &amp; troubleshooting</summary>        <section id="nz97Quick" aria-label="System diagnostics">
+          <div><strong>System diagnostics</strong><p id="nz97Status" role="status" aria-live="polite">Ready to collect</p></div>
+          <button id="nz97Generate" type="button">Run diagnostics</button>
+          <div class="nz97Links"><button id="nz97Details" type="button">View progress</button><button id="nz97Health" type="button">Check Wall health</button></div>
+        </section>
+</details>
+<details id="nz29PT" open><summary>PT home program</summary><p id="nz29PTCurrent"></p><p>Import a structured PT note reference. Treatment performed in clinic is not automatically cleared for home use. Select only exercises your PT has approved for independent practice, confirm the exact dose and days, then save.</p><label>Import PT reference (.json)<input id="nz29PTFile" type="file" accept=".json,application/json"></label><button id="nz29PTEdit" type="button">Edit saved plan</button><div id="nz29PTDraft"></div><div id="nz29PTDays"></div><button id="nz29PTAdd" type="button" hidden>Add clinician-cleared exercise or cardio</button><label id="nz29PTConfirmLabel" hidden><input type="checkbox" id="nz29PTConfirm"> My PT or surgical team confirmed these home exercises, doses and scheduled days.</label><button id="nz29PTSave" type="button" hidden>Save confirmed plan</button><p id="nz29PTStatus" role="status"></p><p>New notes require review; neither elapsed time nor activity data automatically increases load. Confirm a current plan at least every 14 days.</p></details>
+<details id="nz29RecoveryLog" class="nz14Group"><summary>Recovery check-in &amp; history</summary>        <section id="nzRehab" style="margin:12px 0;padding:16px;border:1px solid #526477;border-radius:16px;background:#142536;color:#f1f5f9"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="color:#f4ce45">RECOVERY MODE</strong><button type="button" id="nzRehabToggle">Enable recovery</button></div><div id="nzRehabBody" hidden><h2 id="nzRehabDay"></h2><p id="nzRehabFocus"></p><label>Rehab date <input type="date" id="nzRehabDate"></label><div id="nzRehabList"></div><p>Complete your prescribed routine only. Couch or bed for lying exercises; use stable support for standing exercises.</p><div id="nzRehabMetrics"></div><button type="button" id="nzRehabSave">Save day</button><button type="button" id="nzRehabRetry">Sync / retry</button><p id="nzRehabStatus" role="status"></p><h3>Recent saved days</h3><div id="nzRehabHistory"></div></div></section></details>
         <details class="card" id="optionalHealth">
           <summary>Optional · Apple Health imports</summary>
           <section class="card" id="appleHealthCard">
@@ -5332,7 +5382,7 @@ unit=lb</pre>
         <button id="nzNutritionNav" type="button">Food</button>
         <button data-tab="History">Progress</button>
         <button id="nzMoreNav" type="button" hidden>More</button>
-        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings" hidden>Settings</button><button type="button" id="nz14Health" aria-label="Open Wall diagnostics and health report">Diagnostics</button>
+        <button data-tab="Coach" class="nzLegacyNav" hidden>Coach</button><button data-tab="Settings">Settings</button><button type="button" id="nz14Health" aria-label="Open Wall diagnostics and health report">Diagnostics</button>
       </nav>
     </div>
 
@@ -5624,6 +5674,7 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
         ].includes(k)
       )
         continue;
+      if (k === 'rehabPlanV1' && Number(remote?.[k]?.updatedAt||0)>Number(local?.[k]?.updatedAt||0)) continue;
       if (!equal(local[k], base?.[k])) out[k] = clone(local[k]);
     }
     if (!equal(local?.activeWorkout, base?.activeWorkout)) {
@@ -5632,7 +5683,10 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
         r = remote?.activeWorkout;
       if (l && b && r && l.sessionId === b.sessionId && l.sessionId === r.sessionId) {
         out.activeWorkout = clone(r);
-        for (const k of Object.keys(l)) if (!equal(l[k], b[k])) out.activeWorkout[k] = clone(l[k]);
+        for (const k of Object.keys(l)) if (!equal(l[k], b[k])) {
+          if (k === 'wallTimer' && Number(r.wallTimer?.updatedAt||0)>Number(l.wallTimer?.updatedAt||0)) continue;
+          out.activeWorkout[k] = clone(l[k]);
+        }
       } else out.activeWorkout = clone(l);
     }
     const b = new Map((base?.sessions || []).map((x) => [key(x), x])),
@@ -6344,6 +6398,12 @@ root.NonZeroRecoverySafety={hold};})(globalThis);
       )
         return null;
       const stamp = activityAt(a, now);
+      // A deliberately programmed phone timer may outlast normal inactivity, but
+      // cannot prolong automated PM5 motion leases or a completed session.
+      const wt = a.wallTimer, timer = !automated(a) && wt?.status === 'running' &&
+        wt.startedAt <= now + 1000 && now - wt.startedAt < 14400000 &&
+        globalThis.NZWorkoutTimer?.read(wt, now);
+      if (stamp > 0 && timer && !timer.complete && timer.elapsed < 14400000) return a;
       return stamp > 0 && stamp <= now + 1000 && now - stamp < (automated(a) ? LEASE_MS : PHONE_MS)
         ? a
         : null;
@@ -7492,13 +7552,17 @@ function preopPhase(days = surgeryDaysRemaining()) {
 function todayProgram() {
   const live = NonZeroWorkoutPolicy.active(state);
   if (live?.programSnapshot) return live.programSnapshot;
-  if (state.customToday?.date === localDateStr()) return state.customToday;
+  const postOp = surgeryDaysRemaining();
+  if (postOp != null && postOp <= 0) {
+    const cleared = window.NZRehabHome?.program(state.rehabPlanV1, localDateStr());
+    if (cleared) return cleared;
+  } else if (state.customToday?.date === localDateStr()) return state.customToday;
   const base =
       window.NonZeroPm5Reconcile?.week(PROGRAM, state, localDateStr())[localDateStr()] ||
       PROGRAM[weekdayIndex()],
     days = surgeryDaysRemaining(),
     phase = preopPhase(days);
-  if (days != null && days < 0)
+  if (days != null && days <= 0)
     return {
       name: 'Post-op · Clinical Plan',
       why: phase.directive,
@@ -7508,7 +7572,8 @@ function todayProgram() {
       ],
       minimum: [
         ['Recovery plan', 'Use only activities cleared by your surgical / rehabilitation team']
-      ]
+      ],
+      flare: []
     };
   const phased =
     days == null ? base : { ...base, why: base.why + ' · ' + phase.name + ': ' + phase.directive };
@@ -9612,6 +9677,7 @@ function uiTimerElapsed() {
   );
 }
 function renderTimerFace() {
+  window.nzPaintWallTimer?.();
   renderWorkoutDockTime();
   const el = document.getElementById('timerReadout');
   if (!el) return;
@@ -10384,8 +10450,9 @@ function renderWeek() {
     const ds = localDateStr(d);
     const r = NonZeroSuite.currentRecord(state.sessions, ds),
       other = state.sessions.filter((x) => x.date === ds && NonZeroSuite.external(x));
-    const program =
-      window.NonZeroPm5Reconcile?.week(PROGRAM, state, localDateStr())[ds] || PROGRAM[i];
+    const post = state.surgeryPlan?.date && ds >= state.surgeryPlan.date;
+    const program = post ? (window.NZRehabHome?.program(state.rehabPlanV1, ds) || {name:'Recovery · review PT plan'}) :
+      (window.NonZeroPm5Reconcile?.week(PROGRAM, state, localDateStr())[ds] || PROGRAM[i]);
     html += `<div class="dayrow"><b>${names[i]}</b><span><span class="statusdot ${r || other.length ? 'done' : ''}"></span>${r ? escapeActivity(r.name || program.name) : other.length ? 'Activity logged · ' + program.name + ' available' : program.name}</span><span class="small">${r ? String(r.mode || 'full').toUpperCase() : other.length ? other.map((x) => escapeActivity(x.type === 'walk' ? 'Walk' : x.name)).join(' + ') : '—'}</span></div>`;
   }
   document.getElementById('weekList').innerHTML = html;
@@ -11291,7 +11358,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.27', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.29', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19917,7 +19984,7 @@ for(const id of ['nzSavedLibraryEntry','nzRecipeEntry']){const e=$(id);if(e&&e.p
 function today(){const settingsEntry=$('homeConnections');if(settingsEntry){settingsEntry.onclick=()=>tab('Settings');settingsEntry.textContent='Settings';settingsEntry.setAttribute('aria-label','Open Settings')}const card=$('nzNutritionCard');if(card&&!$('nz14TodayLog'))card.append(button('nz14TodayLog','＋ Log food',()=>$('nzQLog')?.click()));
 const rehab=$('nzRehabToggle');if(rehab)rehab.setAttribute('aria-label','Toggle rehabilitation mode');
 }
-function current(){const nav=q('.tabbar');if(!nav)return;const food=$('nzNutritionModal')&&!$('nzNutritionModal').hidden;const page=document.body.dataset.page||'Today';for(const b of nav.querySelectorAll('button')){const on=food?b.id==='nzNutritionNav':!!b.dataset.tab&&b.dataset.tab===(page==='Coach'?'History':page==='Settings'?'Today':page);if(b.id==='nzMoreNav'||b.id==='nz14Health'||b.dataset.tab==='Coach'||b.dataset.tab==='Settings')continue;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')}}
+function current(){const nav=q('.tabbar');if(!nav)return;const food=$('nzNutritionModal')&&!$('nzNutritionModal').hidden;const page=document.body.dataset.page||'Today';for(const b of nav.querySelectorAll('button')){const on=food?b.id==='nzNutritionNav':!!b.dataset.tab&&b.dataset.tab===(page==='Coach'?'History':page);if(b.id==='nzMoreNav'||b.id==='nz14Health'||b.dataset.tab==='Coach' )continue;if(b.classList.contains('active')!==on)b.classList.toggle('active',on);b.setAttribute('aria-current',on?'page':'false')}}
 function init(){progress();settings();nutrition();today();current()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 for(const ms of [300,1000,2500,5000])setTimeout(init,ms);
@@ -20041,7 +20108,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.27',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.29',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20145,9 +20212,126 @@ function mount(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 new MutationObserver(()=>{if(!$('nz20Generate'))mount()}).observe(document.body,{childList:true,subtree:true});
-setInterval(()=>{if(['Settings','Today'].includes(document.body.dataset.page)||pending&&!terminal(job))poll()},5000);
+setInterval(()=>{if(document.body.dataset.page==='Settings'||pending&&!terminal(job))poll()},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll(true)});
 })();
 </script><style>#suiteConnections details:has(#suitePairCode){display:none!important}</style>
+<script id="nz-workout-timer-contract">
+/* Shared pure phone/Wall timer contract. No network, intervals, or mutable global clock. */
+(function(root){
+'use strict';
+const TYPES=['countdown','stopwatch','interval','emom','tabata','amrap','rounds'];
+const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+function config(type,work,rest,rounds){
+ if(!TYPES.includes(type)||!integer(work,1,3600)||!integer(rest,0,3600)||!integer(rounds,1,99))return null;
+ if(type==='stopwatch')return {type,work:1,rest:0,rounds:1};
+ if(['countdown','amrap'].includes(type)){rest=0;rounds=1;}
+ if(type==='emom')rest=0;
+ if(work*rounds+rest*(rounds-1)>14400)return null;
+ return {type,work,rest,rounds};
+}
+function read(t,now){
+ if(!t||!['running','paused','stopped'].includes(t.status)||t.status==='stopped')return null;
+ const c=config(t.type,t.work,t.rest,t.rounds);
+ if(!c||!Number.isFinite(t.elapsedMs)||t.elapsedMs<0||t.elapsedMs>86400000||!Number.isFinite(t.startedAt)||t.startedAt<0)return null;
+ const elapsed=Math.min(86400000,t.elapsedMs+(t.status==='running'?Math.max(0,now-t.startedAt):0));
+ const paused=t.status==='paused', total=(c.work*c.rounds+c.rest*(c.rounds-1))*1000;
+ if(c.type==='stopwatch')return {phase:elapsed>=14400000?'COMPLETE':'ELAPSED',seconds:Math.floor(Math.min(elapsed,14400000)/1000),elapsed,paused,round:1,rounds:1,remaining:null,complete:elapsed>=14400000};
+ if(elapsed>=total)return {phase:'COMPLETE',seconds:0,elapsed:total,paused:false,round:c.rounds,rounds:c.rounds,complete:true,remaining:0};
+ const cycle=(c.work+c.rest)*1000, round=Math.min(c.rounds,Math.floor(elapsed/cycle)+1), offset=elapsed-(round-1)*cycle;
+ const recover=offset>=c.work*1000, left=(recover?cycle:c.work*1000)-offset;
+ return {phase:recover?'REST':c.type==='emom'?'EMOM':c.type==='amrap'?'AMRAP':c.type==='countdown'?'COUNTDOWN':'WORK',seconds:Math.ceil(left/1000),elapsed,paused,round,rounds:c.rounds,remaining:Math.max(0,total-elapsed)};
+}
+function face(seconds){const s=Math.max(0,Math.floor(seconds||0)),h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+const api={config,read,face,TYPES}; if(typeof module==='object')module.exports=api;else root.NZWorkoutTimer=api;
+})(typeof globalThis==='object'?globalThis:this);
+
+</script>
+<script id="nz-workout-timer-ui">
+
+(function(){
+'use strict';
+const T=window.NZWorkoutTimer,$=id=>document.getElementById('nzWt'+id), key='nz.performance.timer.preset.v1';
+if(!$('Type')||!T)return;
+const fields=['Type','Work','Rest','Rounds'];
+const read=()=>T.config($('Type').value,Number($('Work').value),Number($('Rest').value),Number($('Rounds').value));
+function apply(c){$('Type').value=c.type;$('Work').value=c.work;$('Rest').value=c.rest;$('Rounds').value=c.rounds;controls();}
+function controls(){let type=$('Type').value;$('Work').disabled=type==='stopwatch';$('Rest').disabled=['countdown','stopwatch','emom','amrap'].includes(type);$('Rounds').disabled=['countdown','stopwatch','amrap'].includes(type);}
+try{const p=JSON.parse(localStorage.getItem(key)||'null');if(p&&T.config(p.type,p.work,p.rest,p.rounds))apply(p);}catch{}
+$('Type').onchange=()=>{const type=$('Type').value;if(type==='tabata')apply({type,work:20,rest:10,rounds:8});else if(type==='emom')apply({type,work:60,rest:0,rounds:10});else if(type==='amrap')apply({type,work:600,rest:0,rounds:1});else if(type==='interval'||type==='rounds')apply({type,work:60,rest:30,rounds:5});else controls();};
+controls();
+function status(msg){$('Status').textContent=msg;}
+function active(){return NonZeroWorkoutPolicy.active(state);}
+function commit(a,t){const now=Date.now();a.wallTimer={...t,updatedAt:now};a.updatedAt=now;save();status(cloudReady()?'Saved locally · syncing through paired account.':'Saved locally · Wall cannot receive until cloud reconnects.');paint();}
+$('Start').onclick=()=>{const a=active(),c=read();if(!a){status('Start your workout first.');return;}if(!c){status('Choose valid whole seconds / rounds (maximum 4 hours).');return;}if(T.read(a.wallTimer,Date.now())&&!T.read(a.wallTimer,Date.now()).complete&&!confirm('Replace the running Wall timer?'))return;commit(a,{...c,status:'running',startedAt:Date.now(),elapsedMs:0});};
+$('Pause').onclick=()=>{const a=active(),v=T.read(a?.wallTimer,Date.now());if(!v||v.complete)return;commit(a,{...a.wallTimer,status:v.paused?'running':'paused',startedAt:Date.now(),elapsedMs:v.elapsed});};
+$('Stop').onclick=()=>{const a=active();if(a?.wallTimer)commit(a,{...a.wallTimer,status:'stopped'});};
+$('Preset').onclick=()=>{const c=read();if(!c){status('Invalid timer settings.');return;}try{localStorage.setItem(key,JSON.stringify(c));status('Preset saved on this phone.');}catch{status('Unable to save preset.');}};
+function paint(){const a=active(),v=T.read(a?.wallTimer,Date.now()),face=v?(v.paused?'PAUSED · ':'')+v.phase+' · '+T.face(v.seconds)+(v.rounds>1?' · '+v.round+'/'+v.rounds:''):'00:00';if($('Face').textContent!==face)$('Face').textContent=face;$('Pause').disabled=!v||v.complete;$('Pause').textContent=v?.paused?'Resume':'Pause';$('Stop').disabled=!v||v.complete;}
+window.nzPaintWallTimer=paint;paint();
+})();
+
+</script>
+
+<style id="nz29HomeStyle">
+html body .tabbar>button[data-tab="Settings"]{display:flex!important}
+html body .tabbar>button#nz14Health{display:none!important}
+body[data-today-scene="home"] #tabToday .todayLanding #nzKpiDashboard{display:flex!important;flex-direction:column!important;max-width:800px!important;margin:auto!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>.flowPlan{order:0!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nzNutritionCard{order:1!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#homeProgress{order:2!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nzKpiAutoTile{order:3!important}
+body[data-today-scene="home"] #tabToday .todayLanding>.flowMotivation{display:none!important}
+#nz29Activity{background:#142536;border:1px solid #3b5166;border-radius:18px;padding:16px;margin:10px 0 14px;box-sizing:border-box}
+#nz29Activity h2{margin:0;font-size:19px}.nz29Title{display:flex;justify-content:space-between;align-items:center;gap:8px}.nz29Title button{font-size:12px;min-height:44px}
+.nz29Metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.nz29Metrics>div{display:flex;flex-direction:column;gap:5px;background:#1b3044;padding:10px;border-radius:10px;min-width:0}
+.nz29Metrics span,.nz29Metrics small{font-size:11px;color:#bed0de;overflow-wrap:break-word}.nz29Metrics strong{font-size:clamp(21px,6vw,34px);line-height:1.1;color:#f2cf74;font-variant-numeric:tabular-nums}
+#nz29ActivityStatus{font-size:12px;color:#b8c9d5;margin:0}
+#nz29PTLink{margin-top:8px;min-height:44px}
+#nz29PT{border:1px solid #40576c;border-radius:16px;padding:14px;margin:12px 0;background:#142536;line-height:1.5}
+#nz29PT summary{min-height:44px;font-weight:700;color:#f4d35e;cursor:pointer}
+#nz29PT input:not([type="checkbox"]),#nz29PT select{min-height:44px;width:100%;box-sizing:border-box;font-size:16px}
+#nz29PT button{min-height:44px;margin:6px 0;max-width:100%}
+#nz29PT .nz29Item{padding:10px;border:1px solid #465b6a;border-radius:10px;margin:8px 0}
+#nz29PT .nz29Day{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center;margin:5px 0}
+#nz29PT .nz29Item label{display:block;margin:6px 0}
+#nz29PTStatus{font-size:13px;color:#c2dce4;overflow-wrap:anywhere}
+body.trainingFocus #nz29Activity{display:none!important}
+</style>
+<script id="nz29HomeUI">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),M=window.NZRehabHome, days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+let draft=null,scope=null;
+function el(t,v){const x=document.createElement(t);if(v)x.textContent=v;return x;}
+function set(id,v){const e=$(id);if(e&&e.textContent!==String(v))e.textContent=String(v);}
+function account(){return cloudReady()?cloudConfig.endpoint+'|'+cloudConfig.syncKey:'local';}
+function showSettings(id){selectAppPage('Settings');const e=$(id);if(e){let n=e;while(n){if(n.tagName==='DETAILS')n.open=true;n=n.parentElement;}e.scrollIntoView({block:'start'});}}
+function paint(){const r=M.activity(state.sessions,localDateStr());set('nz29Mins',Math.round(r.minutes));set('nz29Sessions',r.sessions);set('nz29Apple',r.apple);const stamp=Number(state.healthImport?.lastCheckedAt)||0;set('nz29ActivityStatus',stamp?'Workout import checked '+new Date(stamp).toLocaleString():'Apple Health workouts appear when Health Auto Export is configured. Steps and active energy are not synced by the current bridge.');
+const p=M.validateApproved(state.rehabPlanV1),post=surgeryDaysRemaining();$('nz29PTLink').hidden=!(post!=null&&post<0);set('nz29PTCurrent',p?'PT note '+p.noteDate+' · home plan reviewed '+p.reviewDate+(M.program(p,localDateStr())?' · current':' · review required'):'No independently cleared home program saved. Import your latest reference or enter clinician-approved activities.');
+}
+function status(s){set('nz29PTStatus',s);}
+function renderDraft(existing=null){
+ const host=$('nz29PTDraft'),schedule=$('nz29PTDays');host.replaceChildren();schedule.replaceChildren();
+ for(const [index,item] of draft.items.entries()){
+  const row=el('div');row.className='nz29Item';const label=el('label'),check=el('input');check.type='checkbox';check.className='nz29Approve';check.checked=!!existing;label.append(check,document.createTextNode(' Cleared for home use'));const title=el('input');title.className='nz29Name';title.value=item.name;title.maxLength=100;title.setAttribute('aria-label','Exercise');const dose=el('input');dose.className='nz29Dose';dose.value=item.dose;dose.maxLength=160;dose.setAttribute('aria-label','Confirmed home dose');const select=el('select');select.className='nz29Kind';select.setAttribute('aria-label','Activity type');for(const k of ['strength','cardio','mobility']){const o=el('option',k);o.value=k;select.append(o);}select.value=item.kind;row.append(title,label,el('span','Home dose (confirm or edit)'),dose,select);host.append(row);
+ }
+ days.forEach((d,i)=>{const row=el('label');row.className='nz29Day';row.append(el('span',d));const select=el('select');select.className='nz29Schedule';for(const k of ['rest','strength','cardio','mobility']){const o=el('option',k==='rest'?'No session':k);o.value=k;select.append(o);}select.value=existing?.days?.[i]||'rest';row.append(select);schedule.append(row);});
+ $('nz29PTAdd').hidden=false;$('nz29PTConfirmLabel').hidden=false;$('nz29PTSave').hidden=false;$('nz29PTConfirm').checked=false;
+}
+function collect(){return [...$('nz29PTDraft').querySelectorAll('.nz29Item')].filter(r=>r.querySelector('.nz29Approve').checked).map(r=>({name:r.querySelector('.nz29Name').value.trim(),dose:r.querySelector('.nz29Dose').value.trim(),kind:r.querySelector('.nz29Kind').value}));}
+$('nz29PTFile').onchange=async e=>{const f=e.target.files?.[0];try{if(!f||f.size>65536)throw Error('Select a PT reference JSON under 64 KB.');const p=M.validateDraft(JSON.parse(await f.text()));if(!p)throw Error('Invalid PT reference format.');if(p.noteDate>localDateStr())throw Error('Note date is in the future.');if(state.rehabPlanV1?.noteDate>p.noteDate)throw Error('An approved newer note is already saved.');draft=p;scope=account();renderDraft();status('Imported as reference only. Nothing has been added to your workout plan.');}catch(err){status(err.message);}finally{e.target.value='';}};
+$('nz29PTEdit').onclick=()=>{const p=M.validateApproved(state.rehabPlanV1);draft=p?{schema:'nz-pt-plan-v1',noteDate:p.noteDate,items:p.items.slice()}:{schema:'nz-pt-plan-v1',noteDate:localDateStr(),items:[{name:'',dose:'',kind:'strength'}]};scope=account();renderDraft(p);status('Confirm a new review; only currently cleared items are saved.');};
+$('nz29PTAdd').onclick=()=>{if(!draft||draft.items.length>=24)return;const existingRows=[...$('nz29PTDraft').querySelectorAll('.nz29Item')];const oldDays=[...$('nz29PTDays').querySelectorAll('select')].map(s=>s.value);const checks=existingRows.map(r=>r.querySelector('.nz29Approve').checked);draft.items=existingRows.map(r=>({name:r.querySelector('.nz29Name').value,dose:r.querySelector('.nz29Dose').value,kind:r.querySelector('.nz29Kind').value}));draft.items.push({name:'',dose:'',kind:'cardio'});renderDraft({days:oldDays});[...$('nz29PTDraft').querySelectorAll('.nz29Approve')].forEach((c,i)=>c.checked=!!checks[i]);};
+$('nz29PTSave').onclick=()=>{try{if(!draft||scope!==account())throw Error('Account changed; reopen plan.');if(NonZeroWorkoutPolicy.active(state))throw Error('Finish or save the active workout before changing the program.');if(!$('nz29PTConfirm').checked)throw Error('Confirm the home plan with your care team first.');const p=M.validateApproved({schema:'nz-pt-approved-v1',noteDate:draft.noteDate,reviewDate:localDateStr(),updatedAt:Date.now(),days:[...$('nz29PTDays').querySelectorAll('select')].map(s=>s.value),items:collect()});if(!p)throw Error('Select cleared exercises, replace clinic-reference text with confirmed home doses, and choose matching schedule days.');if(state.rehabPlanV1?.noteDate>p.noteDate)throw Error('A newer plan has been saved; reopen it.');state.rehabPlanV1=p;save();renderToday();renderWeek();window.NonZeroTodayFlow?.refresh();paint();status(cloudReady()?'Confirmed plan saved locally; existing cloud sync queued.':'Confirmed plan saved on this device.');}catch(e){status(e.message);}};
+$('nz29HealthLink').onclick=()=>showSettings('optionalHealth');$('nz29PTLink').onclick=()=>showSettings('nz29PT');
+for(const ev of ['focus','suite-state-changed','storage'])window.addEventListener(ev,paint);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
+document.addEventListener('click',e=>{if(e.target.closest('[data-tab]'))setTimeout(paint,0);});
+let last='';setInterval(()=>{if(!document.hidden&&document.body.dataset.page==='Today'){const sig=JSON.stringify([state.sessions?.length,state._meta?.updatedAt,state.healthImport?.lastCheckedAt,localDateStr()]);if(last!==sig){last=sig;paint();}}},30000);
+paint();
+})();
+
+</script>
 </body>
 </html>
