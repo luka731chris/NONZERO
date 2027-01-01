@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.37", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "activity-freshness-and-premium-chart-polish", "sourceCommit": "d31d70ee6d2ab57be953447b5e484489ecaa4a81", "generatedAt": "2026-12-31", "sourceBlob": "dcf0799f6de9668856dcc750c45467e0c5c89a5e"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.38", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "premium-phone-experience", "sourceCommit": "e6420decb2c3a4217b7d0b324e15dd1f003217ce", "generatedAt": "2027-01-01", "sourceBlob": "fa8cfcecbc53411e823024860b8addd71429c517"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4071,7 +4071,7 @@ const api={validateDraft,validateApproved,projectDays,routine,program,itemKey,me
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.37</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.38</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -11182,7 +11182,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.37', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.38', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19938,7 +19938,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.37',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.38',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20334,7 +20334,7 @@ body[data-page=Today] #nz31Gear{display:none}
 
 .nz31WeightEdit{margin-top:8px;max-width:none!important}#nz31Diagnostics{display:block;margin:0 0 10px;padding:9px 12px;border:1px solid #41566e;border-radius:9px;background:#22344a;color:#eef4fb;font-weight:700}
 
-/* v7.23.37 — distinctive NONZERO health cards, readable chart geometry. */
+/* v7.23.38 — distinctive NONZERO health cards, readable chart geometry. */
 #nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:minmax(0,1fr);gap:11px}
 #nz31Activity .nz31SectionHead,#nz31Recovery .nz31SectionHead,#nz31Nutrition .nz31SectionHead{margin-bottom:11px}
 #nz31Activity .nz31Section h2,#nz31Recovery .nz31Section h2,#nz31Nutrition .nz31Section h2{font-size:18px!important;letter-spacing:-.035em}
@@ -20384,7 +20384,7 @@ button.nz32Metric:focus-visible,.nz31Energy:focus-visible,.nz31Macro:focus-visib
  #nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* v7.23.37 — cohesive mobile-first KPI system. */
+/* v7.23.38 — cohesive mobile-first KPI system. */
 html body[data-today-scene="home"] #tabToday #nzKpiDashboard{gap:19px!important}
 #nz31Heading{padding:2px 2px 3px;align-items:flex-start}
 #nz31Heading h2{font-size:25px!important;letter-spacing:-.045em}
@@ -20432,7 +20432,7 @@ html body[data-today-scene="home"] #tabToday #nzKpiDashboard>.flowPlan{border-co
 #nz31Weekly .nz31Tile .nz31Value{font-size:clamp(21px,5.5vw,29px)!important}
 @media(max-width:330px){#nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Nutrition .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:1fr!important}.nz36CompactChart .nz32AxisText{font-size:11px}}
 @media(min-width:900px){#nz31Activity .nz31Grid,#nz31Recovery .nz31Grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#nz31Nutrition .nz31Grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.nz36Tile .nz31Value{font-size:32px!important}}
-/* v7.23.37 — chart gutters, type rhythm and accessible hit targets */
+/* v7.23.38 — chart gutters, type rhythm and accessible hit targets */
 #nzKpiDashboard .nz36Tile,#nzKpiDashboard .nz36Macro{padding:12px 10px!important;gap:7px!important;overflow:hidden;align-content:start;font-variant-numeric:tabular-nums;touch-action:pan-y}
 .nz36Tile .nz32CardHead{min-height:32px}.nz36Tile .nz31Label{overflow-wrap:normal;word-break:normal}
 .nz36Tile .nz31Value{font-size:clamp(22px,6vw,31px)!important;display:block;line-height:1.15;letter-spacing:-.04em;overflow-wrap:normal;word-break:normal}
@@ -20832,13 +20832,14 @@ function countDays(id,n=7){return M.stats(series(id,n,true).points).coverage}
 function home(){
  const snapshot=window.NZHealthSync?.getSnapshot?.(),stamp=Math.max(Number(snapshot?.status?.lastMetricsAt||snapshot?.metrics?.lastMetricsAt||0),Number(cache.get('latest')?.lastMetricsAt||0),Number(cache.get(key(homeNames,7))?.lastMetricsAt||0));
  $('nz31Fresh').textContent=!scope?'Connect Apple Health':homeError?'History unavailable':stamp?(Date.now()-stamp>90*60000?'Sync delayed · ':'Health received · ')+new Date(stamp).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Awaiting health export';
- $('nz31Activity').innerHTML=section('Activity','<div class="nz31Grid">'+tile('steps')+tile('exercise')+tile('energy')+tile('sessions')+'</div>','<span class="nz31Quiet">7-day view</span>')+section('Cardio fitness','<div class="nz31Grid">'+tile('vo2')+tile('efficiency')+'</div>','<span class="nz31Quiet">VO₂ max · 90 days</span>');
+ $('nz31Activity').innerHTML=section('Activity','<div class="nz31Grid">'+tile('steps',{wide:true})+tile('exercise')+tile('energy')+tile('sessions')+tile('minutes')+'</div>','<span class="nz31Quiet">7-day view</span>');
+ $('nz38Cardio').innerHTML=section('Cardio fitness','<div class="nz31Grid">'+tile('vo2',{wide:true})+tile('efficiency',{wide:true})+'</div>','<span class="nz31Quiet">VO₂ max · 90 days</span>');
  const f=food(),energy=series('cal',7,true),eLatest=energy.latest||localLatest('cal',energy),v=eLatest?.v??null,target=M.numeric(f.targets?.calories),partial=eLatest?.partial;
  const goal=(x,t)=>x!==null&&t>0?'<span class="nz31Bar"><i style="width:'+Math.min(100,Math.max(0,x/t*100))+'%"></i></span>':'';
  const macro=['protein','carbs','fat','fiber'].map(id=>{const r=series(id,7,true),latest=r.latest||localLatest(id,r),x=latest?.v??null,t=M.numeric(f.targets?.[id]),has=latest?.day===day()&&x!==null&&t>0,pct=has?Math.min(100,Math.max(0,x/t*100)):0;return '<button class="nz31Macro nz36Macro" data-nz31-metric="'+id+'" style="--accent:'+M.def(id).color+'"><span class="nz32CardHead"><span>'+M.def(id).label+'</span><span aria-hidden="true">›</span></span><span class="nz36MacroTop"><span class="nz36Ring" style="--progress:'+pct+'%" aria-hidden="true"><i></i></span><strong>'+((latest?.partial&&x!==null)?'≥ ':'')+fmt(x)+' <small>g</small></strong></span><small>'+esc(labelDate(latest?.day))+(t>0?' · Goal '+fmt(t)+' g':'')+'</small>'+chart(M.def(id),r,7,'home-'+id)+'<small>'+esc(latest?.source||r.source)+'</small></button>'}).join('');
  $('nz31Nutrition').innerHTML=section('Nutrition','<div class="nz31NutritionCard"><button class="nz31Energy nz36Energy" data-nz31-metric="cal"><span class="nz32CardHead"><span class="nz31Label">Energy logged</span><span class="nz32Chevron" aria-hidden="true">›</span></span><strong>'+((partial&&v!==null)?'≥ ':'')+fmt(v)+' <small>kcal</small></strong><span class="nz32Stamp">'+esc(labelDate(eLatest?.day))+'</span>'+ (eLatest?.day===day()?goal(v,target):'')+'<span class="nz31Caption">'+(target>0?'Configured daily goal '+fmt(target)+' kcal':'No daily energy goal set')+' · '+esc(eLatest?.source||'No source')+'</span>'+chart(M.def('cal'),energy,7,'home-nutrition-cal')+'</button><div class="nz31Grid">'+macro+'</div><div class="nz31Actions"><button data-nz31-action="food" class="nz31Gold">Log food</button><button data-nz31-action="nutrition">Nutrition details</button></div><p class="nz31Caption">'+(v===null?'No energy values logged.':eLatest.day!==day()?'Most recent log is from '+labelDate(eLatest.day)+'.':partial?'Partial log: some entries are missing energy values.':'Local food log preferred; Apple Health fallback is not added to the local total.')+'</p></div>');
  const extra=$('nz36BodyMore');if(extra)bodyExpanded=extra.open;
- $('nz31Recovery').innerHTML=section('Body composition','<div class="nz31Grid">'+tile('weight')+tile('bmi')+tile('fatpct')+tile('lean')+'</div>','<span class="nz31Quiet">Latest recorded</span>')+'<button class="nz31Outline nz31WeightEdit" data-nz31-action="weight">Add / manage weight</button><details id="nz36BodyMore" class="nz36More" '+(bodyExpanded?'open':'')+'><summary>More body measurements</summary><div class="nz31Grid">'+tile('fatmass')+tile('waist')+tile('height')+tile('wkg')+'</div><p class="nz31Caption">BMI uses weight and last known height, or your editable profile height (initially 68 in). Fat mass requires same-day weight and body fat. Lean mass uses imported measurements before estimates.</p><div class="nz31Actions"><button data-nz31-action="height">Edit profile height</button><button data-nz31-action="weight">Manage weight</button></div></details>'+section('Recovery','<div class="nz31Grid">'+tile('sleep')+tile('rhr')+tile('hrv')+tile('resp')+'</div>','<span class="nz31Quiet">7-day view</span>');
+ $('nz31Recovery').innerHTML=section('Body composition','<div class="nz31Grid">'+tile('weight',{wide:true})+tile('bmi')+tile('fatpct')+tile('lean')+tile('fatmass')+'</div>','<span class="nz31Quiet">Latest recorded</span>')+'<button class="nz31Outline nz31WeightEdit" data-nz31-action="weight">Add / manage weight</button><details id="nz36BodyMore" class="nz36More" '+(bodyExpanded?'open':'')+'><summary>More body measurements</summary><div class="nz31Grid">'+tile('waist')+tile('height')+tile('wkg',{wide:true})+'</div><p class="nz31Caption">BMI uses weight and last known height, or your editable profile height (initially 68 in). Fat mass requires same-day weight and body fat. Lean mass uses imported measurements before estimates.</p><div class="nz31Actions"><button data-nz31-action="height">Edit profile height</button><button data-nz31-action="weight">Manage weight</button></div></details>'+section('Recovery','<div class="nz31Grid">'+tile('sleep')+tile('rhr')+tile('hrv')+tile('resp')+'</div>','<span class="nz31Quiet">7-day view</span>');
  const workouts=countDays('sessions'),logs=countDays('cal'),sleep=countDays('sleep');
  $('nz31Coach').innerHTML=section('Weekly perspective','<div class="nz31CoachCard"><div class="nz31CoachIcon">NZ</div><div><strong>'+workouts+' workout '+(workouts===1?'day':'days')+' recorded in the past 7 days</strong><p>'+logs+' of 7 days have energy values logged. '+sleep+' of 7 days have sleep values available. Follow your approved PT plan; activity records alone do not establish rehab clearance.</p><button data-nz31-action="trends">Explore weekly trends →</button></div></div>');
 }
@@ -20876,8 +20877,8 @@ function refresh(force=false){resetScope();if(document.hidden)return;const snap=
 function openMetric(id,deep=false){if(!M.def(id))return;for(const modalId of ['nzNutritionModal','nzMacroDetail']){const modal=$(modalId);if(modal&&!modal.hidden){if(modalId==='nzNutritionModal')$('nzCloseNutrition')?.click();else modal.hidden=true;}}selected=id;period=id==='vo2'?(deep?365:90):deep?(id==='weight'?90:30):(id==='weight'?30:7);source='';detailError='';q('[data-tab=History]').click();paint(true);refresh();$('nz31Trends').scrollIntoView({block:'start',behavior:'auto'})}
 function mount(){
  const grid=$('nzKpiDashboard');if(!grid||$('nz31Activity'))return;
- const heading=document.createElement('div');heading.id='nz31Heading';heading.innerHTML='<div><span class="nz31Overline">NONZERO / DAILY</span><h2>Your performance</h2><small class="nz31Caption">Tap value for trends · chart to scan · hold any card</small></div><button id="nz31Fresh" type="button" data-nz31-action="health">Awaiting sync</button><button class="nz37Refresh" type="button" data-nz31-action="refresh" aria-label="Refresh health data">Refresh</button>';grid.prepend(heading);
- for(const [id,order] of [['nz31Activity',1],['nz31Nutrition',2],['nz31Recovery',3],['nz31Coach',4]]){const el=document.createElement('div');el.id=id;el.className='nz31Block';el.style.order=order;grid.append(el)}
+ const heading=document.createElement('div');heading.id='nz31Heading';heading.innerHTML='<div><h2>Daily overview</h2><small class="nz31Caption">Tap a card for trends; touch or hover the chart to explore.</small></div><button id="nz31Fresh" type="button" data-nz31-action="health">Awaiting sync</button><button class="nz37Refresh" type="button" data-nz31-action="refresh" aria-label="Refresh health data">Refresh</button>';grid.prepend(heading);
+ for(const [id,order] of [['nz31Activity',1],['nz31Nutrition',2],['nz38Cardio',4],['nz31Recovery',5],['nz31Coach',7]]){const el=document.createElement('div');el.id=id;el.className='nz31Block';el.style.order=order;grid.append(el)}
  const hist=$('tabHistory'),panel=document.createElement('section');panel.id='nz31Trends';panel.innerHTML='<div class="nz31SectionHead"><div><span class="nz31Overline">NONZERO / INTELLIGENCE</span><h1>Health trends</h1></div><button class="nz31Outline" data-nz31-action="refresh">Refresh</button></div><div id="nz31Period" class="nz31Periods">'+[[7,'7D'],[30,'30D'],[90,'90D'],[365,'1Y']].map(([n,l])=>'<button data-period="'+n+'">'+l+'</button>').join('')+'</div><div class="nz31Selects"><label>Category<select id="nz31Category">'+Object.entries(cats).map(([id,l])=>'<option value="'+id+'">'+l+'</option>').join('')+'</select></label><label>Metric<select id="nz31Metric"></select></label></div><select aria-label="Metric source" id="nz31Source" hidden></select><div id="nz31TrendContent"></div><h2>Weekly scorecard</h2><div id="nz31Weekly"></div><h2 class="nz31HistoryHeading">Workout history & existing analytics</h2>';hist.prepend(panel);
  $('nz31Category').onchange=e=>{selected=(M.D.find(d=>d.cat===e.target.value)||M.def('steps')).id;source='';detailError='';paint(true);refresh()};
  $('nz31Metric').onchange=e=>{selected=e.target.value;source='';detailError='';paint(true);refresh()};
@@ -20942,5 +20943,91 @@ function start(){mount();paint(true);if(!$('nz33Rehab'))setTimeout(()=>{mount();
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();window.addEventListener('focus',()=>paint());window.addEventListener('suite-state-changed',()=>paint());document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});setInterval(()=>{if(!document.hidden)paint()},15000);
 })();
 </script>
+
+<style id="nz38PremiumCSS">
+/* v7.23.38 — NONZERO editorial design system. No animation, external fonts or runtime dependencies. */
+:root{--nz38-bg:#101211;--nz38-surface:#191c1b;--nz38-raised:#202320;--nz38-border:#383c36;--nz38-ink:#f4f1e8;--nz38-muted:#b5b9af;--nz38-gold:#e7c98a;--nz38-green:#8ed3b0;--nz31-bg:var(--nz38-bg);--nz31-card:var(--nz38-surface);--nz31-stroke:var(--nz38-border);--nz31-text:var(--nz38-ink);--nz31-muted:var(--nz38-muted);--nz31-gold:var(--nz38-gold)}
+html body:not(.trainingFocus){background:var(--nz38-bg)!important;color:var(--nz38-ink)}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard{gap:26px!important}
+html body[data-today-scene="home"] #tabToday .todayHeader{background:transparent!important;box-shadow:none!important;border-bottom:1px solid var(--nz38-border)!important;padding-bottom:12px!important}
+html body[data-today-scene="home"] #tabToday .flowBrand{color:var(--nz38-gold)!important;letter-spacing:.14em!important;font-weight:850!important}
+html body[data-today-scene="home"] #tabToday #homeDate{color:var(--nz38-ink)!important;letter-spacing:-.045em!important}
+html body[data-today-scene="home"] #tabToday #homeConnections{border:1px solid var(--nz38-border)!important;background:var(--nz38-surface)!important;color:var(--nz38-ink)!important;border-radius:12px!important;min-height:44px}
+#nzKpiDashboard #nz31Heading{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:7px;padding:4px 0!important;align-items:center}
+#nzKpiDashboard #nz31Heading>div{grid-row:1/3;min-width:0}
+#nzKpiDashboard #nz31Heading h2{font-size:clamp(27px,6vw,39px)!important;line-height:1.04!important;letter-spacing:-.055em!important;font-weight:650!important;color:var(--nz38-ink)!important}
+#nzKpiDashboard #nz31Heading .nz31Caption{font-size:12px!important;line-height:1.48;color:var(--nz38-muted)!important;margin-top:8px}
+#nz31Heading #nz31Fresh{border:0!important;background:transparent!important;color:var(--nz38-muted)!important;padding:0!important;max-width:140px;line-height:1.4!important;font-size:11px!important;text-align:right}
+#nz31Heading .nz37Refresh{background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;color:var(--nz38-gold)!important;min-height:44px;border-radius:10px!important;padding:8px 15px!important}
+#nzKpiDashboard .nz31SectionHead{margin-bottom:11px;gap:8px;align-items:baseline}
+#nzKpiDashboard .nz31SectionHead h2,#nz31Trends h2{font-size:clamp(20px,4.6vw,26px)!important;font-weight:650!important;letter-spacing:-.04em!important;color:var(--nz38-ink)!important}
+#nzKpiDashboard .nz31Quiet{font-size:11px;color:var(--nz38-muted)!important;font-weight:500}
+#nzKpiDashboard .nz31Grid,#nz31Weekly .nz31Grid{gap:10px!important}
+#nz38Cardio .nz31Grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#nzKpiDashboard .nz36Tile,#nzKpiDashboard .nz36Macro,#nz31Weekly .nz31Tile{background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;box-shadow:none!important;border-radius:19px!important;padding:14px 12px!important;gap:8px!important;align-content:start;text-align:left!important}
+#nzKpiDashboard .nz36Wide{background:linear-gradient(115deg,#252923 0%,#191c1b 72%)!important;padding:18px!important;grid-column:1/-1}
+#nzKpiDashboard .nz36Tile .nz31Label{color:var(--nz38-ink)!important;font-size:13px!important;line-height:1.3;font-weight:650!important;letter-spacing:0}
+#nzKpiDashboard .nz36Glyph{color:var(--accent);font-size:16px;margin-right:5px}
+#nzKpiDashboard .nz32Chevron{color:var(--nz38-muted)!important;font-size:19px!important}
+#nzKpiDashboard .nz31Value{font-size:clamp(25px,6vw,34px)!important;font-weight:650!important;color:var(--nz38-ink)!important;letter-spacing:-.055em!important;line-height:1.12}
+#nzKpiDashboard .nz36Wide .nz31Value{font-size:clamp(40px,10vw,55px)!important}
+#nzKpiDashboard .nz36Wide .nz31Value small{display:inline!important;font-size:13px!important;margin-left:4px}
+#nzKpiDashboard .nz36Wide .nz32CardHead{min-height:22px}
+#nzKpiDashboard .nz36Wide .nz32ValueRow{min-height:0}
+#nzKpiDashboard .nz36Wide .nz32Stamp{min-height:18px}
+#nzKpiDashboard .nz32Stamp,#nzKpiDashboard .nz32CardFoot,#nzKpiDashboard .nz32CardFoot>span:last-child,#nzKpiDashboard .nz31Value small{color:var(--nz38-muted)!important}
+#nzKpiDashboard .nz32CardFoot{min-height:38px;line-height:1.35}
+#nzKpiDashboard .nz36Wide .nz32CardFoot{min-height:0;justify-content:space-between}
+#nzKpiDashboard .nz36Wide .nz32CardFoot>span:first-child{flex:1 1 auto;min-width:0}
+#nzKpiDashboard .nz36Wide .nz32CardFoot>span:last-child{flex:none}
+#nzKpiDashboard .nz36Wide .nz32Chart{width:100%!important;max-width:520px;align-self:center;margin-inline:auto}
+#nzKpiDashboard .nz36Wide .nz36CompactChart .nz32AxisText,#nzKpiDashboard .nz36Wide .nz36CompactChart .nz32DateText{font-size:12px!important}
+#nzKpiDashboard .nz32Gridline,#nz31Trends .nz32Gridline{stroke:#4d554a!important;opacity:.65}
+#nzKpiDashboard .nz32AxisText,#nzKpiDashboard .nz32DateText,#nz31Trends .nz32AxisText,#nz31Trends .nz32DateText{fill:#c5c9bd!important}
+#nzKpiDashboard .nz34Readout:not([hidden]),#nz31Trends .nz34Readout:not([hidden]){background:#121612;color:var(--nz38-ink);border:1px solid var(--nz38-border)}
+#nzKpiDashboard .nz36Tile:focus-visible,#nzKpiDashboard .nz36Macro:focus-visible,#nzKpiDashboard .nz36Energy:focus-visible,#nz31Trends button:focus-visible,html body .tabbar button:focus-visible{outline:2px solid var(--nz38-gold)!important;outline-offset:3px!important}
+#nzKpiDashboard .nz31NutritionCard{padding:0!important;border:none!important;background:transparent!important}
+#nzKpiDashboard .nz36Energy{background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;border-radius:19px!important;padding:17px!important;margin-bottom:10px;gap:9px!important}
+#nzKpiDashboard .nz36Energy strong{font-size:clamp(38px,9vw,48px)!important;font-weight:650!important}
+#nzKpiDashboard .nz36Energy .nz32Chart{max-width:520px;align-self:center}
+#nzKpiDashboard .nz36Macro strong{font-weight:650!important;color:var(--nz38-ink)!important}
+#nzKpiDashboard .nz36Ring{background:conic-gradient(var(--accent) var(--progress),#3b4239 0)}
+#nzKpiDashboard .nz36Ring i{background:var(--nz38-surface)}
+#nzKpiDashboard .nz36Macro small{color:var(--nz38-muted)!important}
+#nzKpiDashboard .nz31Actions button,#nzKpiDashboard .nz31CoachCard button,#nzKpiDashboard .nz31Outline,#nzKpiDashboard .nz33Link{min-height:44px;border:1px solid var(--nz38-border)!important;background:var(--nz38-raised)!important;color:var(--nz38-ink)!important;border-radius:12px!important}
+#nzKpiDashboard .nz31Actions .nz31Gold,html body[data-today-scene="home"] #tabToday #homeStart{background:var(--nz38-gold)!important;color:#1b1c16!important;border:1px solid var(--nz38-gold)!important;min-height:48px;border-radius:12px!important;font-weight:750!important;box-shadow:none!important}
+#nzKpiDashboard .nz36More,#nzKpiDashboard .nz31CoachCard,#nz31Trends .nz31ChartCard,#nz31Trends .nz36Insight,#nz31Trends .nz37Sources>div{background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;border-radius:16px!important;color:var(--nz38-ink)!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>.flowPlan,html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nz33Rehab,html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nzKpiAutoTile{background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;border-radius:20px!important;box-shadow:none!important;padding:18px!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>.flowPlan{border-top:2px solid var(--nz38-gold)!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nz33Rehab{order:3!important}
+html body[data-today-scene="home"] #tabToday #nzKpiDashboard>#nzKpiAutoTile{order:6!important}
+#nzKpiDashboard .flowPlan #homeEyebrow{color:var(--nz38-gold)!important}
+#nzKpiDashboard .flowPlan #homeSession,#nzKpiDashboard .nz33Head h2{color:var(--nz38-ink)!important;font-weight:650!important;letter-spacing:-.04em}
+#nzKpiDashboard .nz33Item{border-color:var(--nz38-border)!important}
+#nzKpiDashboard .nz33Extra{background:var(--nz38-bg);border-color:var(--nz38-border)}
+#nz31Trends h1{color:var(--nz38-ink)!important;font-size:32px!important;font-weight:650!important;letter-spacing:-.05em!important}
+#nz31Trends .nz31Periods,#nz31Trends select{background:var(--nz38-surface)!important;border-color:var(--nz38-border)!important;color:var(--nz38-ink)!important}
+#nz31Trends .nz31Periods button{min-height:44px}
+#nz31Trends .nz31Periods button[aria-pressed=true]{background:var(--nz38-gold)!important;color:#1b1c16!important}
+html body:not(.trainingFocus) .tabbar{background:#1b1e1b!important;border:1px solid #41473d!important;border-radius:19px!important;box-shadow:0 8px 28px #0008!important}
+html body:not(.trainingFocus) .tabbar button{background:transparent!important;color:#c2c7ba!important;border-color:transparent!important;outline:none!important;font-weight:600!important;letter-spacing:-.015em!important;border-radius:12px!important}
+html body:not(.trainingFocus) .tabbar button.active,html body:not(.trainingFocus) .tabbar button[aria-selected="true"]{background:#34382d!important;color:var(--nz38-gold)!important;outline:1px solid #70674b!important}
+@media(max-width:350px){#nzKpiDashboard #nz31Heading{grid-template-columns:minmax(0,1fr) auto}#nzKpiDashboard #nz31Heading h2{font-size:25px!important}#nzKpiDashboard #nz31Heading #nz31Fresh{max-width:105px}#nzKpiDashboard .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:1fr!important}#nzKpiDashboard .nz36Tile .nz36CompactChart .nz32AxisText,#nzKpiDashboard .nz36Tile .nz36CompactChart .nz32DateText{font-size:12px!important}}
+@media(min-width:720px){#nzKpiDashboard .nz31Grid{gap:14px!important}#nzKpiDashboard .nz36Wide{padding:22px!important}#nzKpiDashboard .nz36Wide .nz32Chart{max-width:480px}}
+/* Continue the same material and type language on the primary destinations. */
+html body:not(.trainingFocus){--nz-ui-brand:var(--nz38-gold);--nz-ui-ink:var(--nz38-ink);--nz-ui-muted:var(--nz38-muted);--nz-ui-surface:var(--nz38-surface);--nz-ui-surface-raised:var(--nz38-raised);--nz-ui-border:var(--nz38-border)}
+html body:not(.trainingFocus) .sectionBrand{color:var(--nz38-gold)!important}
+html body:not(.trainingFocus) :is(#tabPlan,#tabHistory,#tabSettings) :is(.card,.reportCard,.metric){background:var(--nz38-surface)!important;border-color:var(--nz38-border)!important;border-radius:17px!important;box-shadow:none!important}
+html body:not(.trainingFocus) :is(#tabPlan,#tabHistory,#tabSettings) .card{padding:16px!important}
+html body:not(.trainingFocus) :is(#tabPlan,#tabHistory,#tabSettings) :is(h2,h3){color:var(--nz38-ink)!important;letter-spacing:-.035em}
+html body:not(.trainingFocus) :is(#tabPlan,#tabHistory,#tabSettings) .metric b{color:var(--nz38-ink)!important;font-weight:650!important;font-variant-numeric:tabular-nums}
+html body.nz-nutrition-active:not(.trainingFocus) :is(.sectionBrand,#nzNutritionModal:not([hidden])){background:var(--nz38-bg)!important}
+html body.nz-nutrition-active:not(.trainingFocus) #nzNutritionModal :is(#nzMacroRings,#nzConversational,#nzCloudPanel,.nzAdvancedTools){background:var(--nz38-surface)!important;border:1px solid var(--nz38-border)!important;border-radius:18px!important}
+html body.nz-nutrition-active:not(.trainingFocus) #nzNutritionModal :is(.nzRingUnit,#nzModalStats>div){background:var(--nz38-raised)!important;border-color:var(--nz38-border)!important}
+html body.nz-nutrition-active:not(.trainingFocus) #nzNutritionModal .nzPanel :is(h2,h3){color:var(--nz38-ink)!important;letter-spacing:-.035em}
+#nz31Heading #nz31Fresh{min-height:44px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#nzKpiDashboard *,#nz31Trends *{animation:none!important;transition:none!important}}
+
+</style>
 </body>
 </html>
