@@ -3917,7 +3917,7 @@ body.trainingFocus .focusToolbar span {
 <style id="nzNutritionStyle">
 #nzNutritionCard{margin:14px 0;padding:15px;border:1px solid #355066;border-radius:15px;background:#112434;color:#f1f6fb}#nzNutritionCard button,#nzNutritionModal button{cursor:pointer;border-radius:9px;padding:10px;border:1px solid #42617b;background:#20394f;color:white;font-weight:650}#nzNutritionCard .nzStats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}#nzNutritionCard .nzStats div{background:#1d3446;padding:8px 4px;border-radius:8px;text-align:center;font-size:12px}#nzNutritionCard .nzStats b{display:block;font-size:18px}#nzNutritionModal{position:fixed;inset:0;background:rgba(2,9,17,.93);z-index:999999;overflow:auto;color:#f3f7fc;padding:18px max(14px,calc((100vw - 620px)/2));box-sizing:border-box}#nzNutritionModal[hidden]{display:none!important}#nzNutritionModal .nzPanel{max-width:620px;margin:auto;padding-bottom:60px}#nzNutritionModal input,#nzNutritionModal select,#nzNutritionModal textarea{box-sizing:border-box;width:100%;padding:11px;border-radius:9px;border:1px solid #4c6275;background:#13283a;color:white;font-size:16px;margin:5px 0 12px}#nzNutritionModal label{display:block;font-size:13px;color:#cbd7e2}#nzNutritionModal .nzRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#nzNutritionModal .nzRow>*{flex:1}#nzNutritionModal .nzItem{padding:12px 0;border-bottom:1px solid #344a5b;display:flex;justify-content:space-between;gap:10px}#nzNutritionModal .nzHint{color:#b2c5d5;font-size:12px}#nzNutritionModal .nzPrimary{background:#227b6b!important}#nzNutritionModal h2{margin:0 0 10px}#nzNutritionModal h3{margin:18px 0 8px}#nzNutritionModal .nzError{color:#ffb8a8}#nzNutritionModal .nzSmall{font-size:12px}
 </style>
-<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.36", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "unified-kpi-and-cardio-intelligence", "sourceCommit": "d31d70ee6d2ab57be953447b5e484489ecaa4a81", "generatedAt": "2026-12-31", "sourceBlob": "dcf0799f6de9668856dcc750c45467e0c5c89a5e"}</script>
+<script id="nonzero-release-metadata" type="application/json">{"product": "NONZERO", "component": "phone", "version": "7.23.37", "platformBaseline": "7.23.6", "legacyVersion": "3.64", "changeType": "activity-freshness-and-premium-chart-polish", "sourceCommit": "d31d70ee6d2ab57be953447b5e484489ecaa4a81", "generatedAt": "2026-12-31", "sourceBlob": "dcf0799f6de9668856dcc750c45467e0c5c89a5e"}</script>
 <style id="nzSimplifiedUI">
 .tabbar{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
 .tabbar button{min-width:0!important;font-size:clamp(10px,2.6vw,13px)!important;padding:11px 2px!important}
@@ -4071,7 +4071,7 @@ const api={validateDraft,validateApproved,projectDays,routine,program,itemKey,me
       <main id="tabToday">
         <header class="todayHeader">
           <div>
-            <span class="flowBrand">NONZERO <small>v7.23.36</small></span>
+            <span class="flowBrand">NONZERO <small>v7.23.37</small></span>
             <h1 id="homeDate"></h1>
           </div>
           <button id="homeConnections" aria-label="Open settings" type="button">
@@ -11182,7 +11182,7 @@ renderHealthReview();
       const detail = document.getElementById('suiteConnectionDetail');
       if (detail)
         detail.textContent = [
-          'Phone 7.23.36', 'Worker '+(status.suiteVersion||'unknown'),
+          'Phone 7.23.37', 'Worker '+(status.suiteVersion||'unknown'),
           status.agendaUpdatedAt
             ? 'Agenda synced ' +
               new Date(status.agendaUpdatedAt).toLocaleTimeString([], {
@@ -19938,7 +19938,7 @@ async function refresh(){
 }
 $('nz19Refresh').onclick=refresh;$('nz19Address').onchange=localAddress;$('nz19Close').onclick=()=>dlg.close();
 dlg.addEventListener('close',()=>{run++;opener?.focus();});
-$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.36',...report},null,2);
+$('nz19Share').onclick=async()=>{if(!report)return;const body=JSON.stringify({phoneVersion:'7.23.37',...report},null,2);
  try{if(navigator.share){await navigator.share({title:'NONZERO Wall health',text:body});return;}}catch(e){if(e.name==='AbortError')return;}
  try{await navigator.clipboard.writeText(body);$('nz19Share').textContent='Report copied';setTimeout(()=>$('nz19Share').textContent='Share report',2200);return;}catch{}
  const blob=new Blob([body],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NONZERO-Wall-health.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -20276,7 +20276,7 @@ $('nzAHSetupMetrics').onclick=()=>{
   if(!snapshot||scope!==account())throw Error('Check connection first, after deploying the Worker.');
   if((snapshot.status.lastMetricsAt||sessionStorage.getItem('nz.ah.metricsSetup'))&&!confirm('Metrics have already been received. Create another routine only if the original is missing. Continue?'))return;
   if(String(cloudConfig.syncKey).includes(','))throw Error('Use manual REST configuration for this key.');
-  const params={url:healthExportURL(),name:'NONZERO Health Metrics',datatype:'healthMetrics',format:'json',aggregatedata:'true',interval:'days',aggregatesleep:'true',period:'previous7days',syncinterval:'minutes',syncquantity:'30',headers:'X-NONZERO-Key,'+cloudConfig.syncKey,requesttimeout:'60',batchrequests:'true',notifyonupdate:'false',notifywhenrun:'false',enabled:'true'};
+  const params={url:healthExportURL(),name:'NONZERO Health Metrics',datatype:'healthMetrics',format:'json',aggregatedata:'true',interval:'days',aggregatesleep:'true',period:'none',syncinterval:'minutes',syncquantity:'30',headers:'X-NONZERO-Key,'+cloudConfig.syncKey,requesttimeout:'60',batchrequests:'true',notifyonupdate:'false',notifywhenrun:'false',enabled:'true'};
   sessionStorage.setItem('nz.ah.metricsSetup','1');location.href='com.HealthExport://automation?'+Object.entries(params).map(([k,v])=>encodeURIComponent(k)+'='+encodeURIComponent(v)).join('&');
  }catch(e){show('nzAHStatus',e.message);}
 };
@@ -20334,7 +20334,7 @@ body[data-page=Today] #nz31Gear{display:none}
 
 .nz31WeightEdit{margin-top:8px;max-width:none!important}#nz31Diagnostics{display:block;margin:0 0 10px;padding:9px 12px;border:1px solid #41566e;border-radius:9px;background:#22344a;color:#eef4fb;font-weight:700}
 
-/* v7.23.36 — distinctive NONZERO health cards, readable chart geometry. */
+/* v7.23.37 — distinctive NONZERO health cards, readable chart geometry. */
 #nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:minmax(0,1fr);gap:11px}
 #nz31Activity .nz31SectionHead,#nz31Recovery .nz31SectionHead,#nz31Nutrition .nz31SectionHead{margin-bottom:11px}
 #nz31Activity .nz31Section h2,#nz31Recovery .nz31Section h2,#nz31Nutrition .nz31Section h2{font-size:18px!important;letter-spacing:-.035em}
@@ -20384,7 +20384,7 @@ button.nz32Metric:focus-visible,.nz31Energy:focus-visible,.nz31Macro:focus-visib
  #nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
-/* v7.23.36 — cohesive mobile-first KPI system. */
+/* v7.23.37 — cohesive mobile-first KPI system. */
 html body[data-today-scene="home"] #tabToday #nzKpiDashboard{gap:19px!important}
 #nz31Heading{padding:2px 2px 3px;align-items:flex-start}
 #nz31Heading h2{font-size:25px!important;letter-spacing:-.045em}
@@ -20432,6 +20432,22 @@ html body[data-today-scene="home"] #tabToday #nzKpiDashboard>.flowPlan{border-co
 #nz31Weekly .nz31Tile .nz31Value{font-size:clamp(21px,5.5vw,29px)!important}
 @media(max-width:330px){#nz31Activity .nz31Grid,#nz31Recovery .nz31Grid,#nz31Nutrition .nz31Grid,#nz31Weekly .nz31Grid{grid-template-columns:1fr!important}.nz36CompactChart .nz32AxisText{font-size:11px}}
 @media(min-width:900px){#nz31Activity .nz31Grid,#nz31Recovery .nz31Grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}#nz31Nutrition .nz31Grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.nz36Tile .nz31Value{font-size:32px!important}}
+/* v7.23.37 — chart gutters, type rhythm and accessible hit targets */
+#nzKpiDashboard .nz36Tile,#nzKpiDashboard .nz36Macro{padding:12px 10px!important;gap:7px!important;overflow:hidden;align-content:start;font-variant-numeric:tabular-nums;touch-action:pan-y}
+.nz36Tile .nz32CardHead{min-height:32px}.nz36Tile .nz31Label{overflow-wrap:normal;word-break:normal}
+.nz36Tile .nz31Value{font-size:clamp(22px,6vw,31px)!important;display:block;line-height:1.15;letter-spacing:-.04em;overflow-wrap:normal;word-break:normal}
+.nz36Tile .nz31Value small{display:block!important;margin-top:3px;font-size:10px!important;line-height:1.2}
+.nz36Tile .nz32ValueRow{min-height:48px}
+.nz36Tile .nz32Stamp{min-height:27px;display:flex;align-items:center;line-height:1.25}
+.nz32Chart{overflow:hidden!important}.nz36CompactChart .nz32AxisText{font-size:15px!important;font-weight:600}.nz36CompactChart .nz32DateText{font-size:17px!important}
+.nz36Energy .nz36CompactChart .nz32AxisText{font-size:12px!important}.nz36Energy .nz36CompactChart .nz32DateText{font-size:12px!important}
+.nz32DetailChart .nz32AxisText{font-size:12px!important}.nz32DetailChart .nz32DateText{font-size:12px!important}
+.nz36Tile .nz32CardFoot{min-height:40px;align-content:start;gap:4px!important}.nz36Tile .nz32CardFoot>span:first-child{display:block;white-space:normal;min-height:0;overflow:hidden;text-overflow:ellipsis}
+.nz36Tile .nz32Empty,.nz36Macro .nz32Empty{min-height:56px}.nz34Readout:not([hidden]){padding:5px 6px;border-radius:6px;background:#0f1d2f}
+.nz36MacroTop strong{white-space:normal;overflow-wrap:normal}.nz36Macro .nz32CardHead{min-height:28px}
+#nz31Heading{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start}#nz31Heading>div{grid-row:1/3}#nz31Fresh{max-width:145px;line-height:1.3;white-space:normal;text-align:right}
+.nz37Sources{margin:10px 0;display:grid;gap:5px}.nz37Sources>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px;background:#102033;border-radius:7px;font-size:12px}.nz37Sources span{overflow-wrap:anywhere}.nz37Sources strong{text-align:right}.nz37Refresh{justify-self:end;border:1px solid #40546b;background:#1b3045;color:#d8e6f5;border-radius:8px;font-size:11px;font-weight:700;padding:7px 12px;min-height:32px}
+@media(max-width:330px){.nz36CompactChart .nz32AxisText{font-size:11px!important}.nz36CompactChart .nz32DateText{font-size:12px!important}}
 </style>
 <script id="nz31Model">(function(root){
 'use strict';
@@ -20530,6 +20546,7 @@ function metricNames(id){const d=def(id);return [...new Set((DERIVED[id]||[id]).
 function normalize(d,r,v){
  const raw=String(r.units||d.unit||''),u=raw.toLowerCase().trim(),compact=u.replace(/[\s·*()]/g,'').replace(/−/g,'-');
  if(!Number.isFinite(v))return null;
+ if(d.id==='steps')return /^(count|counts|steps|1)$/.test(u)&&v>=0&&Number.isInteger(v)?{v,unit:'count'}:null;
  const mass=['weight','lean'].includes(d.id);
  if(mass){if(/^(kg|kgs|kilograms?)$/.test(u))v*=2.20462262185;else if(!/^(lb|lbs|pounds?|lb_av|\[lb_av\])$/.test(u))return null;return v>0&&v<=700?{v,unit:'lb'}:null}
  if(d.id==='height'||d.id==='waist'){const cm=/^(cm|centimeters?)$/.test(u)?v:/^(m|meters?)$/.test(u)?v*100:/^(in|inches|inch|\[in_i\])$/.test(u)?v*2.54:/^(ft|feet|foot)$/.test(u)?v*30.48:null;if(cm===null||cm<=0||cm>300)return null;return {v:d.id==='height'?cm:cm/2.54,unit:d.unit}}
@@ -20556,6 +20573,22 @@ function healthSeries(rows,d,ds,selected){
  const options=[...groups.values()].sort((a,b)=>b.days.size-a.days.size||a.source.localeCompare(b.source));let g=selected?options.find(x=>x.key===selected):options[0];if(!g&&selected){const match=(rows||[]).find(r=>d.names.includes(r.name)&&healthKey(r,d)===selected);if(match){const val=normalizedSample(match,d);g={key:selected,source:match.source||'Unspecified source',unit:val.unit,name:match.name,days:new Map()};options.unshift(g)}}
  const points=ds.map(day=>{const a=g?.days.get(day);if(!a?.length||d.cumulative&&a.length!==1)return null;return a.slice().sort((x,y)=>y.at-x.at)[0].v});
  return {points,source:g?.source||'Apple Health',unit:g?.unit||d.unit,options:options.map(({key,source,unit,name})=>({key,source,unit,name})),selected:g?.key||'',latestDay:ds.findLast((_,i)=>points[i]!==null)||null};
+}
+function activitySeries(rows,d,ds,selected=''){
+ const by=new Map(),base=healthSeries(rows,d,ds,selected),normal=source=>String(source||'').trim().toLowerCase(),aggregate=source=>/^(apple health|healthkit|all sources|combined sources|merged sources|all devices)$/.test(normal(source));
+ const opts=new Map(base.options.map(o=>[o.key,o]));
+ for(const r of rows||[]){if(!d.names.includes(r.name))continue;const day=sampleDay(r),key=healthKey(r,d);if(!key||!ds.includes(day)||Number.isFinite(r.at)&&r.at>Date.now())continue;
+  const val=normalizedSample(r,d);if(!val)continue;const src=String(r.source||'Unspecified source'),k=day+'|'+key;let a=by.get(k);if(!a)by.set(k,a=[]);if(!a.some(x=>x.at===r.at&&x.v===val.v))a.push({v:val.v,at:r.at,source:src,key,unit:val.unit,day});
+ }
+ const choices=ds.map(day=>{const a=[...opts.values()].map(o=>by.get(day+'|'+o.key)).filter(x=>x?.length===1).map(x=>x[0]);if(selected)return {reading:a.find(x=>x.key===selected)||null,kind:a.some(x=>x.key===selected)?'source-only':'missing'};
+  const combined=a.filter(x=>aggregate(x.source));
+  if(combined.length===1)return {reading:combined[0],kind:'exported-summary'};
+  if(combined.length>1)return {reading:null,kind:'ambiguous'};
+  if(a.length===1){const count=[...opts.values()].filter(o=>by.has(day+'|'+o.key)).length;return count===1?{reading:a[0],kind:'source-only'}:{reading:null,kind:'ambiguous'}}
+  return {reading:null,kind:a.length||[...opts.values()].some(o=>by.has(day+'|'+o.key))?'ambiguous':'missing'};
+ });
+ const points=choices.map(x=>x.reading?.v??null),sources=choices.map(x=>x.reading?.source??null),latest=choices.findLast(x=>x.reading)?.reading||null,today=choices.at(-1);
+ return {...base,points,sources,latest,latestDay:latest?.day||null,selected,source:selected?base.source:'Exported summaries · no source summing',unit:latest?.unit||base.unit,options:[{key:'',source:'Automatic (no double counting)',name:d.names[0],unit:base.unit},...base.options],today,todayKind:today?.kind,todaySources:[...opts.values()].map(o=>({source:o.source,unit:o.unit,rows:by.get(ds.at(-1)+'|'+o.key)||[]})).filter(x=>x.rows.length).map(x=>({source:x.source,unit:x.unit,value:x.rows.length===1?x.rows[0].v:null,count:x.rows.length}))};
 }
 function nutrition(food,ds,id){
  const by=new Map(),seen=new Set();for(const r of food?.entries||[]){if(!r||r.deleted||r.deletedAt||!ds.includes(r.day)||r.id&&seen.has(r.id))continue;if(r.id)seen.add(r.id);const a=by.get(r.day)||[];a.push(r);by.set(r.day,a);}
@@ -20637,7 +20670,7 @@ function localOrImported(food,rows,d,ds,selected){
 }
 function cardioStats(r,ds){const points=r.points,vals=points.filter(Number.isFinite),last=points.findLastIndex(Number.isFinite),recent=points.slice(-30).filter(Number.isFinite),prior=points.slice(-60,-30).filter(Number.isFinite);return {count:vals.length,latest:last>=0?points[last]:null,day:last>=0?ds[last]:null,peak:vals.length?Math.max(...vals):null,recent:avg(recent),mean90:avg(points.slice(-90).filter(Number.isFinite)),prior:avg(prior),change:recent.length>=2&&prior.length>=2?avg(recent)-avg(prior):null};}
 function stats(p){const v=p.filter(x=>x!==null&&Number.isFinite(x));return {coverage:v.length,latest:v.at(-1)??null,first:v[0]??null,mean:avg(v),total:sum(v),delta:v.length>1?v.at(-1)-v[0]:null};}
-root.NZPerformance31={D,def,extend,clearExtensions,numeric,dates,avg,sum,healthSeries,nutrition,weight,unifiedWeight,newestHealth,workouts,rides,stats,dateKey,sampleDay,metricNames,healthKey,normalize,composite,localOrImported,cardioStats,DERIVED};if(typeof module!=='undefined')module.exports=root.NZPerformance31;
+root.NZPerformance31={D,def,extend,clearExtensions,numeric,dates,avg,sum,healthSeries,activitySeries,nutrition,weight,unifiedWeight,newestHealth,workouts,rides,stats,dateKey,sampleDay,metricNames,healthKey,normalize,composite,localOrImported,cardioStats,DERIVED};if(typeof module!=='undefined')module.exports=root.NZPerformance31;
 })(typeof globalThis!=='undefined'?globalThis:this);
 </script>
 <script id="nz32Chart">(function(root){
@@ -20659,13 +20692,13 @@ function scale(values,bar){
  return {min,max,step};
 }
 const format=(n,d=1)=>new Intl.NumberFormat('en-US',{maximumFractionDigits:d}).format(n);
-function tick(n,step){if(Math.abs(n)>=1000&&Math.abs(step)>=1000)return format(n/1000,Math.abs(step)<1000?2:1)+'k';return format(n,Math.min(6,Math.max(0,Math.ceil(-Math.log10(step))+1)))}
+function tick(n,step){const a=Math.abs(n);if(a>=1e12)return n.toExponential(0);if(a>=1e9)return format(n/1e9,1)+'b';if(a>=1e6)return format(n/1e6,1)+'m';if(a>=1000)return format(n/1000,step<100?2:1)+'k';if(a>0&&a<.01)return n.toExponential(1);return format(n,Math.min(3,Math.max(0,Math.ceil(-Math.log10(step))+1)))}
 const date=(s,opts)=>new Intl.DateTimeFormat('en-US',opts).format(new Date(s+'T12:00:00'));
 function render(d,r,ds,{detail=false,uid=d.id,inspect=-1}={}){
  const points=r.points||[],vals=points.filter(finite),n=ds.length,u=unit(d,r.unit),bar=isBar(d),color=tone(d);
  if(!vals.length)return '<span class="nz32Empty"><span>No recorded values</span><small>'+esc(date(ds[0],{month:'short',day:'numeric'})+' – '+date(ds.at(-1),{month:'short',day:'numeric'}))+'</small></span>';
  // Geometry is intentionally consistent across cards (not a proprietary UI copy).
- const w=320,h=detail?205:112,left=7,right=268,top=detail?10:8,bottom=detail?177:88,plot=right-left,scaleY=scale(vals,bar);
+ const w=320,h=detail?224:140,left=12,right=238,top=detail?18:20,bottom=detail?192:106,plot=right-left,scaleY=scale(vals,bar);
  const {min,max,step}=scaleY,y=v=>bottom-(v-min)/(max-min)*(bottom-top);
  const x=i=>left+(i+.5)*plot/n,cell=plot/n,bw=Math.max(.4,Math.min(25,cell*.66));
  const id='nz32-fill-'+String(uid).replace(/[^a-zA-Z0-9_-]/g,'');
@@ -20673,9 +20706,9 @@ function render(d,r,ds,{detail=false,uid=d.id,inspect=-1}={}){
  const start='<svg class="nz32Chart'+(detail?' nz32DetailChart':' nz36CompactChart')+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+esc(d.label+', '+vals.length+' of '+n+' recorded days, '+format(Math.min(...vals),2)+' to '+format(Math.max(...vals),2)+' '+u)+'"'+' data-nz34-chart="'+esc(uid)+'"'+(detail?' data-nz32-chart="1"':'')+'>';
  let out=start+'<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+color+'" stop-opacity="'+(bar?.98:.26)+'"/><stop offset="100%" stop-color="'+color+'" stop-opacity="'+(bar?.48:.015)+'"/></linearGradient></defs>';
  const ticks=[];for(let t=min,i=0;t<=max+step*1e-6&&i<8;t+=step,i++)ticks.push(t);
- for(const t of (detail?ticks:ticks.filter((_,i)=>i===0||i===ticks.length-1||i===Math.floor(ticks.length/2)))){const yy=y(t);out+='<line class="nz32Gridline" x1="'+left+'" x2="'+right+'" y1="'+yy+'" y2="'+yy+'"/><text class="nz32AxisText" x="'+(right+7)+'" y="'+(yy+3.5)+'">'+esc(tick(t,step))+'</text>';}
- const marks=detail?(n===7?[0,1,2,3,4,5,6]:[0,Math.round((n-1)/3),Math.round((n-1)*2/3),n-1]):[0,Math.floor((n-1)/2),n-1];
- for(const i of [...new Set(marks)]){const short=date(ds[i],n===7?{weekday:'short'}:{month:'short',day:'numeric'}),xx=x(i);out+='<text class="nz32AxisText nz32DateText" x="'+Math.max(left+13,Math.min(right-13,xx))+'" y="'+(bottom+17)+'" text-anchor="middle">'+esc(short)+'</text>';}
+ for(const t of (detail?ticks:ticks.filter((_,i)=>i===0||i===ticks.length-1||i===Math.floor(ticks.length/2)))){const yy=y(t);out+='<line class="nz32Gridline" x1="'+left+'" x2="'+right+'" y1="'+yy+'" y2="'+yy+'"/><text class="nz32AxisText" x="310" text-anchor="end" y="'+(yy+5)+'">'+esc(tick(t,step))+'</text>';}
+ const marks=detail?(n===7?[0,2,4,6]:[0,Math.round((n-1)/2),n-1]):(n===7?[0,3,6]:[0,n-1]);
+ for(const i of [...new Set(marks)]){const short=date(ds[i],n===7?{weekday:'short'}:{month:'short',day:'numeric'}),xx=x(i);out+='<text class="nz32AxisText nz32DateText" x="'+(i===0?left:i===n-1?right:xx)+'" y="'+(bottom+25)+'" text-anchor="'+(i===0?'start':i===n-1?'end':'middle')+'">'+esc(short)+'</text>';}
  out+='<line data-nz34-cursor="1" class="nz32Cursor" visibility="'+(detail&&chosen>=0?'visible':'hidden')+'" x1="'+x(Math.max(0,chosen))+'" x2="'+x(Math.max(0,chosen))+'" y1="'+top+'" y2="'+bottom+'"/>';
  if(bar){
   points.forEach((v,i)=>{if(!finite(v))return;const yy=y(v),bh=bottom-yy,partial=!!r.partial?.[i],title=esc(ds[i]+': '+(partial?'at least ':'')+format(v,2)+' '+u);if(v===0){out+='<circle cx="'+x(i)+'" cy="'+bottom+'" r="'+(n>90?1:2.5)+'" fill="'+color+'"><title>'+title+'</title></circle>';return;}
@@ -20702,10 +20735,10 @@ const cats={activity:'Activity',workout:'Workouts',nutrition:'Nutrition',body:'B
 const homeIds=['steps','exercise','energy','sleep','rhr','hrv','resp'];
 const nutritionNames=[...new Set(['cal','protein','carbs','fat','fiber'].flatMap(id=>M.def(id).names))];
 const homeNames=[...new Set(homeIds.flatMap(id=>M.def(id).names))],weightNames=M.def('weight').names,bodyNames=[...new Set(['weight','height','bmi','fatpct','lean','waist'].flatMap(id=>M.def(id).names))],voNames=M.def('vo2').names;
-let inspectIndex=-1,inspectKey='',bodyExpanded=false;
+let inspectIndex=-1,inspectKey='',bodyExpanded=false,lastHealthStamp=0;
 let selected='steps',period=7,source='',cache=new Map(),retry=new Map(),scope='',loading=new Map(),detailError='',homeError='',lastPaint='',timer;
 function account(){return cloudReady()?cloudConfig.endpoint+'|'+cloudConfig.syncKey:''}
-function resetScope(){const a=account();if(a!==scope){for(const c of loading.values())c.abort();loading.clear();cache.clear();retry.clear();M.clearExtensions();if(!M.def(selected))selected='steps';scope=a;homeError='';detailError='';source='';lastPaint='';}return a}
+function resetScope(){const a=account();if(a!==scope){for(const c of loading.values())c.abort();loading.clear();cache.clear();retry.clear();M.clearExtensions();if(!M.def(selected))selected='steps';scope=a;lastHealthStamp=0;homeError='';detailError='';source='';lastPaint='';}return a}
 function key(names,n){return names.join(',')+'|'+n}
 async function request(names,n,force=false){
  if(names!==null&&!names.length||!resetScope()||document.hidden)return;
@@ -20728,7 +20761,7 @@ function healthRows(d,n,home){
  if(r)return {rows:r.rows,truncated:r.truncated,history:true};
  const snap=window.NZHealthSync?.getSnapshot?.();return {rows:snapshotRows(),history:false,truncated:!!(snap?.metrics?.truncated||cache.get('latest')?.truncated)};
 }
-function combinedRows(rows){const by=new Map();for(const r of [...rows,...snapshotRows()]){const k=JSON.stringify([r.name,r.source,r.units,r.at,r.sample?.qty,r.sample?.Avg,r.sample?.date,r.sample?.start,r.sample?.sleepEnd]);by.set(k,r)}return [...by.values()]}
+function combinedRows(rows){const k=r=>JSON.stringify([r.name,r.source,r.units,r.at,r.sample?.date,r.sample?.start,r.sample?.startDate,r.sample?.sleepEnd]);const known=new Set(rows.map(k)),by=new Map();for(const r of [...rows,...snapshotRows().filter(r=>!known.has(k(r)))]){const id=JSON.stringify([k(r),r.sample?.qty,r.sample?.Avg,r.sample?.totalSleep,r.sample?.systolic,r.sample?.diastolic,r.sample?.core,r.sample?.rem,r.sample?.deep]);by.set(id,r)}return [...by.values()]}
 let renderMemo=null;
 function series(id,n=7,home=false){const k=id+"|"+n+"|"+home+"|"+source;if(!renderMemo)return computeSeries(id,n,home);if(!renderMemo.has(k))renderMemo.set(k,computeSeries(id,n,home));return renderMemo.get(k)}
 function computeSeries(id,n=7,home=false){
@@ -20740,6 +20773,7 @@ function computeSeries(id,n=7,home=false){
   return {...result,history:M.metricNames(id).length?r.history:true,truncated:r.truncated};
  }
  if(d.policy==='local-first'){const value=M.localOrImported(food(),all,d,ds,home?'':source),local=localLatest(id,M.nutrition(food(),ds,id));const remote=value.latest;value.latest=local&&(!remote||local.day>=remote.day)?local:remote;return {...value,history:r.history,truncated:r.truncated};}
+ if(d.cat==='activity'&&d.cumulative){return {...M.activitySeries(all,d,ds,home?'':source),history:r.history,truncated:r.truncated};}
  if(d.names.length){const latest=M.newestHealth(!home&&source?all.filter(r=>M.healthKey(r,d)===source):all,d,day());return {...M.healthSeries(all,d,ds,source&&!home?source:(latest?.key||'')),latest,history:r.history,truncated:r.truncated};}
  if(d.cat==='nutrition')return M.nutrition(food(),ds,id);
  if(id==='watts'||id==='efficiency')return M.rides(state,ds,id);
@@ -20757,11 +20791,11 @@ function chart(d,r,n=7,uid=d.id,detail=false,inspect=-1){
  if(chartRegistry.size>80)chartRegistry.delete(chartRegistry.keys().next().value);
  return C.render(d,r,ds,{detail,uid,inspect})+(detail?'':'<span class="nz34Readout" aria-live="off" hidden></span>');
 }
-function chartIndex(x,left,width,n){return width>0?Math.max(0,Math.min(n-1,Math.floor(((x-left)*320/width-7)/261*n))):0}
+function chartIndex(x,left,width,n){return width>0?Math.max(0,Math.min(n-1,Math.floor(((x-left)*320/width-12)/226*n))):0}
 function scanChart(svg,i){
  const meta=chartRegistry.get(svg.dataset.nz34Chart);if(!meta)return;
  const {d,r,ds,n,detail}=meta;i=Math.max(0,Math.min(n-1,i));
- const cursor=svg.querySelector('[data-nz34-cursor]'),x=7+(i+.5)*261/n;
+ const cursor=svg.querySelector('[data-nz34-cursor]'),x=12+(i+.5)*226/n;
  if(cursor){cursor.setAttribute('x1',x);cursor.setAttribute('x2',x);cursor.setAttribute('visibility','visible')}
  const v=r.points[i],value=(r.partial?.[i]&&v!==null?'≥ ':'')+fmt(v)+(v!==null?' '+C.unit(d,r.unit):'');
  if(detail){inspectIndex=i;const slider=$('nz32SampleSlider'),box=$('nz31TrendContent').querySelector?.('.nz32Inspect');if(slider)slider.value=String(i);if(box){const labels=box.querySelectorAll('strong'),spans=box.querySelectorAll('span');labels[0].textContent=labelDate(ds[i]);spans[1].textContent=r.sources?.[i]||r.source;labels[1].textContent=value;} }
@@ -20772,11 +20806,11 @@ function chartGestures(){
  const find=e=>e.target.closest?.('[data-nz34-chart]');
  const cancel=()=>{if(hold)clearTimeout(hold.timer);hold=null};
  const inspect=(svg,e)=>{const m=chartRegistry.get(svg.dataset.nz34Chart);if(!m)return;const b=svg.getBoundingClientRect();scanChart(svg,chartIndex(e.clientX,b.left,b.width,m.n))};
- document.addEventListener('pointerdown',e=>{const svg=find(e);cancel();if(!svg||e.button>0||e.isPrimary===false)return;const m=chartRegistry.get(svg.dataset.nz34Chart);if(!m)return;const h={x:e.clientX,y:e.clientY,id:e.pointerId};hold=h;h.timer=setTimeout(()=>{if(hold!==h)return;suppressUntil=Date.now()+1000;cancel();if(m.detail){period=period===7?30:period===30?90:365;paint(true);refresh()}else openMetric(m.d.id,true)},550)});
+ document.addEventListener('pointerdown',e=>{const svg=find(e),card=e.target.closest?.('[data-nz31-metric]');cancel();if((!svg&&!card)||e.button>0||e.isPrimary===false)return;const m=svg?chartRegistry.get(svg.dataset.nz34Chart):{d:M.def(card.dataset.nz31Metric),detail:false};if(!m?.d)return;const h={x:e.clientX,y:e.clientY,id:e.pointerId};hold=h;h.timer=setTimeout(()=>{if(hold!==h)return;suppressUntil=Date.now()+1000;cancel();if(m.detail){period=period===7?30:period===30?90:365;paint(true);refresh()}else openMetric(m.d.id,true)},550)});
  document.addEventListener('pointermove',e=>{if(hold&&e.pointerId===hold.id&&Math.hypot(e.clientX-hold.x,e.clientY-hold.y)>12)cancel();const svg=find(e);if(svg&&e.pointerType==='mouse')inspect(svg,e)});
  for(const type of ['pointerup','pointercancel','dragstart','scroll'])document.addEventListener(type,cancel,true);
  document.addEventListener('pointerout',e=>{if(hold&&find(e)&&!e.relatedTarget?.closest?.('[data-nz34-chart]'))cancel()});
- document.addEventListener('contextmenu',e=>{if(find(e))e.preventDefault()});
+ document.addEventListener('contextmenu',e=>{if(find(e)||e.target.closest?.('[data-nz31-metric]'))e.preventDefault()});
  return e=>{const svg=find(e);if(Date.now()<suppressUntil&&(svg||e.target.closest?.('[data-nz31-metric]'))){e.preventDefault?.();return true}if(!svg)return false;e.preventDefault?.();inspect(svg,e);return true};
 }
 function insight(r,n){
@@ -20789,15 +20823,15 @@ window.NZHealthCharts34={chartIndex,insight,nutrition:(id,n)=>M.def(id)?chart(M.
 
 const icons={steps:'↟',exercise:'◴',energy:'ϟ',sessions:'✓',vo2:'♥',efficiency:'↗',weight:'◈',bmi:'◇',fatpct:'%',fatmass:'◉',lean:'◆',sleep:'☾',rhr:'♡',hrv:'∿',height:'↕',waist:'↔',wkg:'↗',cal:'ϟ',protein:'P',carbs:'C',fat:'F',fiber:'Fi'};
 function tile(id,opt={}){
- const d=M.def(id),n=opt.n||(id==='vo2'?90:d.cat==='body'?30:7),r=series(id,n,true),s=M.stats(r.points),latest=r.latest||localLatest(id,r),profile=id==='height'&&!latest?((Number(state.healthProfile?.heightIn)>=45&&Number(state.healthProfile?.heightIn)<=90)?Number(state.healthProfile.heightIn):68)*2.54:null,v=latest?.v??profile??null,u=C.unit(d,latest?.unit||r.unit),label=opt.label||d.label,stamp=profile!==null?'Profile setting':labelDate(latest?.day),origin=profile!==null?'Editable profile height':latest?.source||r.source;
+ const d=M.def(id),n=opt.n||(id==='vo2'?90:d.cat==='body'?30:7),r=series(id,n,true),s=M.stats(r.points),latest=d.cat==='activity'&&d.cumulative?(r.today?.reading||null):r.latest||localLatest(id,r),profile=id==='height'&&!latest?((Number(state.healthProfile?.heightIn)>=45&&Number(state.healthProfile?.heightIn)<=90)?Number(state.healthProfile.heightIn):68)*2.54:null,v=latest?.v??profile??null,u=C.unit(d,latest?.unit||r.unit),label=opt.label||d.label,stamp=profile!==null?'Profile setting':d.cat==='activity'&&d.cumulative?(latest?'Today · '+(r.todayKind==='source-only'?'one source':'exported summary'):r.todayKind==='ambiguous'?'Multiple / ambiguous sources':'Awaiting today’s export'):labelDate(latest?.day),origin=profile!==null?'Editable profile height':d.cat==='activity'&&d.cumulative&&!latest?(r.todayKind==='ambiguous'?'Open trends to compare sources':'No current-day total received'):latest?.source||r.source;
  const coverage=s.coverage+'/'+n+' days',delta=s.delta===null?null:(s.delta>0?'+':'')+fmt(s.delta),partial=latest?.partial;
- return '<button class="nz31Tile nz32Metric nz36Tile'+(opt.wide?' nz36Wide':'')+'" data-nz31-metric="'+id+'" style="--accent:'+C.tone(d)+'"><span class="nz32CardHead"><span class="nz31Label"><span aria-hidden="true" class="nz36Glyph">'+esc(icons[id]||'·')+'</span>'+esc(label)+'</span><span class="nz32Chevron" aria-hidden="true">›</span></span><span class="nz32ValueRow"><span class="nz31Value">'+(partial&&v!==null?'≥ ':'')+fmt(v)+(v!==null?' <small>'+esc(u)+'</small>':'')+'</span></span><span class="nz32Stamp">'+esc(stamp)+'</span>'+chart(d,r,n,'home-'+id)+'<span class="nz32CardFoot"><span title="'+esc(origin)+'">'+esc(origin)+'</span><span>'+coverage+'</span></span>'+(delta!==null&&id==='vo2'?'<span class="nz36Delta">'+esc(delta)+' within window</span>':'')+'</button>';
+ return '<button class="nz31Tile nz32Metric nz36Tile'+(opt.wide?' nz36Wide':'')+'" data-nz31-metric="'+id+'" aria-label="'+esc(label+' · '+(v===null?'No current value':fmt(v)+' '+u)+' · open trends')+'" style="--accent:'+C.tone(d)+'"><span class="nz32CardHead"><span class="nz31Label"><span aria-hidden="true" class="nz36Glyph">'+esc(icons[id]||'·')+'</span>'+esc(label)+'</span><span class="nz32Chevron" aria-hidden="true">›</span></span><span class="nz32ValueRow"><span class="nz31Value">'+(partial&&v!==null?'≥ ':'')+fmt(v)+(v!==null?' <small>'+esc(u)+'</small>':'')+'</span></span><span class="nz32Stamp">'+esc(stamp)+'</span>'+chart(d,r,n,'home-'+id)+'<span class="nz32CardFoot"><span title="'+esc(origin)+'">'+esc(origin)+'</span><span>'+coverage+'</span></span>'+(delta!==null&&id==='vo2'?'<span class="nz36Delta">'+esc(delta)+' within window</span>':'')+'</button>';
 }
 function section(title,content,tail=''){return '<section class="nz31Section"><div class="nz31SectionHead"><h2>'+title+'</h2>'+tail+'</div>'+content+'</section>'}
 function countDays(id,n=7){return M.stats(series(id,n,true).points).coverage}
 function home(){
  const snapshot=window.NZHealthSync?.getSnapshot?.(),stamp=Math.max(Number(snapshot?.status?.lastMetricsAt||snapshot?.metrics?.lastMetricsAt||0),Number(cache.get('latest')?.lastMetricsAt||0),Number(cache.get(key(homeNames,7))?.lastMetricsAt||0));
- $('nz31Fresh').textContent=!scope?'Connect Apple Health':homeError?'History unavailable':stamp?'Health received '+new Date(stamp).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'Awaiting health export';
+ $('nz31Fresh').textContent=!scope?'Connect Apple Health':homeError?'History unavailable':stamp?(Date.now()-stamp>90*60000?'Sync delayed · ':'Health received · ')+new Date(stamp).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'Awaiting health export';
  $('nz31Activity').innerHTML=section('Activity','<div class="nz31Grid">'+tile('steps')+tile('exercise')+tile('energy')+tile('sessions')+'</div>','<span class="nz31Quiet">7-day view</span>')+section('Cardio fitness','<div class="nz31Grid">'+tile('vo2')+tile('efficiency')+'</div>','<span class="nz31Quiet">VO₂ max · 90 days</span>');
  const f=food(),energy=series('cal',7,true),eLatest=energy.latest||localLatest('cal',energy),v=eLatest?.v??null,target=M.numeric(f.targets?.calories),partial=eLatest?.partial;
  const goal=(x,t)=>x!==null&&t>0?'<span class="nz31Bar"><i style="width:'+Math.min(100,Math.max(0,x/t*100))+'%"></i></span>':'';
@@ -20819,9 +20853,10 @@ function trends(){
  const err=M.metricNames(selected).length?(detailError||(!r.history?'Latest available only · waiting for historical query':'')||(r.truncated?'History limited to newest 1,000 samples':'')):'';
  const partial=r.partial?.some(Boolean),ik=selected+'|'+period+'|'+source+'|'+day();if(inspectKey!==ik){inspectKey=ik;inspectIndex=-1;}const pos=inspectIndex>=0?inspectIndex:r.points.findLastIndex(v=>v!==null);const fallback=s.coverage?null:(r.latest||localLatest(selected,r)),display=s.latest??fallback?.v??null,u=C.unit(d,fallback?.unit||r.unit),sample=pos>=0?r.points[pos]:null;
  const change=s.delta===null?'—':(s.delta>0?'+':'')+fmt(s.delta);
- host.innerHTML='<div class="nz31ChartCard" style="--accent:'+d.color+'"><span class="nz31Label">'+esc(d.label)+'</span><div class="nz31TrendValue">'+fmt(display)+' <small>'+esc(u)+'</small></div><span class="nz31Caption">'+esc(r.latestDay?'Latest recorded '+r.latestDay:fallback?'Latest known '+fallback.day+' · outside selected range · '+fallback.source:'No recorded value in this range')+'</span>'+chart(d,r,period,'detail-'+selected,true,pos)+'<div class="nz32RangeCaption"><span>'+esc(labelDate(ds[0]))+'</span><span>'+esc(labelDate(ds.at(-1)))+'</span></div>'+(pos>=0?'<div class="nz32Inspect"><div><span>Selected day</span><strong>'+esc(labelDate(ds[pos]))+'</strong></div><div><span>'+esc(r.sources?.[pos]||r.source)+'</span><strong>'+ (r.partial?.[pos]&&sample!==null?'≥ ':'')+fmt(sample)+' '+(sample!==null?esc(u):'')+'</strong></div><input id="nz32SampleSlider" type="range" min="0" max="'+(period-1)+'" value="'+pos+'" aria-label="Inspect recorded daily value"></div>':'')+'<div class="nz31Stats"><div><small>Recorded-day mean</small><strong>'+fmt(s.mean)+'</strong></div><div><small>First → latest</small><strong>'+change+'</strong></div><div><small>Days with values</small><strong>'+s.coverage+'/'+period+'</strong></div></div><p class="nz31Caption">'+esc(r.source)+(u?' · '+esc(u):'')+' · Gaps are missing values, not zero.'+(partial?' Some nutrition entries are incomplete; totals are known subtotals.':'')+(d.cumulative?' Only unambiguous daily source samples displayed.':d.raw?' Latest recorded numeric sample per day; not a daily total.':'')+'</p>'+(err?'<p class="nz31Notice">'+esc(err)+'</p>':'')+'</div>';
+ host.innerHTML='<div class="nz31ChartCard" style="--accent:'+d.color+'"><span class="nz31Label">'+esc(d.label)+'</span><div class="nz31TrendValue">'+fmt(display)+' <small>'+esc(u)+'</small></div><span class="nz31Caption">'+esc(r.latestDay?'Latest recorded '+r.latestDay:fallback?'Latest known '+fallback.day+' · outside selected range · '+fallback.source:'No recorded value in this range')+'</span>'+chart(d,r,period,'detail-'+selected,true,pos)+'<div class="nz32RangeCaption"><span>'+esc(labelDate(ds[0]))+'</span><span>'+esc(labelDate(ds.at(-1)))+'</span></div>'+(pos>=0?'<div class="nz32Inspect"><div><span>Selected day</span><strong>'+esc(labelDate(ds[pos]))+'</strong></div><div><span>'+esc(r.sources?.[pos]||r.source)+'</span><strong>'+ (r.partial?.[pos]&&sample!==null?'≥ ':'')+fmt(sample)+' '+(sample!==null?esc(u):'')+'</strong></div><input id="nz32SampleSlider" type="range" min="0" max="'+(period-1)+'" value="'+pos+'" aria-label="Inspect recorded daily value"></div>':'')+'<div class="nz31Stats"><div><small>Recorded-day mean</small><strong>'+fmt(s.mean)+'</strong></div><div><small>First → latest</small><strong>'+change+'</strong></div><div><small>Days with values</small><strong>'+s.coverage+'/'+period+'</strong></div></div><p class="nz31Caption">'+esc(r.source)+(u?' · '+esc(u):'')+' · Gaps are missing values, not zero.'+(partial?' Some nutrition entries are incomplete; totals are known subtotals.':'')+(d.cat==='activity'&&d.cumulative?' Automatic view uses an unambiguous exported summary or a single source. Overlapping device totals are not added; select a source to inspect it.':d.cumulative?' Only unambiguous daily source samples displayed.':d.raw?' Latest recorded numeric sample per day; not a daily total.':'')+'</p>'+(err?'<p class="nz31Notice">'+esc(err)+'</p>':'')+'</div>';
  host.onclick=null;
  host.innerHTML+=insight(r,period);
+ if(d.cat==='activity'&&d.cumulative)host.innerHTML+='<div class="nz34Insight nz36Insight"><strong>Today’s '+esc(d.label.toLowerCase())+'</strong><p>'+esc(r.todayKind==='ambiguous'?'Overlapping or ambiguous source readings. Choose a source above; NONZERO cannot reconstruct Apple Health’s device-priority total from daily device totals.':r.today?.reading?'Recorded '+fmt(r.today.reading.v)+' '+C.unit(d,r.today.reading.unit)+' · '+r.today.reading.source:'No valid current-day summary. In Health Auto Export, edit the metrics automation: Date Range Default, Summarize Data on, Time Grouping Days. Run Now, then refresh here.')+'</p>'+(r.todaySources?.length?'<div class="nz37Sources">'+r.todaySources.map(x=>'<div><span>'+esc(x.source)+'</span><strong>'+esc(x.value===null?x.count+' readings · no daily total':fmt(x.value)+' '+C.unit(d,x.unit))+'</strong></div>').join('')+'</div>':'')+'<button data-nz31-action="refresh">Refresh received data</button></div>';
  if(selected==='vo2'){
   const yr=series('vo2',365,true),all=combinedRows(healthRows(d,365,true).rows),chosen=source?M.healthSeries(all,d,days(365),source):yr,cs=M.cardioStats(chosen,days(365)),date=cs.day,weight=date?M.unifiedWeight(state,combinedRows(cache.get(key(bodyNames,90))?.rows||[]),[date],day()).points[0]:null,absolute=cs.latest!==null&&weight>0?cs.latest*weight/2.20462262185/1000:null;
   host.innerHTML+='<div class="nz34Insight nz36Insight"><strong>Cardio fitness · recorded estimates</strong><div class="nz31Stats"><div><small>Year peak</small><strong>'+fmt(cs.peak)+'</strong></div><div><small>30-day mean</small><strong>'+fmt(cs.recent)+'</strong></div><div><small>30-day Δ</small><strong>'+fmt(cs.change)+'</strong></div></div><p>90-day mean: '+fmt(cs.mean90)+' mL/kg/min · '+cs.count+' recorded days in the last year.</p><p>Latest '+esc(date?labelDate(date):'not available')+' · '+esc(chosen.source||'Apple Health')+'</p><p>Estimated absolute oxygen uptake: '+fmt(absolute,2)+(absolute!==null?' L/min (same-day weight)':' · requires same-day weight')+'</p><p class="nz31Caption">'+(yr.truncated?'History capped by server. ':'')+'No interpolation. Apple Watch estimates and BikeErg power/HR are separate, not laboratory tests. Follow your approved rehab plan.</p><div class="nz31Actions"><button data-nz31-metric="vo2abs">Absolute uptake</button><button data-nz31-metric="wkg">BikeErg W/kg</button></div></div>';
@@ -20836,12 +20871,12 @@ function paint(force=false){
  const snap=window.NZHealthSync?.getSnapshot?.();M.extend(snapshotRows());const sig=JSON.stringify([day(),state.sessions?.length,state.bodyMeasurements?.length,state.pm5Analytics?.rides?.length,localStorage.getItem('nonzero.nutrition.v1'),snap?.status?.lastMetricsAt,selected,period,source,scope]);
  if(force||sig!==lastPaint){lastPaint=sig;renderMemo=new Map();try{home();if(!$('tabHistory').classList.contains('hidden'))trends()}finally{renderMemo=null}}
 }
-function refresh(force=false){resetScope();if(document.hidden)return;const snap=window.NZHealthSync?.getSnapshot?.(),available=Number(snap?.status?.lastMetricsAt||snap?.metrics?.lastMetricsAt||0),received=Math.max(...[...cache.values()].map(x=>Number(x.lastMetricsAt)||0),0);if(!snap||received>available||force)request(null,0,force);request(homeNames,7,force);request(bodyNames,90,force);request(voNames,365,force);request(nutritionNames,7,force);if(!$('tabHistory').classList.contains('hidden')&&selected!=='vo2')request(M.metricNames(selected),period,force)}
+function refresh(force=false){resetScope();if(document.hidden)return;const snap=window.NZHealthSync?.getSnapshot?.(),available=Number(snap?.status?.lastMetricsAt||snap?.metrics?.lastMetricsAt||0),received=Math.max(...[...cache.values()].map(x=>Number(x.lastMetricsAt)||0),0);const updated=available>lastHealthStamp;if(updated)lastHealthStamp=available;force=force||updated;if(!snap||received>available||force)request(null,0,force);request(homeNames,7,force);request(bodyNames,90,force);request(voNames,365,force);request(nutritionNames,7,force);if(!$('tabHistory').classList.contains('hidden')&&selected!=='vo2')request(M.metricNames(selected),period,force)}
 
 function openMetric(id,deep=false){if(!M.def(id))return;for(const modalId of ['nzNutritionModal','nzMacroDetail']){const modal=$(modalId);if(modal&&!modal.hidden){if(modalId==='nzNutritionModal')$('nzCloseNutrition')?.click();else modal.hidden=true;}}selected=id;period=id==='vo2'?(deep?365:90):deep?(id==='weight'?90:30):(id==='weight'?30:7);source='';detailError='';q('[data-tab=History]').click();paint(true);refresh();$('nz31Trends').scrollIntoView({block:'start',behavior:'auto'})}
 function mount(){
  const grid=$('nzKpiDashboard');if(!grid||$('nz31Activity'))return;
- const heading=document.createElement('div');heading.id='nz31Heading';heading.innerHTML='<div><span class="nz31Overline">NONZERO / DAILY</span><h2>Your performance</h2><small class="nz31Caption">Tap or hover charts to scan · hold for trends</small></div><button id="nz31Fresh" type="button" data-nz31-action="health">Awaiting sync</button>';grid.prepend(heading);
+ const heading=document.createElement('div');heading.id='nz31Heading';heading.innerHTML='<div><span class="nz31Overline">NONZERO / DAILY</span><h2>Your performance</h2><small class="nz31Caption">Tap value for trends · chart to scan · hold any card</small></div><button id="nz31Fresh" type="button" data-nz31-action="health">Awaiting sync</button><button class="nz37Refresh" type="button" data-nz31-action="refresh" aria-label="Refresh health data">Refresh</button>';grid.prepend(heading);
  for(const [id,order] of [['nz31Activity',1],['nz31Nutrition',2],['nz31Recovery',3],['nz31Coach',4]]){const el=document.createElement('div');el.id=id;el.className='nz31Block';el.style.order=order;grid.append(el)}
  const hist=$('tabHistory'),panel=document.createElement('section');panel.id='nz31Trends';panel.innerHTML='<div class="nz31SectionHead"><div><span class="nz31Overline">NONZERO / INTELLIGENCE</span><h1>Health trends</h1></div><button class="nz31Outline" data-nz31-action="refresh">Refresh</button></div><div id="nz31Period" class="nz31Periods">'+[[7,'7D'],[30,'30D'],[90,'90D'],[365,'1Y']].map(([n,l])=>'<button data-period="'+n+'">'+l+'</button>').join('')+'</div><div class="nz31Selects"><label>Category<select id="nz31Category">'+Object.entries(cats).map(([id,l])=>'<option value="'+id+'">'+l+'</option>').join('')+'</select></label><label>Metric<select id="nz31Metric"></select></label></div><select aria-label="Metric source" id="nz31Source" hidden></select><div id="nz31TrendContent"></div><h2>Weekly scorecard</h2><div id="nz31Weekly"></div><h2 class="nz31HistoryHeading">Workout history & existing analytics</h2>';hist.prepend(panel);
  $('nz31Category').onchange=e=>{selected=(M.D.find(d=>d.cat===e.target.value)||M.def('steps')).id;source='';detailError='';paint(true);refresh()};
@@ -20855,7 +20890,7 @@ function mount(){
  const handleChartClick=chartGestures();
  document.addEventListener('click',e=>{if(handleChartClick(e))return;const m=e.target.closest('[data-nz31-metric]'),a=e.target.closest('[data-nz31-action]')?.dataset.nz31Action;if(m){openMetric(m.dataset.nz31Metric);return}if(a==='food'){if($('nzQLog'))$('nzQLog').click();else $('nzOpenNutrition')?.click()}if(a==='nutrition')$('nzNutritionNav')?.click();if(a==='weight')$('homeProgress')?.click();if(a==='height'){const raw=window.prompt?.('Profile height in inches (used only if Apple Health height is unavailable)',String(state.healthProfile?.heightIn||68));if(raw!==null&&raw!==undefined){const value=Number(raw);if(value>=45&&value<=90){state.healthProfile={...(state.healthProfile||{}),heightIn:value};if(typeof save==='function')save();paint(true)}else window.alert?.('Enter height between 45 and 90 inches.')}}if(a==='trends')openMetric('steps');if(a==='health'){settings.click();const h=$('nzAHStatus');if(h){for(let p=h;p;p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;h.scrollIntoView({block:'center'})}}if(a==='refresh'){window.NZHealthSync?.sync(true);refresh(true)}if(e.target.closest('[data-tab=History]'))setTimeout(()=>{if($('sectionName'))$('sectionName').textContent='Trends';paint(true);refresh()},0);if(e.target.closest('[data-tab=Plan]'))setTimeout(()=>{if($('sectionName'))$('sectionName').textContent='Workouts'},0);});
  document.addEventListener('nz-health-snapshot',()=>{paint(true);refresh()});window.addEventListener('nz-nutrition-cloud-rendered',()=>paint(true));window.addEventListener('focus',()=>{paint(true);refresh()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){paint(true);refresh()}});
- timer=setInterval(()=>{if(!document.hidden){paint(true);refresh()}},30000);paint(true);refresh();
+ timer=setInterval(()=>{if(!document.hidden){paint();refresh()}},30000);paint(true);refresh();
 }
 function start(){mount();if(!$('nz31Activity'))setTimeout(mount,600)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
